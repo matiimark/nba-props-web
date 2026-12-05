@@ -1,0 +1,711 @@
+﻿<!DOCTYPE html>
+<html lang="es" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NBA Props Analytics • Dashboard</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-annotation@3.0.1"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            bgBase: '#0b0e14',
+            bgCard: '#121722',
+            bgElevated: '#182030',
+            borderSubtle: '#222c3e',
+            accentGreen: '#10b981',
+            accentRed: '#ef4444',
+            accentBlue: '#3b82f6',
+            accentAmber: '#f59e0b'
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      background-color: #0b0e14;
+      color: #e5e7eb;
+      font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #0b0e14; }
+    ::-webkit-scrollbar-thumb { background: #263146; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #374663; }
+  </style>
+</head>
+<body class="min-h-screen bg-bgBase text-gray-100 selection:bg-accentBlue/30 selection:text-white">
+
+  <header class="sticky top-0 z-30 border-b border-borderSubtle bg-bgBase/90 backdrop-blur-md">
+    <div class="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 px-4 py-3 sm:px-6">
+      <div class="flex items-center gap-3">
+        <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-accentBlue to-indigo-600 font-bold text-white shadow-lg shadow-blue-900/30">
+          NBA
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <h1 class="text-lg font-bold tracking-tight text-white">Props Analytics</h1>
+            <span id="dataSourceBadge" class="rounded-full border border-amber-500/30 bg-amber-500/10 px-2 py-0.5 text-[11px] font-medium text-amber-300">
+              Cargando datos...
+            </span>
+          </div>
+          <p id="updatedAtText" class="text-xs text-gray-400">Esperando nba_props_data.json...</p>
+        </div>
+      </div>
+
+      <nav class="flex items-center rounded-xl border border-borderSubtle bg-bgCard p-1 text-xs sm:text-sm">
+        <button data-tab="dashboard" class="tab-btn rounded-lg bg-bgElevated px-3 py-1.5 font-medium text-white transition">
+          Tablero Principal
+        </button>
+        <button data-tab="games" class="tab-btn rounded-lg px-3 py-1.5 font-medium text-gray-400 transition hover:text-white">
+          Partidos de Hoy
+        </button>
+        <button data-tab="saved" class="tab-btn rounded-lg px-3 py-1.5 font-medium text-gray-400 transition hover:text-white">
+          Mis Guardados (<span id="savedCount">0</span>)
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="mx-auto max-w-7xl px-4 py-6 sm:px-6">
+    <section id="view-dashboard" class="space-y-6">
+      <div class="grid grid-cols-1 gap-4 rounded-2xl border border-borderSubtle bg-bgCard p-4 md:grid-cols-12">
+        <div class="md:col-span-3">
+          <label class="mb-1.5 block text-xs font-medium uppercase tracking-wider text-gray-400">Partido</label>
+          <select id="gameFilter" class="w-full rounded-xl border border-borderSubtle bg-bgElevated px-3 py-2 text-sm text-white outline-none focus:border-accentBlue">
+            <option value="ALL">Todos los partidos</option>
+          </select>
+        </div>
+
+        <div class="md:col-span-3">
+          <label class="mb-1.5 block text-xs font-medium uppercase tracking-wider text-gray-400">Jugador</label>
+          <select id="playerSelect" class="w-full rounded-xl border border-borderSubtle bg-bgElevated px-3 py-2 text-sm text-white outline-none focus:border-accentBlue"></select>
+        </div>
+
+        <div class="md:col-span-3">
+          <label class="mb-1.5 block text-xs font-medium uppercase tracking-wider text-gray-400">Métrica / Prop</label>
+          <select id="statSelect" class="w-full rounded-xl border border-borderSubtle bg-bgElevated px-3 py-2 text-sm text-white outline-none focus:border-accentBlue">
+            <option value="PTS">Puntos (PTS)</option>
+            <option value="REB">Rebotes (REB)</option>
+            <option value="AST">Asistencias (AST)</option>
+            <option value="FG3M">Triples (3PM)</option>
+            <option value="PRA">Pts + Reb + Ast (PRA)</option>
+          </select>
+        </div>
+
+        <div class="md:col-span-3">
+          <label class="mb-1.5 block text-xs font-medium uppercase tracking-wider text-gray-400">Ventana de Partidos</label>
+          <div class="grid grid-cols-4 gap-1 rounded-xl border border-borderSubtle bg-bgElevated p-1">
+            <button data-window="5" class="win-btn rounded-lg py-1.5 text-xs font-semibold text-gray-400 transition hover:text-white">U5</button>
+            <button data-window="10" class="win-btn rounded-lg bg-accentBlue py-1.5 text-xs font-semibold text-white transition">U10</button>
+            <button data-window="15" class="win-btn rounded-lg py-1.5 text-xs font-semibold text-gray-400 transition hover:text-white">U15</button>
+            <button data-window="20" class="win-btn rounded-lg py-1.5 text-xs font-semibold text-gray-400 transition hover:text-white">U20</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 gap-6 lg:grid-cols-12">
+        <div class="space-y-6 lg:col-span-8">
+          <div class="rounded-2xl border border-borderSubtle bg-bgCard p-5">
+            <div class="flex flex-wrap items-start justify-between gap-4 border-b border-borderSubtle pb-4">
+              <div>
+                <div class="flex flex-wrap items-center gap-2">
+                  <h2 id="playerName" class="text-2xl font-bold text-white">--</h2>
+                  <span id="playerMeta" class="rounded-md bg-bgElevated px-2.5 py-1 text-xs font-medium text-gray-300">--</span>
+                  <span id="playerMatchup" class="rounded-md bg-accentBlue/15 px-2.5 py-1 text-xs font-semibold text-blue-300">--</span>
+                </div>
+                <p id="playerContext" class="mt-1 text-xs text-gray-400">--</p>
+              </div>
+
+              <div class="flex items-center gap-2">
+                <div class="text-right">
+                  <span class="block text-[11px] uppercase tracking-wider text-gray-400">Línea Prop</span>
+                  <div class="flex items-center gap-1.5">
+                    <button id="lineMinus" class="h-7 w-7 rounded-lg border border-borderSubtle bg-bgElevated text-sm font-bold text-gray-200 hover:bg-gray-700">-</button>
+                    <input id="lineInput" type="number" step="0.5" class="w-20 rounded-lg border border-borderSubtle bg-bgBase px-2 py-1 text-center text-sm font-bold text-white outline-none focus:border-accentBlue" />
+                    <button id="linePlus" class="h-7 w-7 rounded-lg border border-borderSubtle bg-bgElevated text-sm font-bold text-gray-200 hover:bg-gray-700">+</button>
+                  </div>
+                </div>
+                <button id="savePropBtn" class="mt-4 rounded-xl border border-borderSubtle bg-bgElevated px-3 py-2 text-xs font-semibold text-gray-200 transition hover:border-accentBlue hover:text-white">
+                  Guardar
+                </button>
+              </div>
+            </div>
+
+            <div class="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4">
+              <div class="rounded-xl border border-borderSubtle bg-bgElevated/70 p-3">
+                <span class="text-[11px] uppercase text-gray-400">Acierto Línea</span>
+                <p id="hitRateValue" class="mt-1 text-xl font-bold text-emerald-400">--%</p>
+                <span id="hitRateSub" class="text-[11px] text-gray-400">--</span>
+              </div>
+              <div class="rounded-xl border border-borderSubtle bg-bgElevated/70 p-3">
+                <span class="text-[11px] uppercase text-gray-400">Promedio Ventana</span>
+                <p id="avgValue" class="mt-1 text-xl font-bold text-white">--</p>
+                <span id="avgSub" class="text-[11px] text-gray-400">--</span>
+              </div>
+              <div class="rounded-xl border border-borderSubtle bg-bgElevated/70 p-3">
+                <span class="text-[11px] uppercase text-gray-400">Racha Actual</span>
+                <p id="streakValue" class="mt-1 text-xl font-bold text-blue-400">--</p>
+                <span class="text-[11px] text-gray-400">Partidos consecutivos</span>
+              </div>
+              <div class="rounded-xl border border-borderSubtle bg-bgElevated/70 p-3">
+                <span class="text-[11px] uppercase text-gray-400">Rival vs Posición</span>
+                <p id="defRankValue" class="mt-1 text-xl font-bold text-amber-400">--</p>
+                <span id="defAllowedValue" class="text-[11px] text-gray-400">--</span>
+              </div>
+            </div>
+
+            <div class="mt-5 h-72 w-full">
+              <canvas id="propChart"></canvas>
+            </div>
+          </div>
+
+          <div class="rounded-2xl border border-borderSubtle bg-bgCard p-5">
+            <h3 class="mb-3 text-sm font-semibold uppercase tracking-wider text-gray-300">Historial de Partidos</h3>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left text-xs sm:text-sm">
+                <thead>
+                  <tr class="border-b border-borderSubtle text-gray-400">
+                    <th class="py-2 pr-3">Fecha</th>
+                    <th class="py-2 px-3">Rival</th>
+                    <th class="py-2 px-3">Resultado</th>
+                    <th class="py-2 pl-3 text-right">Estado vs Línea</th>
+                  </tr>
+                </thead>
+                <tbody id="gameLogBody" class="divide-y divide-borderSubtle/60"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div class="space-y-6 lg:col-span-4">
+          <div class="rounded-2xl border border-borderSubtle bg-bgCard p-5">
+            <h3 class="text-sm font-semibold uppercase tracking-wider text-gray-300">Cuotas de Referencia</h3>
+            <p class="mt-0.5 text-xs text-gray-400">Comparativa orientativa para la línea activa</p>
+            <div id="oddsList" class="mt-4 space-y-2.5"></div>
+          </div>
+
+          <div class="rounded-2xl border border-borderSubtle bg-bgCard p-5">
+            <h3 class="text-sm font-semibold uppercase tracking-wider text-gray-300">Jugadores del Día</h3>
+            <p class="mt-0.5 text-xs text-gray-400">Ordenados de mayor a menor % de acierto</p>
+            <div id="quickPlayersList" class="mt-3 max-h-96 space-y-2 overflow-y-auto pr-1"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="view-games" class="hidden space-y-4">
+      <div class="rounded-2xl border border-borderSubtle bg-bgCard p-5">
+        <h2 class="text-lg font-bold text-white">Cartelera NBA</h2>
+        <p class="text-xs text-gray-400">Seleccioná un partido para filtrar los jugadores en el tablero principal</p>
+        <div id="gamesGrid" class="mt-4 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3"></div>
+      </div>
+    </section>
+
+    <section id="view-saved" class="hidden space-y-4">
+      <div class="rounded-2xl border border-borderSubtle bg-bgCard p-5">
+        <h2 class="text-lg font-bold text-white">Props Guardados</h2>
+        <p class="text-xs text-gray-400">Tus líneas personalizadas guardadas en este navegador</p>
+        <div id="savedList" class="mt-4 grid grid-cols-1 gap-3 md:grid-cols-2 lg:grid-cols-3"></div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const FALLBACK_DATA = {
+      updatedAt: "Modo respaldo (sin JSON)",
+      games: [
+        { id: "LAL-BOS", away: "LAL", awayName: "Los Angeles Lakers", home: "BOS", homeName: "Boston Celtics", time: "21:00 ET", spread: "BOS -5.5", total: "228.5" }
+      ],
+      players: [
+        {
+          id: "demo-1",
+          name: "Jayson Tatum",
+          team: "BOS",
+          pos: "F",
+          gameId: "LAL-BOS",
+          opponent: "vs LAL",
+          oppFull: "Los Angeles Lakers",
+          dates: ["Nov 14","Nov 16","Nov 18","Nov 20","Nov 22","Nov 25","Nov 27","Nov 29","Dec 01","Dec 03"],
+          opps: ["BKN","TOR","CLE","MIA","MIL","CHI","ATL","NYK","PHI","LAL"],
+          stats: {
+            PTS: { label: "Puntos", line: 26.5, values: [29, 24, 31, 22, 28, 33, 25, 27, 30, 26], defRank: 18, defAllowed: "25.4 PTS/G", odds: [{ book: "Bet365", over: "-112", under: "-108" }] },
+            REB: { label: "Rebotes", line: 8.5, values: [9, 7, 10, 8, 9, 11, 6, 8, 9, 8], defRank: 15, defAllowed: "8.2 REB/G", odds: [{ book: "Bet365", over: "-110", under: "-110" }] },
+            AST: { label: "Asistencias", line: 5.5, values: [6, 5, 7, 4, 6, 5, 7, 5, 6, 6], defRank: 14, defAllowed: "5.3 AST/G", odds: [{ book: "Bet365", over: "-105", under: "-115" }] },
+            FG3M: { label: "Triples", line: 3.5, values: [4, 2, 5, 3, 4, 4, 2, 3, 4, 3], defRank: 16, defAllowed: "3.2 3PM/G", odds: [{ book: "Bet365", over: "+102", under: "-122" }] },
+            PRA: { label: "Pts + Reb + Ast", line: 40.5, values: [44, 36, 48, 34, 43, 49, 38, 40, 45, 40], defRank: 17, defAllowed: "38.9 PRA/G", odds: [{ book: "Bet365", over: "-114", under: "-106" }] }
+          }
+        }
+      ]
+    };
+
+    let DATA = FALLBACK_DATA;
+    let state = {
+      gameFilter: "ALL",
+      playerId: "",
+      stat: "PTS",
+      windowSize: 10,
+      customLine: null,
+      saved: JSON.parse(localStorage.getItem("nba_saved_props_v1") || "[]")
+    };
+
+    let chartInstance = null;
+
+    function getPlayerHitMetrics(player, statKey = state.stat, winSize = state.windowSize, overrideLine = null) {
+      const statObj = (player && player.stats && (player.stats[statKey] || player.stats.PTS)) || null;
+      if (!statObj) return { hitRate: 0, hits: 0, total: 0, line: 0, avg: "0.0" };
+
+      const line = overrideLine !== null ? Number(overrideLine) : Number(statObj.line);
+      const allVals = statObj.values || [];
+      const sliceStart = Math.max(0, allVals.length - winSize);
+      const vals = allVals.slice(sliceStart);
+      const hits = vals.filter(v => v > line).length;
+      const total = vals.length;
+      const hitRate = total ? Math.round((hits / total) * 100) : 0;
+      const avg = total ? (vals.reduce((a, b) => a + b, 0) / total).toFixed(1) : "0.0";
+
+      return { hitRate, hits, total, line, avg };
+    }
+
+    async function loadData() {
+      const badge = document.getElementById("dataSourceBadge");
+      const updatedText = document.getElementById("updatedAtText");
+
+      try {
+        const res = await fetch("./nba_props_data.json", { cache: "no-store" });
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        const json = await res.json();
+
+        if (Array.isArray(json.players) && json.players.length > 0) {
+          DATA = json;
+          badge.textContent = "Datos Reales JSON";
+          badge.className = "rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2 py-0.5 text-[11px] font-medium text-emerald-300";
+          updatedText.textContent = `Actualizado: ${json.updatedAt || "Hoy"} • ${json.players.length} jugadores cargados`;
+        } else {
+          DATA = FALLBACK_DATA;
+          badge.textContent = "JSON sin jugadores";
+          badge.className = "rounded-full border border-amber-500/30 bg-amber-500/10 px-2 py-0.5 text-[11px] font-medium text-amber-300";
+          updatedText.textContent = "nba_props_data.json está vacío; mostrando respaldo.";
+        }
+      } catch (err) {
+        DATA = FALLBACK_DATA;
+        badge.textContent = "Modo Respaldo";
+        badge.className = "rounded-full border border-red-500/30 bg-red-500/10 px-2 py-0.5 text-[11px] font-medium text-red-300";
+        updatedText.textContent = `No se pudo leer nba_props_data.json (${err.message})`;
+      }
+
+      populateGameFilter();
+      populatePlayerSelect(true);
+      renderGamesTab();
+      renderSavedTab();
+      renderDashboard();
+    }
+
+    function getFilteredPlayers() {
+      const base = state.gameFilter === "ALL"
+        ? [...DATA.players]
+        : DATA.players.filter(p => p.gameId === state.gameFilter);
+
+      return base.sort((a, b) => {
+        const metricsA = getPlayerHitMetrics(a);
+        const metricsB = getPlayerHitMetrics(b);
+        if (metricsB.hitRate !== metricsA.hitRate) {
+          return metricsB.hitRate - metricsA.hitRate;
+        }
+        if (metricsB.hits !== metricsA.hits) {
+          return metricsB.hits - metricsA.hits;
+        }
+        return parseFloat(metricsB.avg) - parseFloat(metricsA.avg);
+      });
+    }
+
+    function populateGameFilter() {
+      const select = document.getElementById("gameFilter");
+      select.innerHTML = '<option value="ALL">Todos los partidos</option>';
+      (DATA.games || []).forEach(g => {
+        const opt = document.createElement("option");
+        opt.value = g.id;
+        opt.textContent = `${g.away} @ ${g.home} (${g.time || ""})`;
+        select.appendChild(opt);
+      });
+      select.value = state.gameFilter;
+    }
+
+    function populatePlayerSelect(forceTop = false) {
+      const players = getFilteredPlayers();
+      const select = document.getElementById("playerSelect");
+      select.innerHTML = "";
+
+      if (!players.length) {
+        const opt = document.createElement("option");
+        opt.value = "";
+        opt.textContent = "Sin jugadores en este filtro";
+        select.appendChild(opt);
+        state.playerId = "";
+        return;
+      }
+
+      players.forEach(p => {
+        const { hitRate } = getPlayerHitMetrics(p);
+        const opt = document.createElement("option");
+        opt.value = p.id;
+        opt.textContent = `${hitRate}% • ${p.name} (${p.team} • ${p.opponent})`;
+        select.appendChild(opt);
+      });
+
+      if (forceTop || !players.some(p => p.id === state.playerId)) {
+        state.playerId = players[0].id;
+      }
+      select.value = state.playerId;
+      state.customLine = null;
+    }
+
+    function getActivePlayer() {
+      return DATA.players.find(p => p.id === state.playerId) || getFilteredPlayers()[0] || DATA.players[0];
+    }
+
+    function renderDashboard() {
+      const player = getActivePlayer();
+      if (!player) return;
+
+      const statObj = player.stats[state.stat] || player.stats.PTS;
+      const line = state.customLine !== null ? state.customLine : Number(statObj.line);
+      const allVals = statObj.values || [];
+      const sliceStart = Math.max(0, allVals.length - state.windowSize);
+      const vals = allVals.slice(sliceStart);
+      const dates = (player.dates || []).slice(sliceStart);
+      const opps = (player.opps || []).slice(sliceStart);
+
+      document.getElementById("playerName").textContent = player.name;
+      document.getElementById("playerMeta").textContent = `${player.team} • ${player.pos || "NBA"}`;
+      document.getElementById("playerMatchup").textContent = `${player.opponent} (${player.oppFull || ""})`;
+      document.getElementById("playerContext").textContent = `Métrica: ${statObj.label} • Últimos ${vals.length} partidos`;
+      document.getElementById("lineInput").value = line;
+
+      const { hitRate, hits, avg } = getPlayerHitMetrics(player, state.stat, state.windowSize, line);
+
+      let streak = 0;
+      for (let i = vals.length - 1; i >= 0; i--) {
+        const over = vals[i] > line;
+        if (i === vals.length - 1) {
+          streak = over ? 1 : -1;
+        } else if ((over && streak > 0) || (!over && streak < 0)) {
+          streak += over ? 1 : -1;
+        } else {
+          break;
+        }
+      }
+
+      const hitEl = document.getElementById("hitRateValue");
+      hitEl.textContent = `${hitRate}%`;
+      hitEl.className = `mt-1 text-xl font-bold ${hitRate >= 60 ? "text-emerald-400" : hitRate >= 45 ? "text-amber-400" : "text-red-400"}`;
+      document.getElementById("hitRateSub").textContent = `${hits} de ${vals.length} Over ${line}`;
+
+      document.getElementById("avgValue").textContent = avg;
+      document.getElementById("avgSub").textContent = `Línea actual: ${line}`;
+
+      const streakEl = document.getElementById("streakValue");
+      if (streak > 0) {
+        streakEl.textContent = `${streak} OVER`;
+        streakEl.className = "mt-1 text-xl font-bold text-emerald-400";
+      } else if (streak < 0) {
+        streakEl.textContent = `${Math.abs(streak)} UNDER`;
+        streakEl.className = "mt-1 text-xl font-bold text-red-400";
+      } else {
+        streakEl.textContent = "0";
+        streakEl.className = "mt-1 text-xl font-bold text-gray-300";
+      }
+
+      document.getElementById("defRankValue").textContent = `#${statObj.defRank || 15}`;
+      document.getElementById("defAllowedValue").textContent = statObj.defAllowed || "Promedio NBA";
+
+      renderChart(vals, dates, opps, line, statObj.label);
+      renderGameLog(vals, dates, opps, line);
+      renderOdds(statObj.odds || []);
+      renderQuickPlayers(getFilteredPlayers());
+    }
+
+    function renderChart(vals, dates, opps, line, label) {
+      const ctx = document.getElementById("propChart").getContext("2d");
+      if (chartInstance) chartInstance.destroy();
+
+      const colors = vals.map(v => v > line ? "rgba(16, 185, 129, 0.85)" : "rgba(239, 68, 68, 0.85)");
+      const borders = vals.map(v => v > line ? "#10b981" : "#ef4444");
+      const labels = vals.map((_, i) => `${dates[i] || ""} ${opps[i] ? "(" + opps[i] + ")" : ""}`.trim());
+
+      chartInstance = new Chart(ctx, {
+        type: "bar",
+        data: {
+          labels,
+          datasets: [{
+            label,
+            data: vals,
+            backgroundColor: colors,
+            borderColor: borders,
+            borderWidth: 1,
+            borderRadius: 6
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { display: false },
+            annotation: {
+              annotations: {
+                line1: {
+                  type: "line",
+                  yMin: line,
+                  yMax: line,
+                  borderColor: "#f59e0b",
+                  borderWidth: 2,
+                  borderDash: [6, 6],
+                  label: {
+                    display: true,
+                    content: `Línea ${line}`,
+                    position: "end",
+                    backgroundColor: "#f59e0b",
+                    color: "#0b0e14",
+                    font: { weight: "bold", size: 11 }
+                  }
+                }
+              }
+            }
+          },
+          scales: {
+            x: { ticks: { color: "#9ca3af", font: { size: 11 } }, grid: { display: false } },
+            y: { beginAtZero: true, ticks: { color: "#9ca3af" }, grid: { color: "rgba(255,255,255,0.06)" } }
+          }
+        }
+      });
+    }
+
+    function renderGameLog(vals, dates, opps, line) {
+      const tbody = document.getElementById("gameLogBody");
+      tbody.innerHTML = "";
+      for (let i = vals.length - 1; i >= 0; i--) {
+        const v = vals[i];
+        const isOver = v > line;
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td class="py-2 pr-3 text-gray-300">${dates[i] || "-"}</td>
+          <td class="py-2 px-3 text-gray-300">${opps[i] || "-"}</td>
+          <td class="py-2 px-3 font-bold text-white">${v}</td>
+          <td class="py-2 pl-3 text-right">
+            <span class="rounded-md px-2 py-0.5 text-xs font-semibold ${isOver ? "bg-emerald-500/15 text-emerald-400" : "bg-red-500/15 text-red-400"}">
+              ${isOver ? "OVER" : "UNDER"}
+            </span>
+          </td>
+        `;
+        tbody.appendChild(tr);
+      }
+    }
+
+     function toDecimalOdds(rawOdd) {
+      if (rawOdd === null || rawOdd === undefined) return "1.90";
+      const str = String(rawOdd).trim();
+      const num = parseFloat(str.replace("+", ""));
+      if (Number.isNaN(num)) return "1.90";
+
+      // Si ya está en formato decimal típico (ej: 1.9, 1.91, 2.05)
+      if (!str.includes("+") && !str.includes("-") && num > 1 && num < 20) {
+        return num.toFixed(2);
+      }
+
+      // Conversión desde cuota americana
+      const dec = num > 0 ? (num / 100) + 1 : (100 / Math.abs(num)) + 1;
+      return dec.toFixed(2);
+    }
+
+    function renderOdds(odds) {
+      const box = document.getElementById("oddsList");
+      box.innerHTML = "";
+      odds.forEach(o => {
+        const overDec = toDecimalOdds(o.over);
+        const underDec = toDecimalOdds(o.under);
+        const div = document.createElement("div");
+        div.className = "flex items-center justify-between rounded-xl border border-borderSubtle bg-bgElevated px-3 py-2.5 text-xs";
+        div.innerHTML = `
+          <span class="font-semibold text-white">${o.book}</span>
+          <div class="flex gap-2">
+            <span class="rounded bg-emerald-500/15 px-2 py-1 font-mono text-emerald-300">O ${overDec}</span>
+            <span class="rounded bg-red-500/15 px-2 py-1 font-mono text-red-300">U ${underDec}</span>
+          </div>
+        `;
+        box.appendChild(div);
+      });
+    }
+
+
+    function renderQuickPlayers(players) {
+      const box = document.getElementById("quickPlayersList");
+      box.innerHTML = "";
+      players.forEach(p => {
+        const active = p.id === state.playerId;
+        const { hitRate } = getPlayerHitMetrics(p);
+        const badgeClass = hitRate >= 70
+          ? "bg-emerald-500/20 text-emerald-300"
+          : hitRate >= 50
+            ? "bg-amber-500/20 text-amber-300"
+            : "bg-red-500/20 text-red-300";
+
+        const btn = document.createElement("button");
+        btn.className = `flex w-full items-center justify-between rounded-xl border px-3 py-2 text-left text-xs transition ${
+          active ? "border-accentBlue bg-accentBlue/15 text-white" : "border-borderSubtle bg-bgElevated/60 text-gray-300 hover:bg-bgElevated"
+        }`;
+        btn.innerHTML = `
+          <div>
+            <div class="font-semibold">${p.name}</div>
+            <div class="text-[11px] text-gray-400">${p.team} • ${p.opponent}</div>
+          </div>
+          <span class="rounded px-2 py-0.5 text-[11px] font-bold ${badgeClass}">${hitRate}%</span>
+        `;
+        btn.onclick = () => {
+          state.playerId = p.id;
+          state.customLine = null;
+          document.getElementById("playerSelect").value = p.id;
+          renderDashboard();
+        };
+        box.appendChild(btn);
+      });
+    }
+
+    function renderGamesTab() {
+      const grid = document.getElementById("gamesGrid");
+      grid.innerHTML = "";
+      (DATA.games || []).forEach(g => {
+        const card = document.createElement("div");
+        card.className = "rounded-xl border border-borderSubtle bg-bgElevated p-4";
+        card.innerHTML = `
+          <div class="flex items-center justify-between text-xs text-gray-400">
+            <span>${g.time || "NBA"}</span>
+            <span>${g.total || ""}</span>
+          </div>
+          <div class="mt-2 text-base font-bold text-white">${g.away} @ ${g.home}</div>
+          <div class="text-xs text-gray-400">${g.awayName || ""} vs ${g.homeName || ""}</div>
+          <button class="mt-3 w-full rounded-lg bg-accentBlue px-3 py-1.5 text-xs font-semibold text-white hover:bg-blue-600">
+            Ver jugadores del partido
+          </button>
+        `;
+        card.querySelector("button").onclick = () => {
+          state.gameFilter = g.id;
+          populateGameFilter();
+          populatePlayerSelect(true);
+          renderDashboard();
+          switchTab("dashboard");
+        };
+        grid.appendChild(card);
+      });
+    }
+
+    function renderSavedTab() {
+      document.getElementById("savedCount").textContent = state.saved.length;
+      const box = document.getElementById("savedList");
+      box.innerHTML = "";
+      if (!state.saved.length) {
+        box.innerHTML = '<p class="text-xs text-gray-400">Todavía no guardaste ninguna línea.</p>';
+        return;
+      }
+      state.saved.forEach((item, idx) => {
+        const div = document.createElement("div");
+        div.className = "flex items-center justify-between rounded-xl border border-borderSubtle bg-bgElevated p-3 text-xs";
+        div.innerHTML = `
+          <div>
+            <div class="font-bold text-white">${item.playerName} • ${item.stat}</div>
+            <div class="text-gray-400">Línea: ${item.line} (${item.team})</div>
+          </div>
+          <button class="rounded bg-red-500/20 px-2 py-1 text-red-300 hover:bg-red-500/30">Quitar</button>
+        `;
+        div.querySelector("button").onclick = () => {
+          state.saved.splice(idx, 1);
+          localStorage.setItem("nba_saved_props_v1", JSON.stringify(state.saved));
+          renderSavedTab();
+        };
+        box.appendChild(div);
+      });
+    }
+
+    function switchTab(tabName) {
+      document.querySelectorAll(".tab-btn").forEach(btn => {
+        const isTarget = btn.dataset.tab === tabName;
+        btn.className = `tab-btn rounded-lg px-3 py-1.5 font-medium transition ${
+          isTarget ? "bg-bgElevated text-white" : "text-gray-400 hover:text-white"
+        }`;
+      });
+      ["dashboard", "games", "saved"].forEach(name => {
+        document.getElementById(`view-${name}`).classList.toggle("hidden", name !== tabName);
+      });
+    }
+
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+    });
+
+    document.querySelectorAll(".win-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        state.windowSize = Number(btn.dataset.window);
+        document.querySelectorAll(".win-btn").forEach(b => {
+          b.className = `win-btn rounded-lg py-1.5 text-xs font-semibold transition ${
+            Number(b.dataset.window) === state.windowSize ? "bg-accentBlue text-white" : "text-gray-400 hover:text-white"
+          }`;
+        });
+        populatePlayerSelect(true);
+        renderDashboard();
+      });
+    });
+
+    document.getElementById("gameFilter").addEventListener("change", e => {
+      state.gameFilter = e.target.value;
+      populatePlayerSelect(true);
+      renderDashboard();
+    });
+
+    document.getElementById("playerSelect").addEventListener("change", e => {
+      state.playerId = e.target.value;
+      state.customLine = null;
+      renderDashboard();
+    });
+
+    document.getElementById("statSelect").addEventListener("change", e => {
+      state.stat = e.target.value;
+      populatePlayerSelect(true);
+      renderDashboard();
+    });
+
+    document.getElementById("lineInput").addEventListener("change", e => {
+      const val = parseFloat(e.target.value);
+      if (!Number.isNaN(val)) {
+        state.customLine = val;
+        renderDashboard();
+      }
+    });
+
+    document.getElementById("lineMinus").addEventListener("click", () => {
+      const cur = parseFloat(document.getElementById("lineInput").value) || 0;
+      state.customLine = Math.max(0.5, cur - 0.5);
+      renderDashboard();
+    });
+
+    document.getElementById("linePlus").addEventListener("click", () => {
+      const cur = parseFloat(document.getElementById("lineInput").value) || 0;
+      state.customLine = cur + 0.5;
+      renderDashboard();
+    });
+
+    document.getElementById("savePropBtn").addEventListener("click", () => {
+      const p = getActivePlayer();
+      if (!p) return;
+      const line = parseFloat(document.getElementById("lineInput").value);
+      state.saved.push({ playerName: p.name, team: p.team, stat: state.stat, line });
+      localStorage.setItem("nba_saved_props_v1", JSON.stringify(state.saved));
+      renderSavedTab();
+    });
+
+    loadData();
+  </script>
+</body>
+</html>

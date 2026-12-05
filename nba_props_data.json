@@ -1,0 +1,7377 @@
+{
+  "updatedAt": "05/12/2026 15:51",
+  "games": [
+    {
+      "id": "BOS-DET",
+      "away": "BOS",
+      "awayName": "Boston Celtics",
+      "home": "DET",
+      "homeName": "Detroit Pistons",
+      "time": "7:30 pm ET",
+      "spread": "Línea Live",
+      "total": "O/U Live"
+    },
+    {
+      "id": "MEM-POR",
+      "away": "MEM",
+      "awayName": "Memphis Grizzlies",
+      "home": "POR",
+      "homeName": "Portland Trail Blazers",
+      "time": "10:00 pm ET",
+      "spread": "Línea Live",
+      "total": "O/U Live"
+    }
+  ],
+  "players": [
+    {
+      "id": "1628369",
+      "name": "Jayson Tatum",
+      "team": "BOS",
+      "pos": "F-G",
+      "gameId": "BOS-DET",
+      "opponent": "@ DET",
+      "oppFull": "Detroit Pistons",
+      "dates": [
+        "Oct 20",
+        "Oct 23",
+        "Oct 26",
+        "Oct 27",
+        "Oct 30",
+        "Nov 01",
+        "Nov 02",
+        "Nov 06",
+        "Nov 08",
+        "Nov 10",
+        "Nov 11",
+        "Nov 15",
+        "Nov 16",
+        "Nov 18",
+        "Nov 22",
+        "Nov 24",
+        "Nov 27",
+        "Nov 29",
+        "Nov 30",
+        "Dec 02"
+      ],
+      "opps": [
+        "DET",
+        "NYK",
+        "CHI",
+        "BKN",
+        "CHI",
+        "ORL",
+        "HOU",
+        "CHA",
+        "MIL",
+        "PHI",
+        "TOR",
+        "DAL",
+        "ORL",
+        "DEN",
+        "GSW",
+        "WAS",
+        "ATL",
+        "SAS",
+        "DAL",
+        "CHA"
+      ],
+      "stats": {
+        "PTS": {
+          "label": "Puntos",
+          "line": 25.5,
+          "values": [
+            13,
+            36,
+            23,
+            40,
+            26,
+            32,
+            19,
+            34,
+            21,
+            21,
+            24,
+            32,
+            24,
+            24,
+            27,
+            41,
+            20,
+            23,
+            22,
+            17
+          ],
+          "defRank": 15,
+          "defAllowed": "Promedio NBA",
+          "odds": [
+            {
+              "book": "Bet365",
+              "over": "-110",
+              "under": "-110"
+            },
+            {
+              "book": "Stake",
+              "over": "-108",
+              "under": "-112"
+            },
+            {
+              "book": "1xBet",
+              "over": "-105",
+              "under": "-115"
+            }
+          ]
+        },
+        "REB": {
+          "label": "Rebotes",
+          "line": 8.5,
+          "values": [
+            4,
+            9,
+            7,
+            5,
+            7,
+            4,
+            6,
+            8,
+            4,
+            6,
+            7,
+            6,
+            12,
+            8,
+            10,
+            6,
+            9,
+            7,
+            7,
+            11
+          ],
+          "defRank": 14,
+          "defAllowed": "Promedio NBA",
+          "odds": [
+            {
+              "book": "Bet365",
+              "over": "-115",
+              "under": "-105"
+            },
+            {
+              "book": "Stake",
+              "over": "-112",
+              "under": "-108"
+            },
+            {
+              "book": "1xBet",
+              "over": "-110",
+              "under": "-110"
+            }
+          ]
+        },
+        "AST": {
+          "label": "Asistencias",
+          "line": 6.5,
+          "values": [
+            11,
+            7,
+            6,
+            8,
+            7,
+            7,
+            9,
+            9,
+            6,
+            4,
+            8,
+            6,
+            4,
+            3,
+            6,
+            8,
+            5,
+            7,
+            10,
+            7
+          ],
+          "defRank": 16,
+          "defAllowed": "Promedio NBA",
+          "odds": [
+            {
+              "book": "Bet365",
+              "over": "-110",
+              "under": "-110"
+            },
+            {
+              "book": "Stake",
+              "over": "-114",
+              "under": "-106"
+            },
+            {
+              "book": "1xBet",
+              "over": "-108",
+              "under": "-112"
+            }
+          ]
+        },
+        "FG3M": {
+          "label": "Triples",
+          "line": 2.5,
+          "values": [
+            0,
+            3,
+            2,
+            2,
+            2,
+            1,
+            1,
+            5,
+            5,
+            3,
+            2,
+            5,
+            3,
+            3,
+            4,
+            6,
+            1,
+            1,
+            2,
+            0
+          ],
+          "defRank": 12,
+          "defAllowed": "Promedio NBA",
+          "odds": [
+            {
+              "book": "Bet365",
+              "over": "+105",
+              "under": "-125"
+            },
+            {
+              "book": "Stake",
+              "over": "+100",
+              "under": "-120"
+            },
+            {
+              "book": "1xBet",
+              "over": "+102",
+              "under": "-122"
+            }
+          ]
+        },
+        "PRA": {
+          "label": "Pts + Reb + Ast",
+          "line": 39.5,
+          "values": [
+            28,
+            52,
+            36,
+            53,
+            40,
+            43,
+            34,
+            51,
+            31,
+            31,
+            39,
+            44,
+            40,
+            35,
+            43,
+            55,
+            34,
+            37,
+            39,
+            35
+          ],
+          "defRank": 15,
+          "defAllowed": "Promedio NBA",
+          "odds": [
+            {
+              "book": "Bet365",
+              "over": "-110",
+              "under": "-110"
+            },
+            {
+              "book": "Stake",
+              "over": "-110",
+              "under": "-110"
+            },
+            {
+              "book": "1xBet",
+              "over": "-107",
+              "under": "-113"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "1629011",
+      "name": "Mitchell Robinson",
+      "team": "BOS",
+      "pos": "C-F",
+      "gameId": "BOS-DET",
+      "opponent": "@ DET",
+      "oppFull": "Detroit Pistons",
+      "dates": [
+        "Oct 20",
+        "Oct 23",
+        "Oct 26",
+        "Oct 27",
+        "Oct 30",
+        "Nov 02",
+        "Nov 04",
+        "Nov 06",
+        "Nov 08",
+        "Nov 10",
+        "Nov 11",
+        "Nov 15",
+        "Nov 16",
+        "Nov 18",
+        "Nov 30",
+        "Dec 02"
+      ],
+      "opps": [
+        "DET",
+        "NYK",
+        "CHI",
+        "BKN",
+        "CHI",
+        "HOU",
+        "MIL",
+        "CHA",
+        "MIL",
+        "PHI",
+        "TOR",
+        "DAL",
+        "ORL",
+        "DEN",
+        "DAL",
+        "CHA"
+      ],
+      "stats": {
+        "PTS": {
+          "label": "Puntos",
+          "line": 3.5,
+          "values": [
+            4,
+            4,
+            7,
+            7,
+            11,
+            4,
+            3,
+            6,
+            12,
+            2,
+            2,
+            0,
+            4,
+            6,
+            5,
+            2
+          ],
+          "defRank": 15,
+          "defAllowed": "Promedio NBA",
+          "odds": [
+            {
+              "book": "Bet365",
+              "over": "-110",
+              "under": "-110"
+            },
+            {
+              "book": "Stake",
+              "over": "-108",
+              "under": "-112"
+            },
+            {
+              "book": "1xBet",
+              "over": "-105",
+              "under": "-115"
+            }
+          ]
+        },
+        "REB": {
+          "label": "Rebotes",
+          "line": 5.5,
+          "values": [
+            3,
+            4,
+            7,
+            5,
+            4,
+            4,
+            10,
+            7,
+            7,
+            6,
+            2,
+            7,
+            5,
+            4,
+            8,
+            5
+          ],
+          "defRank": 14,
+          "defAllowed": "Promedio NBA",
+          "odds": [
+            {
+              "book": "Bet365",
+              "over": "-115",
+              "under": "-105"
+            },
+            {
+              "book": "Stake",
+              "over": "-112",
+              "under": "-108"
+            },
+            {
+              "book": "1xBet",
+              "over": "-110",
+              "under": "-110"
+            }
+          ]
+        },
+        "AST": {
+          "label": "Asistencias",
+          "line": 0.5,
+          "values": [
+            1,
+            2,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            2,
+            2,
+            0,
+            1,
+            2,
+            1,
+            0,
+            1
+          ],
+          "defRank": 16,
+          "defAllowed": "Promedio NBA",
+          "odds": [
+            {
+              "book": "Bet365",
+              "over": "-110",
+              "under": "-110"
+            },
+            {
+              "book": "Stake",
+              "over": "-114",
+              "under": "-106"
+            },
+            {
+              "book": "1xBet",
+              "over": "-108",
+              "under": "-112"
+            }
+          ]
+        },
+        "FG3M": {
+          "label": "Triples",
+          "line": -0.5,
+          "values": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "defRank": 12,
+          "defAllowed": "Promedio NBA",
+          "odds": [
+            {
+              "book": "Bet365",
+              "over": "+105",
+              "under": "-125"
+            },
+            {
+              "book": "Stake",
+              "over": "+100",
+              "under": "-120"
+            },
+            {
+              "book": "1xBet",
+              "over": "+102",
+              "under": "-122"
+            }
+          ]
+        },
+        "PRA": {
+          "label": "Pts + Reb + Ast",
+          "line": 11.5,
+          "values": [
+            8,
+            10,
+            14,
+            12,
+            15,
+            8,
+            14,
+            13,
+            21,
+            10,
+            4,
+            8,
+            11,
+            11,
+            13,
+            8
+          ],
+          "defRank": 15,
+          "defAllowed": "Promedio NBA",
+          "odds": [
+            {
+              "book": "Bet365",
+              "over": "-110",
+              "under": "-110"
+            },
+            {
+              "book": "Stake",
+              "over": "-110",
+              "under": "-110"
+            },
+            {
+              "book": "1xBet",
+              "over": "-107",
+              "under": "-113"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "1628401",
+      "name": "Derrick White",
+      "team": "BOS",
+      "pos": "G",
+      "gameId": "BOS-DET",
+      "opponent": "@ DET",
+      "oppFull": "Detroit Pistons",
+      "dates": [
+        "Oct 23",
+        "Oct 26",
+        "Oct 27",
+        "Oct 30",
+        "Nov 01",
+        "Nov 02",
+        "Nov 04",
+        "Nov 06",
+        "Nov 08",
+        "Nov 10",
+        "Nov 11",
+        "Nov 15",
+        "Nov 16",
+        "Nov 18",
+        "Nov 22",
+        "Nov 24",
+        "Nov 27",
+        "Nov 29",
+        "Nov 30",
+        "Dec 02"
+      ],
+      "opps": [
+        "NYK",
+        "CHI",
+        "BKN",
+        "CHI",
+        "ORL",
+        "HOU",
+        "MIL",
+        "CHA",
+        "MIL",
+        "PHI",
+        "TOR",
+        "DAL",
+        "ORL",
+        "DEN",
+        "GSW",
+        "WAS",
+        "ATL",
+        "SAS",
+        "DAL",
+        "CHA"
+      ],
+      "stats": {
+        "PTS": {
+          "label": "Puntos",
+          "line": 13.5,
+          "values": [
+            12,
+            5,
+            16,
+            9,
+            12,
+            7,
+            24,
+            18,
+            9,
+            5,
+            19,
+            16,
+            9,
+            12,
+            14,
+            6,
+            13,
+            14,
+            12,
+            18
+          ],
+          "defRank": 15,
+          "defAllowed": "Promedio NBA",
+          "odds": [
+            {
+              "book": "Bet365",
+              "over": "-110",
+              "under": "-110"
+            },
+            {
+              "book": "Stake",
+              "over": "-108",
+              "under": "-112"
+            },
+            {
+              "book": "1xBet",
+              "over": "-105",
+              "under": "-115"
+            }
+          ]
+        },
+        "REB": {
+          "label": "Rebotes",
+          "line": 2.5,
+          "values": [
+            4,
+            6,
+            5,
+            2,
+            2,
+            2,
+            4,
+            4,
+            3,
+            1,
+            1,
+            4,
+            3,
+            3,
+            3,
+            7,
+            3,
+            5,
+            1,
+            2
+          ],
+          "defRank": 14,
+          "defAllowed": "Promedio NBA",
+          "odds": [
+            {
+              "book": "Bet365",
+              "over": "-115",
+              "under": "-105"
+            },
+            {
+              "book": "Stake",
+              "over": "-112",
+              "under": "-108"
+            },
+            {
+              "book": "1xBet",
+              "over": "-110",
+              "under": "-110"
+            }
+          ]
+        },
+        "AST": {
+          "label": "Asistencias",
+          "line": 4.5,
+          "values": [
+            6,
+            4,
+            7,
+            4,
+            2,
+            3,
+            7,
+            5,
+            7,
+            3,
+            7,
+            2,
+            2,
+            8,
+            5,
+            5,
+            0,
+            5,
+            8,
+            4
+          ],
+          "defRank": 16,
+          "defAllowed": "Promedio NBA",
+          "odds": [
+            {
+              "book": "Bet365",
+              "over": "-110",
+              "under": "-110"
+            },
+            {
+              "book": "Stake",
+              "over": "-114",
+              "under": "-106"
+            },
+            {
+              "book": "1xBet",
+              "over": "-108",
+              "under": "-112"
+            }
+          ]
+        },
+        "FG3M": {
+          "label": "Triples",
+          "line": 1.5,
+          "values": [
+            2,
+            1,
+            1,
+            1,
+            2,
+            1,
+            1,
+            4,
+            1,
+            1,
+            3,
+            4,
+            1,
+            0,
+            2,
+            2,
+            2,
+            2,
+            2,
+            4
+          ],
+          "defRank": 12,
+          "defAllowed": "Promedio NBA",
+          "odds": [
+            {
+              "book": "Bet365",
+              "over": "+105",
+              "under": "-125"
+            },
+            {
+              "book": "Stake",
+              "over": "+100",
+              "under": "-120"
+            },
+            {
+              "book": "1xBet",
+              "over": "+102",
+              "under": "-122"
+            }
+          ]
+        },
+        "PRA": {
+          "label": "Pts + Reb + Ast",
+          "line": 20.5,
+          "values": [
+            22,
+            15,
+            28,
+            15,
+            16,
+            12,
+            35,
+            27,
+            19,
+            9,
+            27,
+            22,
+            14,
+            23,
+            22,
+            18,
+            16,
+            24,
+            21,
+            24
+          ],
+          "defRank": 15,
+          "defAllowed": "Promedio NBA",
+          "odds": [
+            {
+              "book": "Bet365",
+              "over": "-110",
+              "under": "-110"
+            },
+            {
+              "book": "Stake",
+              "over": "-110",
+              "under": "-110"
+            },
+            {
+              "book": "1xBet",
+              "over": "-107",
+              "under": "-113"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "1630202",
+      "name": "Payton Pritchard",
+      "team": "BOS",
+      "pos": "G",
+      "gameId": "BOS-DET",
+      "opponent": "@ DET",
+      "oppFull": "Detroit Pistons",
+      "dates": [
+        "Oct 26",
+        "Oct 27",
+        "Oct 30",
+        "Nov 01",
+        "Nov 02",
+        "Nov 04",
+        "Nov 06",
+        "Nov 08",
+        "Nov 10",
+        "Nov 11",
+        "Nov 15",
+        "Nov 16",
+        "Nov 18",
+        "Nov 21",
+        "Nov 22",
+        "Nov 24",
+        "Nov 27",
+        "Nov 29",
+        "Nov 30",
+        "Dec 02"
+      ],
+      "opps": [
+        "CHI",
+        "BKN",
+        "CHI",
+        "ORL",
+        "HOU",
+        "MIL",
+        "CHA",
+        "MIL",
+        "PHI",
+        "TOR",
+        "DAL",
+        "ORL",
+        "DEN",
+        "SAC",
+        "GSW",
+        "WAS",
+        "ATL",
+        "SAS",
+        "DAL",
+        "CHA"
+      ],
+      "stats": {
+        "PTS": {
+          "label": "Puntos",
+          "line": 12.5,
+          "values": [
+            28,
+            4,
+            30,
+            7,
+            4,
+            10,
+            12,
+            12,
+            18,
+            14,
+            10,
+            21,
+            15,
+            9,
+            5,
+            14,
+            10,
+            9,
+            17,
+            16
+          ],
+          "defRank": 15,
+          "defAllowed": "Promedio NBA",
+          "odds": [
+            {
+              "book": "Bet365",
+              "over": "-110",
+              "under": "-110"
+            },
+            {
+              "book": "Stake",
+              "over": "-108",
+              "under": "-112"
+            },
+            {
+              "book": "1xBet",
+              "over": "-105",
+              "under": "-115"
+            }
+          ]
+        },
+        "REB": {
+          "label": "Rebotes",
+          "line": 2.5,
+          "values": [
+            1,
+            2,
+            3,
+            7,
+            3,
+            1,
+            6,
+            5,
+            6,
+            1,
+            1,
+            4,
+            1,
+            6,
+            1,
+            4,
+            3,
+            2,
+            1,
+            3
+          ],
+          "defRank": 14,
+          "defAllowed": "Promedio NBA",
+          "odds": [
+            {
+              "book": "Bet365",
+              "over": "-115",
+              "under": "-105"
+            },
+            {
+              "book": "Stake",
+              "over": "-112",
+              "under": "-108"
+            },
+            {
+              "book": "1xBet",
+              "over": "-110",
+              "under": "-110"
+            }
+          ]
+        },
+        "AST": {
+          "label": "Asistencias",
+          "line": 4.5,
+          "values": [
+            4,
+            6,
+            3,
+            3,
+            3,
+            5,
+            5,
+            4,
+            5,
+            1,
+            6,
+            5,
+            2,
+            8,
+            4,
+            2,
+            4,
+            9,
+            2,
+            5
+          ],
+          "defRank": 16,
+          "defAllowed": "Promedio NBA",
+          "odds": [
+            {
+              "book": "Bet365",
+              "over": "-110",
+              "under": "-110"
+            },
+            {
+              "book": "Stake",
+              "over": "-114",
+              "under": "-106"
+            },
+            {
+              "book": "1xBet",
+              "over": "-108",
+              "under": "-112"
+            }
+          ]
+        },
+        "FG3M": {
+          "label": "Triples",
+          "line": 2.5,
+          "values": [
+            7,
+            0,
+            3,
+            0,
+            0,
+            0,
+            4,
+            4,
+            4,
+            2,
+            2,
+            4,
+            3,
+            0,
+            1,
+            4,
+            2,
+            3,
+            4,
+            2
+          ],
+          "defRank": 12,
+          "defAllowed": "Promedio NBA",
+          "odds": [
+            {
+              "book": "Bet365",
+              "over": "+105",
+              "under": "-125"
+            },
+            {
+              "book": "Stake",
+              "over": "+100",
+              "under": "-120"
+            },
+            {
+              "book": "1xBet",
+              "over": "+102",
+              "under": "-122"
+            }
+          ]
+        },
+        "PRA": {
+          "label": "Pts + Reb + Ast",
+          "line": 19.5,
+          "values": [
+            33,
+            12,
+            36,
+            17,
+            10,
+            16,
+            23,
+            21,
+            29,
+            16,
+            17,
+            30,
+            18,
+            23,
+            10,
+            20,
+            17,
+            20,
+            20,
+            24
+          ],
+          "defRank": 15,
+          "defAllowed": "Promedio NBA",
+          "odds": [
+            {
+              "book": "Bet365",
+              "over": "-110",
+              "under": "-110"
+            },
+            {
+              "book": "Stake",
+              "over": "-110",
+              "under": "-110"
+            },
+            {
+              "book": "1xBet",
+              "over": "-107",
+              "under": "-113"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "202331",
+      "name": "Paul George",
+      "team": "BOS",
+      "pos": "F",
+      "gameId": "BOS-DET",
+      "opponent": "@ DET",
+      "oppFull": "Detroit Pistons",
+      "dates": [
+        "Oct 20",
+        "Oct 23",
+        "Oct 26",
+        "Oct 27",
+        "Oct 30",
+        "Nov 01",
+        "Nov 04",
+        "Nov 06",
+        "Nov 08",
+        "Nov 10",
+        "Nov 15",
+        "Nov 16",
+        "Nov 18",
+        "Nov 21",
+        "Nov 24",
+        "Nov 27",
+        "Nov 29",
+        "Dec 02"
+      ],
+      "opps": [
+        "DET",
+        "NYK",
+        "CHI",
+        "BKN",
+        "CHI",
+        "ORL",
+        "MIL",
+        "CHA",
+        "MIL",
+        "PHI",
+        "DAL",
+        "ORL",
+        "DEN",
+        "SAC",
+        "WAS",
+        "ATL",
+        "SAS",
+        "CHA"
+      ],
+      "stats": {
+        "PTS": {
+          "label": "Puntos",
+          "line": 18.5,
+          "values": [
+            38,
+            15,
+            16,
+            20,
+            18,
+            17,
+            25,
+            8,
+            27,
+            36,
+            7,
+            22,
+            10,
+            19,
+            28,
+            8,
+            12,
+            21
+          ],
+          "defRank": 15,
+          "defAllowed": "Promedio NBA",
+          "odds": [
+            {
+              "book": "Bet365",
+              "over": "-110",
+              "under": "-110"
+            },
+            {
+              "book": "Stake",
+              "over": "-108",
+              "under": "-112"
+            },
+            {
+              "book": "1xBet",
+              "over": "-105",
+              "under": "-115"
+            }
+          ]
+        },
+        "REB": {
+          "label": "Rebotes",
+          "line": 4.5,
+          "values": [
+            5,
+            7,
+            5,
+            7,
+            6,
+            6,
+            3,
+            5,
+            3,
+            5,
+            7,
+            8,
+            4,
+            8,
+            4,
+            3,
+            3,
+            1
+          ],
+          "defRank": 14,
+          "defAllowed": "Promedio NBA",
+          "odds": [
+            {
+              "book": "Bet365",
+              "over": "-115",
+              "under": "-105"
+            },
+            {
+              "book": "Stake",
+              "over": "-112",
+              "under": "-108"
+            },
+            {
+              "book": "1xBet",
+              "over": "-110",
+              "under": "-110"
+            }
+          ]
+        },
+        "AST": {
+          "label": "Asistencias",
+          "line": 3.5,
+          "values": [
+            3,
+            2,
+            2,
+            7,
+            8,
+            8,
+            5,
+            1,
+            1,
+            1,
+            6,
+            3,
+            1,
+            5,
+            9,
+            1,
+            4,
+            5
+          ],
+          "defRank": 16,
+          "defAllowed": "Promedio NBA",
+          "odds": [
+            {
+              "book": "Bet365",
+              "over": "-110",
+              "under": "-110"
+            },
+            {
+              "book": "Stake",
+              "over": "-114",
+              "under": "-106"
+            },
+            {
+              "book": "1xBet",
+              "over": "-108",
+              "under": "-112"
+            }
+          ]
+        },
+        "FG3M": {
+          "label": "Triples",
+          "line": 2.5,
+          "values": [
+            7,
+            3,
+            3,
+            1,
+            2,
+            3,
+            5,
+            2,
+            5,
+            6,
+            1,
+            5,
+            1,
+            2,
+            6,
+            2,
+            1,
+            3
+          ],
+          "defRank": 12,
+          "defAllowed": "Promedio NBA",
+          "odds": [
+            {
+              "book": "Bet365",
+              "over": "+105",
+              "under": "-125"
+            },
+            {
+              "book": "Stake",
+              "over": "+100",
+              "under": "-120"
+            },
+            {
+              "book": "1xBet",
+              "over": "+102",
+              "under": "-122"
+            }
+          ]
+        },
+        "PRA": {
+          "label": "Pts + Reb + Ast",
+          "line": 26.5,
+          "values": [
+            46,
+            24,
+            23,
+            34,
+            32,
+            31,
+            33,
+            14,
+            31,
+            42,
+            20,
+            33,
+            15,
+            32,
+            41,
+            12,
+            19,
+            27
+          ],
+          "defRank": 15,
+          "defAllowed": "Promedio NBA",
+          "odds": [
+            {
+              "book": "Bet365",
+              "over": "-110",
+              "under": "-110"
+            },
+            {
+              "book": "Stake",
+              "over": "-110",
+              "under": "-110"
+            },
+            {
+              "book": "1xBet",
+              "over": "-107",
+              "under": "-113"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "1642864",
+      "name": "Hugo González",
+      "team": "BOS",
+      "pos": "G",
+      "gameId": "BOS-DET",
+      "opponent": "@ DET",
+      "oppFull": "Detroit Pistons",
+      "dates": [
+        "Oct 26",
+        "Oct 27",
+        "Oct 30",
+        "Nov 01",
+        "Nov 02",
+        "Nov 04",
+        "Nov 06",
+        "Nov 08",
+        "Nov 10",
+        "Nov 11",
+        "Nov 15",
+        "Nov 16",
+        "Nov 18",
+        "Nov 21",
+        "Nov 22",
+        "Nov 24",
+        "Nov 27",
+        "Nov 29",
+        "Nov 30",
+        "Dec 02"
+      ],
+      "opps": [
+        "CHI",
+        "BKN",
+        "CHI",
+        "ORL",
+        "HOU",
+        "MIL",
+        "CHA",
+        "MIL",
+        "PHI",
+        "TOR",
+        "DAL",
+        "ORL",
+        "DEN",
+        "SAC",
+        "GSW",
+        "WAS",
+        "ATL",
+        "SAS",
+        "DAL",
+        "CHA"
+      ],
+      "stats": {
+        "PTS": {
+          "label": "Puntos",
+          "line": 3.5,
+          "values": [
+            13,
+            0,
+            0,
+            7,
+            6,
+            4,
+            8,
+            0,
+            10,
+            0,
+            9,
+            0,
+            2,
+            5,
+            6,
+            0,
+            9,
+            0,
+            6,
+            3
+          ],
+          "defRank": 15,
+          "defAllowed": "Promedio NBA",
+          "odds": [
+            {
+              "book": "Bet365",
+              "over": "-110",
+              "under": "-110"
+            },
+            {
+              "book": "Stake",
+              "over": "-108",
+              "under": "-112"
+            },
+            {
+              "book": "1xBet",
+              "over": "-105",
+              "under": "-115"
+            }
+          ]
+        },
+        "REB": {
+          "label": "Rebotes",
+          "line": 3.5,
+          "values": [
+            5,
+            2,
+            2,
+            1,
+            3,
+            2,
+            1,
+            2,
+            3,
+            1,
+            5,
+            2,
+            6,
+            4,
+            2,
+            5,
+            3,
+            0,
+            7,
+            1
+          ],
+          "defRank": 14,
+          "defAllowed": "Promedio NBA",
+          "odds": [
+            {
+              "book": "Bet365",
+              "over": "-115",
+              "under": "-105"
+            },
+            {
+              "book": "Stake",
+              "over": "-112",
+              "under": "-108"
+            },
+            {
+              "book": "1xBet",
+              "over": "-110",
+              "under": "-110"
+            }
+          ]
+        },
+        "AST": {
+          "label": "Asistencias",
+          "line": 0.5,
+          "values": [
+            2,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            1,
+            2,
+            0,
+            2,
+            0,
+            0,
+            1,
+            0,
+            0,
+            1,
+            1,
+            4,
+            2
+          ],
+          "defRank": 16,
+          "defAllowed": "Promedio NBA",
+          "odds": [
+            {
+              "book": "Bet365",
+              "over": "-110",
+              "under": "-110"
+            },
+            {
+              "book": "Stake",
+              "over": "-114",
+              "under": "-106"
+            },
+            {
+              "book": "1xBet",
+              "over": "-108",
+              "under": "-112"
+            }
+          ]
+        },
+        "FG3M": {
+          "label": "Triples",
+          "line": 0.5,
+          "values": [
+            1,
+            0,
+            0,
+            1,
+            0,
+            0,
+            1,
+            0,
+            2,
+            0,
+            2,
+            0,
+            0,
+            1,
+            2,
+            0,
+            1,
+            0,
+            1,
+            1
+          ],
+          "defRank": 12,
+          "defAllowed": "Promedio NBA",
+          "odds": [
+            {
+              "book": "Bet365",
+              "over": "+105",
+              "under": "-125"
+            },
+            {
+              "book": "Stake",
+              "over": "+100",
+              "under": "-120"
+            },
+            {
+              "book": "1xBet",
+              "over": "+102",
+              "under": "-122"
+            }
+          ]
+        },
+        "PRA": {
+          "label": "Pts + Reb + Ast",
+          "line": 8.5,
+          "values": [
+            20,
+            2,
+            2,
+            9,
+            9,
+            6,
+            9,
+            3,
+            15,
+            1,
+            16,
+            2,
+            8,
+            10,
+            8,
+            5,
+            13,
+            1,
+            17,
+            6
+          ],
+          "defRank": 15,
+          "defAllowed": "Promedio NBA",
+          "odds": [
+            {
+              "book": "Bet365",
+              "over": "-110",
+              "under": "-110"
+            },
+            {
+              "book": "Stake",
+              "over": "-110",
+              "under": "-110"
+            },
+            {
+              "book": "1xBet",
+              "over": "-107",
+              "under": "-113"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "1630573",
+      "name": "Sam Hauser",
+      "team": "BOS",
+      "pos": "F",
+      "gameId": "BOS-DET",
+      "opponent": "@ DET",
+      "oppFull": "Detroit Pistons",
+      "dates": [
+        "Oct 26",
+        "Oct 27",
+        "Oct 30",
+        "Nov 01",
+        "Nov 02",
+        "Nov 04",
+        "Nov 06",
+        "Nov 08",
+        "Nov 10",
+        "Nov 11",
+        "Nov 15",
+        "Nov 16",
+        "Nov 18",
+        "Nov 21",
+        "Nov 22",
+        "Nov 24",
+        "Nov 27",
+        "Nov 29",
+        "Nov 30",
+        "Dec 02"
+      ],
+      "opps": [
+        "CHI",
+        "BKN",
+        "CHI",
+        "ORL",
+        "HOU",
+        "MIL",
+        "CHA",
+        "MIL",
+        "PHI",
+        "TOR",
+        "DAL",
+        "ORL",
+        "DEN",
+        "SAC",
+        "GSW",
+        "WAS",
+        "ATL",
+        "SAS",
+        "DAL",
+        "CHA"
+      ],
+      "stats": {
+        "PTS": {
+          "label": "Puntos",
+          "line": 7.5,
+          "values": [
+            11,
+            11,
+            6,
+            3,
+            2,
+            11,
+            9,
+            7,
+            12,
+            8,
+            8,
+            12,
+            9,
+            14,
+            3,
+            4,
+            8,
+            8,
+            6,
+            9
+          ],
+          "defRank": 15,
+          "defAllowed": "Promedio NBA",
+          "odds": [
+            {
+              "book": "Bet365",
+              "over": "-110",
+              "under": "-110"
+            },
+            {
+              "book": "Stake",
+              "over": "-108",
+              "under": "-112"
+            },
+            {
+              "book": "1xBet",
+              "over": "-105",
+              "under": "-115"
+            }
+          ]
+        },
+        "REB": {
+          "label": "Rebotes",
+          "line": 2.5,
+          "values": [
+            4,
+            4,
+            3,
+            2,
+            2,
+            2,
+            3,
+            3,
+            4,
+            9,
+            1,
+            1,
+            2,
+            6,
+            1,
+            3,
+            2,
+            5,
+            3,
+            1
+          ],
+          "defRank": 14,
+          "defAllowed": "Promedio NBA",
+          "odds": [
+            {
+              "book": "Bet365",
+              "over": "-115",
+              "under": "-105"
+            },
+            {
+              "book": "Stake",
+              "over": "-112",
+              "under": "-108"
+            },
+            {
+              "book": "1xBet",
+              "over": "-110",
+              "under": "-110"
+            }
+          ]
+        },
+        "AST": {
+          "label": "Asistencias",
+          "line": 1.5,
+          "values": [
+            1,
+            0,
+            2,
+            0,
+            1,
+            0,
+            3,
+            1,
+            2,
+            0,
+            0,
+            2,
+            2,
+            2,
+            2,
+            1,
+            0,
+            1,
+            2,
+            1
+          ],
+          "defRank": 16,
+          "defAllowed": "Promedio NBA",
+          "odds": [
+            {
+              "book": "Bet365",
+              "over": "-110",
+              "under": "-110"
+            },
+            {
+              "book": "Stake",
+              "over": "-114",
+              "under": "-106"
+            },
+            {
+              "book": "1xBet",
+              "over": "-108",
+              "under": "-112"
+            }
+          ]
+        },
+        "FG3M": {
+          "label": "Triples",
+          "line": 2.5,
+          "values": [
+            3,
+            3,
+            2,
+            1,
+            0,
+            3,
+            3,
+            1,
+            4,
+            2,
+            2,
+            4,
+            3,
+            4,
+            1,
+            1,
+            2,
+            2,
+            2,
+            3
+          ],
+          "defRank": 12,
+          "defAllowed": "Promedio NBA",
+          "odds": [
+            {
+              "book": "Bet365",
+              "over": "+105",
+              "under": "-125"
+            },
+            {
+              "book": "Stake",
+              "over": "+100",
+              "under": "-120"
+            },
+            {
+              "book": "1xBet",
+              "over": "+102",
+              "under": "-122"
+            }
+          ]
+        },
+        "PRA": {
+          "label": "Pts + Reb + Ast",
+          "line": 11.5,
+          "values": [
+            16,
+            15,
+            11,
+            5,
+            5,
+            13,
+            15,
+            11,
+            18,
+            17,
+            9,
+            15,
+            13,
+            22,
+            6,
+            8,
+            10,
+            14,
+            11,
+            11
+          ],
+          "defRank": 15,
+          "defAllowed": "Promedio NBA",
+          "odds": [
+            {
+              "book": "Bet365",
+              "over": "-110",
+              "under": "-110"
+            },
+            {
+              "book": "Stake",
+              "over": "-110",
+              "under": "-110"
+            },
+            {
+              "book": "1xBet",
+              "over": "-107",
+              "under": "-113"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "1630595",
+      "name": "Cade Cunningham",
+      "team": "DET",
+      "pos": "G",
+      "gameId": "BOS-DET",
+      "opponent": "vs BOS",
+      "oppFull": "Boston Celtics",
+      "dates": [
+        "Oct 20",
+        "Oct 23",
+        "Oct 25",
+        "Oct 27",
+        "Oct 28",
+        "Oct 30",
+        "Nov 02",
+        "Nov 04",
+        "Nov 08",
+        "Nov 09",
+        "Nov 12",
+        "Nov 14",
+        "Nov 17",
+        "Nov 20",
+        "Nov 22"
+      ],
+      "opps": [
+        "BOS",
+        "MIA",
+        "PHI",
+        "NYK",
+        "CHA",
+        "BKN",
+        "CHA",
+        "PHI",
+        "LAL",
+        "WAS",
+        "WAS",
+        "MIA",
+        "SAS",
+        "TOR",
+        "ATL"
+      ],
+      "stats": {
+        "PTS": {
+          "label": "Puntos",
+          "line": 24.5,
+          "values": [
+            22,
+            16,
+            26,
+            19,
+            30,
+            20,
+            33,
+            26,
+            14,
+            17,
+            52,
+            33,
+            27,
+            23,
+            5
+          ],
+          "defRank": 15,
+          "defAllowed": "Promedio NBA",
+          "odds": [
+            {
+              "book": "Bet365",
+              "over": "-110",
+              "under": "-110"
+            },
+            {
+              "book": "Stake",
+              "over": "-108",
+              "under": "-112"
+            },
+            {
+              "book": "1xBet",
+              "over": "-105",
+              "under": "-115"
+            }
+          ]
+        },
+        "REB": {
+          "label": "Rebotes",
+          "line": 4.5,
+          "values": [
+            4,
+            2,
+            8,
+            9,
+            5,
+            5,
+            5,
+            7,
+            4,
+            3,
+            5,
+            5,
+            5,
+            5,
+            4
+          ],
+          "defRank": 14,
+          "defAllowed": "Promedio NBA",
+          "odds": [
+            {
+              "book": "Bet365",
+              "over": "-115",
+              "under": "-105"
+            },
+            {
+              "book": "Stake",
+              "over": "-112",
+              "under": "-108"
+            },
+            {
+              "book": "1xBet",
+              "over": "-110",
+              "under": "-110"
+            }
+          ]
+        },
+        "AST": {
+          "label": "Asistencias",
+          "line": 8.5,
+          "values": [
+            8,
+            8,
+            8,
+            8,
+            7,
+            4,
+            7,
+            11,
+            8,
+            7,
+            11,
+            8,
+            6,
+            9,
+            15
+          ],
+          "defRank": 16,
+          "defAllowed": "Promedio NBA",
+          "odds": [
+            {
+              "book": "Bet365",
+              "over": "-110",
+              "under": "-110"
+            },
+            {
+              "book": "Stake",
+              "over": "-114",
+              "under": "-106"
+            },
+            {
+              "book": "1xBet",
+              "over": "-108",
+              "under": "-112"
+            }
+          ]
+        },
+        "FG3M": {
+          "label": "Triples",
+          "line": 1.5,
+          "values": [
+            1,
+            2,
+            3,
+            2,
+            4,
+            1,
+            4,
+            1,
+            1,
+            0,
+            3,
+            3,
+            1,
+            2,
+            1
+          ],
+          "defRank": 12,
+          "defAllowed": "Promedio NBA",
+          "odds": [
+            {
+              "book": "Bet365",
+              "over": "+105",
+              "under": "-125"
+            },
+            {
+              "book": "Stake",
+              "over": "+100",
+              "under": "-120"
+            },
+            {
+              "book": "1xBet",
+              "over": "+102",
+              "under": "-122"
+            }
+          ]
+        },
+        "PRA": {
+          "label": "Pts + Reb + Ast",
+          "line": 38.5,
+          "values": [
+            34,
+            26,
+            42,
+            36,
+            42,
+            29,
+            45,
+            44,
+            26,
+            27,
+            68,
+            46,
+            38,
+            37,
+            24
+          ],
+          "defRank": 15,
+          "defAllowed": "Promedio NBA",
+          "odds": [
+            {
+              "book": "Bet365",
+              "over": "-110",
+              "under": "-110"
+            },
+            {
+              "book": "Stake",
+              "over": "-110",
+              "under": "-110"
+            },
+            {
+              "book": "1xBet",
+              "over": "-107",
+              "under": "-113"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "1641842",
+      "name": "Ronald Holland II",
+      "team": "DET",
+      "pos": "F",
+      "gameId": "BOS-DET",
+      "opponent": "vs BOS",
+      "oppFull": "Boston Celtics",
+      "dates": [
+        "Oct 20",
+        "Oct 23",
+        "Oct 25",
+        "Oct 27",
+        "Oct 28",
+        "Oct 30",
+        "Nov 02",
+        "Nov 04",
+        "Nov 08",
+        "Nov 09",
+        "Nov 12",
+        "Nov 14",
+        "Nov 22",
+        "Nov 24",
+        "Nov 27",
+        "Nov 29",
+        "Nov 30",
+        "Dec 02"
+      ],
+      "opps": [
+        "BOS",
+        "MIA",
+        "PHI",
+        "NYK",
+        "CHA",
+        "BKN",
+        "CHA",
+        "PHI",
+        "LAL",
+        "WAS",
+        "WAS",
+        "MIA",
+        "ATL",
+        "ORL",
+        "MIL",
+        "ORL",
+        "DEN",
+        "MEM"
+      ],
+      "stats": {
+        "PTS": {
+          "label": "Puntos",
+          "line": 5.5,
+          "values": [
+            0,
+            8,
+            2,
+            4,
+            0,
+            18,
+            11,
+            3,
+            5,
+            1,
+            2,
+            5,
+            2,
+            13,
+            7,
+            16,
+            3,
+            6
+          ],
+          "defRank": 15,
+          "defAllowed": "Promedio NBA",
+          "odds": [
+            {
+              "book": "Bet365",
+              "over": "-110",
+              "under": "-110"
+            },
+            {
+              "book": "Stake",
+              "over": "-108",
+              "under": "-112"
+            },
+            {
+              "book": "1xBet",
+              "over": "-105",
+              "under": "-115"
+            }
+          ]
+        },
+        "REB": {
+          "label": "Rebotes",
+          "line": 3.5,
+          "values": [
+            1,
+            5,
+            9,
+            3,
+            2,
+            3,
+            2,
+            2,
+            2,
+            5,
+            5,
+            7,
+            4,
+            3,
+            7,
+            3,
+            2,
+            3
+          ],
+          "defRank": 14,
+          "defAllowed": "Promedio NBA",
+          "odds": [
+            {
+              "book": "Bet365",
+              "over": "-115",
+              "under": "-105"
+            },
+            {
+              "book": "Stake",
+              "over": "-112",
+              "under": "-108"
+            },
+            {
+              "book": "1xBet",
+              "over": "-110",
+              "under": "-110"
+            }
+          ]
+        },
+        "AST": {
+          "label": "Asistencias",
+          "line": 1.5,
+          "values": [
+            1,
+            4,
+            4,
+            2,
+            1,
+            2,
+            0,
+            0,
+            1,
+            2,
+            2,
+            3,
+            0,
+            1,
+            1,
+            0,
+            6,
+            2
+          ],
+          "defRank": 16,
+          "defAllowed": "Promedio NBA",
+          "odds": [
+            {
+              "book": "Bet365",
+              "over": "-110",
+              "under": "-110"
+            },
+            {
+              "book": "Stake",
+              "over": "-114",
+              "under": "-106"
+            },
+            {
+              "book": "1xBet",
+              "over": "-108",
+              "under": "-112"
+            }
+          ]
+        },
+        "FG3M": {
+          "label": "Triples",
+          "line": 0.5,
+          "values": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            2,
+            3,
+            1,
+            1,
+            0,
+            0,
+            1,
+            0,
+            2,
+            1,
+            2,
+            0,
+            0
+          ],
+          "defRank": 12,
+          "defAllowed": "Promedio NBA",
+          "odds": [
+            {
+              "book": "Bet365",
+              "over": "+105",
+              "under": "-125"
+            },
+            {
+              "book": "Stake",
+              "over": "+100",
+              "under": "-120"
+            },
+            {
+              "book": "1xBet",
+              "over": "+102",
+              "under": "-122"
+            }
+          ]
+        },
+        "PRA": {
+          "label": "Pts + Reb + Ast",
+          "line": 11.5,
+          "values": [
+            2,
+            17,
+            15,
+            9,
+            3,
+            23,
+            13,
+            5,
+            8,
+            8,
+            9,
+            15,
+            6,
+            17,
+            15,
+            19,
+            11,
+            11
+          ],
+          "defRank": 15,
+          "defAllowed": "Promedio NBA",
+          "odds": [
+            {
+              "book": "Bet365",
+              "over": "-110",
+              "under": "-110"
+            },
+            {
+              "book": "Stake",
+              "over": "-110",
+              "under": "-110"
+            },
+            {
+              "book": "1xBet",
+              "over": "-107",
+              "under": "-113"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "1630194",
+      "name": "Paul Reed",
+      "team": "DET",
+      "pos": "F",
+      "gameId": "BOS-DET",
+      "opponent": "vs BOS",
+      "oppFull": "Boston Celtics",
+      "dates": [
+        "Oct 20",
+        "Oct 23",
+        "Oct 25",
+        "Oct 27",
+        "Oct 28",
+        "Oct 30",
+        "Nov 02",
+        "Nov 04",
+        "Nov 08",
+        "Nov 09",
+        "Nov 12",
+        "Nov 14",
+        "Nov 17",
+        "Nov 18",
+        "Nov 20",
+        "Nov 22",
+        "Nov 24",
+        "Nov 27",
+        "Nov 29",
+        "Dec 02"
+      ],
+      "opps": [
+        "BOS",
+        "MIA",
+        "PHI",
+        "NYK",
+        "CHA",
+        "BKN",
+        "CHA",
+        "PHI",
+        "LAL",
+        "WAS",
+        "WAS",
+        "MIA",
+        "SAS",
+        "NOP",
+        "TOR",
+        "ATL",
+        "ORL",
+        "MIL",
+        "ORL",
+        "MEM"
+      ],
+      "stats": {
+        "PTS": {
+          "label": "Puntos",
+          "line": 11.5,
+          "values": [
+            6,
+            19,
+            8,
+            22,
+            16,
+            12,
+            11,
+            8,
+            8,
+            4,
+            13,
+            9,
+            10,
+            17,
+            8,
+            16,
+            9,
+            14,
+            16,
+            9
+          ],
+          "defRank": 15,
+          "defAllowed": "Promedio NBA",
+          "odds": [
+            {
+              "book": "Bet365",
+              "over": "-110",
+              "under": "-110"
+            },
+            {
+              "book": "Stake",
+              "over": "-108",
+              "under": "-112"
+            },
+            {
+              "book": "1xBet",
+              "over": "-105",
+              "under": "-115"
+            }
+          ]
+        },
+        "REB": {
+          "label": "Rebotes",
+          "line": 6.5,
+          "values": [
+            6,
+            11,
+            8,
+            9,
+            4,
+            4,
+            5,
+            7,
+            10,
+            10,
+            11,
+            9,
+            6,
+            7,
+            7,
+            5,
+            6,
+            7,
+            4,
+            7
+          ],
+          "defRank": 14,
+          "defAllowed": "Promedio NBA",
+          "odds": [
+            {
+              "book": "Bet365",
+              "over": "-115",
+              "under": "-105"
+            },
+            {
+              "book": "Stake",
+              "over": "-112",
+              "under": "-108"
+            },
+            {
+              "book": "1xBet",
+              "over": "-110",
+              "under": "-110"
+            }
+          ]
+        },
+        "AST": {
+          "label": "Asistencias",
+          "line": 1.5,
+          "values": [
+            2,
+            3,
+            2,
+            3,
+            0,
+            1,
+            4,
+            4,
+            0,
+            2,
+            3,
+            1,
+            5,
+            1,
+            3,
+            2,
+            1,
+            1,
+            3,
+            1
+          ],
+          "defRank": 16,
+          "defAllowed": "Promedio NBA",
+          "odds": [
+            {
+              "book": "Bet365",
+              "over": "-110",
+              "under": "-110"
+            },
+            {
+              "book": "Stake",
+              "over": "-114",
+              "under": "-106"
+            },
+            {
+              "book": "1xBet",
+              "over": "-108",
+              "under": "-112"
+            }
+          ]
+        },
+        "FG3M": {
+          "label": "Triples",
+          "line": 0.5,
+          "values": [
+            0,
+            2,
+            0,
+            1,
+            2,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            2,
+            1,
+            0
+          ],
+          "defRank": 12,
+          "defAllowed": "Promedio NBA",
+          "odds": [
+            {
+              "book": "Bet365",
+              "over": "+105",
+              "under": "-125"
+            },
+            {
+              "book": "Stake",
+              "over": "+100",
+              "under": "-120"
+            },
+            {
+              "book": "1xBet",
+              "over": "+102",
+              "under": "-122"
+            }
+          ]
+        },
+        "PRA": {
+          "label": "Pts + Reb + Ast",
+          "line": 20.5,
+          "values": [
+            14,
+            33,
+            18,
+            34,
+            20,
+            17,
+            20,
+            19,
+            18,
+            16,
+            27,
+            19,
+            21,
+            25,
+            18,
+            23,
+            16,
+            22,
+            23,
+            17
+          ],
+          "defRank": 15,
+          "defAllowed": "Promedio NBA",
+          "odds": [
+            {
+              "book": "Bet365",
+              "over": "-110",
+              "under": "-110"
+            },
+            {
+              "book": "Stake",
+              "over": "-110",
+              "under": "-110"
+            },
+            {
+              "book": "1xBet",
+              "over": "-107",
+              "under": "-113"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "1641709",
+      "name": "Ausar Thompson",
+      "team": "DET",
+      "pos": "G-F",
+      "gameId": "BOS-DET",
+      "opponent": "vs BOS",
+      "oppFull": "Boston Celtics",
+      "dates": [
+        "Oct 20",
+        "Oct 23",
+        "Oct 27",
+        "Oct 28",
+        "Oct 30",
+        "Nov 02",
+        "Nov 04",
+        "Nov 08",
+        "Nov 09",
+        "Nov 12",
+        "Nov 14",
+        "Nov 17",
+        "Nov 18",
+        "Nov 20",
+        "Nov 22",
+        "Nov 24",
+        "Nov 27",
+        "Nov 29",
+        "Nov 30",
+        "Dec 02"
+      ],
+      "opps": [
+        "BOS",
+        "MIA",
+        "NYK",
+        "CHA",
+        "BKN",
+        "CHA",
+        "PHI",
+        "LAL",
+        "WAS",
+        "WAS",
+        "MIA",
+        "SAS",
+        "NOP",
+        "TOR",
+        "ATL",
+        "ORL",
+        "MIL",
+        "ORL",
+        "DEN",
+        "MEM"
+      ],
+      "stats": {
+        "PTS": {
+          "label": "Puntos",
+          "line": 11.5,
+          "values": [
+            11,
+            4,
+            11,
+            7,
+            11,
+            14,
+            11,
+            7,
+            8,
+            17,
+            10,
+            14,
+            10,
+            13,
+            18,
+            6,
+            12,
+            11,
+            10,
+            11
+          ],
+          "defRank": 15,
+          "defAllowed": "Promedio NBA",
+          "odds": [
+            {
+              "book": "Bet365",
+              "over": "-110",
+              "under": "-110"
+            },
+            {
+              "book": "Stake",
+              "over": "-108",
+              "under": "-112"
+            },
+            {
+              "book": "1xBet",
+              "over": "-105",
+              "under": "-115"
+            }
+          ]
+        },
+        "REB": {
+          "label": "Rebotes",
+          "line": 6.5,
+          "values": [
+            11,
+            3,
+            6,
+            9,
+            8,
+            6,
+            17,
+            11,
+            5,
+            11,
+            8,
+            9,
+            7,
+            6,
+            12,
+            10,
+            6,
+            7,
+            3,
+            4
+          ],
+          "defRank": 14,
+          "defAllowed": "Promedio NBA",
+          "odds": [
+            {
+              "book": "Bet365",
+              "over": "-115",
+              "under": "-105"
+            },
+            {
+              "book": "Stake",
+              "over": "-112",
+              "under": "-108"
+            },
+            {
+              "book": "1xBet",
+              "over": "-110",
+              "under": "-110"
+            }
+          ]
+        },
+        "AST": {
+          "label": "Asistencias",
+          "line": 5.5,
+          "values": [
+            5,
+            5,
+            2,
+            8,
+            6,
+            4,
+            3,
+            3,
+            4,
+            11,
+            5,
+            12,
+            4,
+            3,
+            5,
+            7,
+            4,
+            7,
+            6,
+            6
+          ],
+          "defRank": 16,
+          "defAllowed": "Promedio NBA",
+          "odds": [
+            {
+              "book": "Bet365",
+              "over": "-110",
+              "under": "-110"
+            },
+            {
+              "book": "Stake",
+              "over": "-114",
+              "under": "-106"
+            },
+            {
+              "book": "1xBet",
+              "over": "-108",
+              "under": "-112"
+            }
+          ]
+        },
+        "FG3M": {
+          "label": "Triples",
+          "line": -0.5,
+          "values": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "defRank": 12,
+          "defAllowed": "Promedio NBA",
+          "odds": [
+            {
+              "book": "Bet365",
+              "over": "+105",
+              "under": "-125"
+            },
+            {
+              "book": "Stake",
+              "over": "+100",
+              "under": "-120"
+            },
+            {
+              "book": "1xBet",
+              "over": "+102",
+              "under": "-122"
+            }
+          ]
+        },
+        "PRA": {
+          "label": "Pts + Reb + Ast",
+          "line": 24.5,
+          "values": [
+            27,
+            12,
+            19,
+            24,
+            25,
+            24,
+            31,
+            21,
+            17,
+            39,
+            23,
+            35,
+            21,
+            22,
+            35,
+            23,
+            22,
+            25,
+            19,
+            21
+          ],
+          "defRank": 15,
+          "defAllowed": "Promedio NBA",
+          "odds": [
+            {
+              "book": "Bet365",
+              "over": "-110",
+              "under": "-110"
+            },
+            {
+              "book": "Stake",
+              "over": "-110",
+              "under": "-110"
+            },
+            {
+              "book": "1xBet",
+              "over": "-107",
+              "under": "-113"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "1630198",
+      "name": "Isaiah Joe",
+      "team": "DET",
+      "pos": "G",
+      "gameId": "BOS-DET",
+      "opponent": "vs BOS",
+      "oppFull": "Boston Celtics",
+      "dates": [
+        "Oct 20",
+        "Oct 23",
+        "Oct 25",
+        "Nov 18",
+        "Nov 20",
+        "Nov 22",
+        "Nov 24",
+        "Nov 27",
+        "Nov 29",
+        "Nov 30",
+        "Dec 02"
+      ],
+      "opps": [
+        "BOS",
+        "MIA",
+        "PHI",
+        "NOP",
+        "TOR",
+        "ATL",
+        "ORL",
+        "MIL",
+        "ORL",
+        "DEN",
+        "MEM"
+      ],
+      "stats": {
+        "PTS": {
+          "label": "Puntos",
+          "line": 14.5,
+          "values": [
+            8,
+            12,
+            2,
+            11,
+            9,
+            19,
+            21,
+            22,
+            23,
+            18,
+            15
+          ],
+          "defRank": 15,
+          "defAllowed": "Promedio NBA",
+          "odds": [
+            {
+              "book": "Bet365",
+              "over": "-110",
+              "under": "-110"
+            },
+            {
+              "book": "Stake",
+              "over": "-108",
+              "under": "-112"
+            },
+            {
+              "book": "1xBet",
+              "over": "-105",
+              "under": "-115"
+            }
+          ]
+        },
+        "REB": {
+          "label": "Rebotes",
+          "line": 2.5,
+          "values": [
+            2,
+            3,
+            0,
+            2,
+            1,
+            2,
+            4,
+            1,
+            2,
+            8,
+            0
+          ],
+          "defRank": 14,
+          "defAllowed": "Promedio NBA",
+          "odds": [
+            {
+              "book": "Bet365",
+              "over": "-115",
+              "under": "-105"
+            },
+            {
+              "book": "Stake",
+              "over": "-112",
+              "under": "-108"
+            },
+            {
+              "book": "1xBet",
+              "over": "-110",
+              "under": "-110"
+            }
+          ]
+        },
+        "AST": {
+          "label": "Asistencias",
+          "line": 2.5,
+          "values": [
+            2,
+            1,
+            0,
+            2,
+            0,
+            3,
+            0,
+            3,
+            4,
+            10,
+            1
+          ],
+          "defRank": 16,
+          "defAllowed": "Promedio NBA",
+          "odds": [
+            {
+              "book": "Bet365",
+              "over": "-110",
+              "under": "-110"
+            },
+            {
+              "book": "Stake",
+              "over": "-114",
+              "under": "-106"
+            },
+            {
+              "book": "1xBet",
+              "over": "-108",
+              "under": "-112"
+            }
+          ]
+        },
+        "FG3M": {
+          "label": "Triples",
+          "line": 2.5,
+          "values": [
+            2,
+            1,
+            0,
+            3,
+            1,
+            3,
+            5,
+            5,
+            4,
+            4,
+            4
+          ],
+          "defRank": 12,
+          "defAllowed": "Promedio NBA",
+          "odds": [
+            {
+              "book": "Bet365",
+              "over": "+105",
+              "under": "-125"
+            },
+            {
+              "book": "Stake",
+              "over": "+100",
+              "under": "-120"
+            },
+            {
+              "book": "1xBet",
+              "over": "+102",
+              "under": "-122"
+            }
+          ]
+        },
+        "PRA": {
+          "label": "Pts + Reb + Ast",
+          "line": 19.5,
+          "values": [
+            12,
+            16,
+            2,
+            15,
+            10,
+            24,
+            25,
+            26,
+            29,
+            36,
+            16
+          ],
+          "defRank": 15,
+          "defAllowed": "Promedio NBA",
+          "odds": [
+            {
+              "book": "Bet365",
+              "over": "-110",
+              "under": "-110"
+            },
+            {
+              "book": "Stake",
+              "over": "-110",
+              "under": "-110"
+            },
+            {
+              "book": "1xBet",
+              "over": "-107",
+              "under": "-113"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "1628381",
+      "name": "John Collins",
+      "team": "DET",
+      "pos": "F-C",
+      "gameId": "BOS-DET",
+      "opponent": "vs BOS",
+      "oppFull": "Boston Celtics",
+      "dates": [
+        "Oct 23",
+        "Oct 25",
+        "Oct 27",
+        "Oct 28",
+        "Oct 30",
+        "Nov 02",
+        "Nov 04",
+        "Nov 08",
+        "Nov 09",
+        "Nov 12",
+        "Nov 14",
+        "Nov 17",
+        "Nov 18",
+        "Nov 20",
+        "Nov 22",
+        "Nov 24",
+        "Nov 27",
+        "Nov 29",
+        "Nov 30",
+        "Dec 02"
+      ],
+      "opps": [
+        "MIA",
+        "PHI",
+        "NYK",
+        "CHA",
+        "BKN",
+        "CHA",
+        "PHI",
+        "LAL",
+        "WAS",
+        "WAS",
+        "MIA",
+        "SAS",
+        "NOP",
+        "TOR",
+        "ATL",
+        "ORL",
+        "MIL",
+        "ORL",
+        "DEN",
+        "MEM"
+      ],
+      "stats": {
+        "PTS": {
+          "label": "Puntos",
+          "line": 12.5,
+          "values": [
+            23,
+            16,
+            2,
+            4,
+            4,
+            4,
+            16,
+            8,
+            24,
+            10,
+            8,
+            11,
+            20,
+            3,
+            18,
+            12,
+            12,
+            5,
+            33,
+            8
+          ],
+          "defRank": 15,
+          "defAllowed": "Promedio NBA",
+          "odds": [
+            {
+              "book": "Bet365",
+              "over": "-110",
+              "under": "-110"
+            },
+            {
+              "book": "Stake",
+              "over": "-108",
+              "under": "-112"
+            },
+            {
+              "book": "1xBet",
+              "over": "-105",
+              "under": "-115"
+            }
+          ]
+        },
+        "REB": {
+          "label": "Rebotes",
+          "line": 4.5,
+          "values": [
+            7,
+            11,
+            9,
+            2,
+            9,
+            3,
+            1,
+            4,
+            10,
+            4,
+            7,
+            1,
+            7,
+            6,
+            6,
+            4,
+            8,
+            3,
+            4,
+            3
+          ],
+          "defRank": 14,
+          "defAllowed": "Promedio NBA",
+          "odds": [
+            {
+              "book": "Bet365",
+              "over": "-115",
+              "under": "-105"
+            },
+            {
+              "book": "Stake",
+              "over": "-112",
+              "under": "-108"
+            },
+            {
+              "book": "1xBet",
+              "over": "-110",
+              "under": "-110"
+            }
+          ]
+        },
+        "AST": {
+          "label": "Asistencias",
+          "line": 0.5,
+          "values": [
+            1,
+            0,
+            1,
+            0,
+            0,
+            1,
+            0,
+            1,
+            3,
+            0,
+            0,
+            0,
+            2,
+            1,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1
+          ],
+          "defRank": 16,
+          "defAllowed": "Promedio NBA",
+          "odds": [
+            {
+              "book": "Bet365",
+              "over": "-110",
+              "under": "-110"
+            },
+            {
+              "book": "Stake",
+              "over": "-114",
+              "under": "-106"
+            },
+            {
+              "book": "1xBet",
+              "over": "-108",
+              "under": "-112"
+            }
+          ]
+        },
+        "FG3M": {
+          "label": "Triples",
+          "line": 1.5,
+          "values": [
+            5,
+            2,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            2,
+            2,
+            2,
+            1,
+            4,
+            0,
+            4,
+            2,
+            1,
+            0,
+            6,
+            0
+          ],
+          "defRank": 12,
+          "defAllowed": "Promedio NBA",
+          "odds": [
+            {
+              "book": "Bet365",
+              "over": "+105",
+              "under": "-125"
+            },
+            {
+              "book": "Stake",
+              "over": "+100",
+              "under": "-120"
+            },
+            {
+              "book": "1xBet",
+              "over": "+102",
+              "under": "-122"
+            }
+          ]
+        },
+        "PRA": {
+          "label": "Pts + Reb + Ast",
+          "line": 18.5,
+          "values": [
+            31,
+            27,
+            12,
+            6,
+            13,
+            8,
+            17,
+            13,
+            37,
+            14,
+            15,
+            12,
+            29,
+            10,
+            24,
+            16,
+            21,
+            9,
+            38,
+            12
+          ],
+          "defRank": 15,
+          "defAllowed": "Promedio NBA",
+          "odds": [
+            {
+              "book": "Bet365",
+              "over": "-110",
+              "under": "-110"
+            },
+            {
+              "book": "Stake",
+              "over": "-110",
+              "under": "-110"
+            },
+            {
+              "book": "1xBet",
+              "over": "-107",
+              "under": "-113"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "1642450",
+      "name": "Daniss Jenkins",
+      "team": "DET",
+      "pos": "G",
+      "gameId": "BOS-DET",
+      "opponent": "vs BOS",
+      "oppFull": "Boston Celtics",
+      "dates": [
+        "Oct 23",
+        "Oct 25",
+        "Oct 27",
+        "Oct 28",
+        "Oct 30",
+        "Nov 02",
+        "Nov 04",
+        "Nov 08",
+        "Nov 09",
+        "Nov 12",
+        "Nov 14",
+        "Nov 17",
+        "Nov 18",
+        "Nov 20",
+        "Nov 22",
+        "Nov 24",
+        "Nov 27",
+        "Nov 29",
+        "Nov 30",
+        "Dec 02"
+      ],
+      "opps": [
+        "MIA",
+        "PHI",
+        "NYK",
+        "CHA",
+        "BKN",
+        "CHA",
+        "PHI",
+        "LAL",
+        "WAS",
+        "WAS",
+        "MIA",
+        "SAS",
+        "NOP",
+        "TOR",
+        "ATL",
+        "ORL",
+        "MIL",
+        "ORL",
+        "DEN",
+        "MEM"
+      ],
+      "stats": {
+        "PTS": {
+          "label": "Puntos",
+          "line": 13.5,
+          "values": [
+            15,
+            18,
+            11,
+            14,
+            6,
+            2,
+            5,
+            31,
+            22,
+            21,
+            10,
+            25,
+            17,
+            14,
+            11,
+            15,
+            13,
+            9,
+            4,
+            24
+          ],
+          "defRank": 15,
+          "defAllowed": "Promedio NBA",
+          "odds": [
+            {
+              "book": "Bet365",
+              "over": "-110",
+              "under": "-110"
+            },
+            {
+              "book": "Stake",
+              "over": "-108",
+              "under": "-112"
+            },
+            {
+              "book": "1xBet",
+              "over": "-105",
+              "under": "-115"
+            }
+          ]
+        },
+        "REB": {
+          "label": "Rebotes",
+          "line": 3.5,
+          "values": [
+            5,
+            8,
+            3,
+            2,
+            3,
+            1,
+            1,
+            5,
+            6,
+            6,
+            1,
+            5,
+            4,
+            4,
+            4,
+            4,
+            2,
+            4,
+            4,
+            3
+          ],
+          "defRank": 14,
+          "defAllowed": "Promedio NBA",
+          "odds": [
+            {
+              "book": "Bet365",
+              "over": "-115",
+              "under": "-105"
+            },
+            {
+              "book": "Stake",
+              "over": "-112",
+              "under": "-108"
+            },
+            {
+              "book": "1xBet",
+              "over": "-110",
+              "under": "-110"
+            }
+          ]
+        },
+        "AST": {
+          "label": "Asistencias",
+          "line": 4.5,
+          "values": [
+            5,
+            6,
+            2,
+            3,
+            5,
+            7,
+            4,
+            4,
+            8,
+            0,
+            5,
+            5,
+            9,
+            1,
+            3,
+            10,
+            3,
+            4,
+            2,
+            4
+          ],
+          "defRank": 16,
+          "defAllowed": "Promedio NBA",
+          "odds": [
+            {
+              "book": "Bet365",
+              "over": "-110",
+              "under": "-110"
+            },
+            {
+              "book": "Stake",
+              "over": "-114",
+              "under": "-106"
+            },
+            {
+              "book": "1xBet",
+              "over": "-108",
+              "under": "-112"
+            }
+          ]
+        },
+        "FG3M": {
+          "label": "Triples",
+          "line": 1.5,
+          "values": [
+            1,
+            3,
+            1,
+            2,
+            2,
+            0,
+            1,
+            8,
+            2,
+            3,
+            1,
+            3,
+            3,
+            2,
+            1,
+            1,
+            3,
+            1,
+            0,
+            2
+          ],
+          "defRank": 12,
+          "defAllowed": "Promedio NBA",
+          "odds": [
+            {
+              "book": "Bet365",
+              "over": "+105",
+              "under": "-125"
+            },
+            {
+              "book": "Stake",
+              "over": "+100",
+              "under": "-120"
+            },
+            {
+              "book": "1xBet",
+              "over": "+102",
+              "under": "-122"
+            }
+          ]
+        },
+        "PRA": {
+          "label": "Pts + Reb + Ast",
+          "line": 22.5,
+          "values": [
+            25,
+            32,
+            16,
+            19,
+            14,
+            10,
+            10,
+            40,
+            36,
+            27,
+            16,
+            35,
+            30,
+            19,
+            18,
+            29,
+            18,
+            17,
+            10,
+            31
+          ],
+          "defRank": 15,
+          "defAllowed": "Promedio NBA",
+          "odds": [
+            {
+              "book": "Bet365",
+              "over": "-110",
+              "under": "-110"
+            },
+            {
+              "book": "Stake",
+              "over": "-110",
+              "under": "-110"
+            },
+            {
+              "book": "1xBet",
+              "over": "-107",
+              "under": "-113"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "1642377",
+      "name": "Jaylen Wells",
+      "team": "MEM",
+      "pos": "F",
+      "gameId": "MEM-POR",
+      "opponent": "@ POR",
+      "oppFull": "Portland Trail Blazers",
+      "dates": [
+        "Oct 26",
+        "Oct 29",
+        "Oct 31",
+        "Nov 02",
+        "Nov 04",
+        "Nov 06",
+        "Nov 09",
+        "Nov 11",
+        "Nov 13",
+        "Nov 14",
+        "Nov 16",
+        "Nov 18",
+        "Nov 19",
+        "Nov 21",
+        "Nov 23",
+        "Nov 25",
+        "Nov 27",
+        "Nov 29",
+        "Dec 01",
+        "Dec 02"
+      ],
+      "opps": [
+        "UTA",
+        "POR",
+        "SAC",
+        "NOP",
+        "IND",
+        "OKC",
+        "TOR",
+        "DEN",
+        "NOP",
+        "BKN",
+        "WAS",
+        "CLE",
+        "GSW",
+        "MIN",
+        "CHA",
+        "LAC",
+        "MIN",
+        "LAL",
+        "PHI",
+        "DET"
+      ],
+      "stats": {
+        "PTS": {
+          "label": "Puntos",
+          "line": 10.5,
+          "values": [
+            14,
+            10,
+            4,
+            16,
+            0,
+            7,
+            14,
+            22,
+            11,
+            5,
+            8,
+            5,
+            22,
+            8,
+            8,
+            19,
+            10,
+            13,
+            5,
+            10
+          ],
+          "defRank": 15,
+          "defAllowed": "Promedio NBA",
+          "odds": [
+            {
+              "book": "Bet365",
+              "over": "-110",
+              "under": "-110"
+            },
+            {
+              "book": "Stake",
+              "over": "-108",
+              "under": "-112"
+            },
+            {
+              "book": "1xBet",
+              "over": "-105",
+              "under": "-115"
+            }
+          ]
+        },
+        "REB": {
+          "label": "Rebotes",
+          "line": 3.5,
+          "values": [
+            3,
+            1,
+            2,
+            3,
+            2,
+            0,
+            4,
+            2,
+            2,
+            2,
+            4,
+            4,
+            7,
+            1,
+            2,
+            6,
+            3,
+            4,
+            4,
+            3
+          ],
+          "defRank": 14,
+          "defAllowed": "Promedio NBA",
+          "odds": [
+            {
+              "book": "Bet365",
+              "over": "-115",
+              "under": "-105"
+            },
+            {
+              "book": "Stake",
+              "over": "-112",
+              "under": "-108"
+            },
+            {
+              "book": "1xBet",
+              "over": "-110",
+              "under": "-110"
+            }
+          ]
+        },
+        "AST": {
+          "label": "Asistencias",
+          "line": 0.5,
+          "values": [
+            0,
+            0,
+            0,
+            3,
+            3,
+            0,
+            1,
+            1,
+            1,
+            2,
+            3,
+            2,
+            0,
+            0,
+            0,
+            1,
+            2,
+            1,
+            0,
+            2
+          ],
+          "defRank": 16,
+          "defAllowed": "Promedio NBA",
+          "odds": [
+            {
+              "book": "Bet365",
+              "over": "-110",
+              "under": "-110"
+            },
+            {
+              "book": "Stake",
+              "over": "-114",
+              "under": "-106"
+            },
+            {
+              "book": "1xBet",
+              "over": "-108",
+              "under": "-112"
+            }
+          ]
+        },
+        "FG3M": {
+          "label": "Triples",
+          "line": 1.5,
+          "values": [
+            2,
+            2,
+            0,
+            3,
+            0,
+            1,
+            4,
+            5,
+            2,
+            1,
+            2,
+            1,
+            4,
+            0,
+            2,
+            3,
+            1,
+            3,
+            1,
+            2
+          ],
+          "defRank": 12,
+          "defAllowed": "Promedio NBA",
+          "odds": [
+            {
+              "book": "Bet365",
+              "over": "+105",
+              "under": "-125"
+            },
+            {
+              "book": "Stake",
+              "over": "+100",
+              "under": "-120"
+            },
+            {
+              "book": "1xBet",
+              "over": "+102",
+              "under": "-122"
+            }
+          ]
+        },
+        "PRA": {
+          "label": "Pts + Reb + Ast",
+          "line": 15.5,
+          "values": [
+            17,
+            11,
+            6,
+            22,
+            5,
+            7,
+            19,
+            25,
+            14,
+            9,
+            15,
+            11,
+            29,
+            9,
+            10,
+            26,
+            15,
+            18,
+            9,
+            15
+          ],
+          "defRank": 15,
+          "defAllowed": "Promedio NBA",
+          "odds": [
+            {
+              "book": "Bet365",
+              "over": "-110",
+              "under": "-110"
+            },
+            {
+              "book": "Stake",
+              "over": "-110",
+              "under": "-110"
+            },
+            {
+              "book": "1xBet",
+              "over": "-107",
+              "under": "-113"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "1630590",
+      "name": "Scotty Pippen Jr.",
+      "team": "MEM",
+      "pos": "G",
+      "gameId": "MEM-POR",
+      "opponent": "@ POR",
+      "oppFull": "Portland Trail Blazers",
+      "dates": [
+        "Oct 21",
+        "Oct 23",
+        "Oct 25",
+        "Oct 26",
+        "Oct 29"
+      ],
+      "opps": [
+        "UTA",
+        "GSW",
+        "SAC",
+        "UTA",
+        "POR"
+      ],
+      "stats": {
+        "PTS": {
+          "label": "Puntos",
+          "line": 6.5,
+          "values": [
+            9,
+            8,
+            6,
+            7,
+            2
+          ],
+          "defRank": 15,
+          "defAllowed": "Promedio NBA",
+          "odds": [
+            {
+              "book": "Bet365",
+              "over": "-110",
+              "under": "-110"
+            },
+            {
+              "book": "Stake",
+              "over": "-108",
+              "under": "-112"
+            },
+            {
+              "book": "1xBet",
+              "over": "-105",
+              "under": "-115"
+            }
+          ]
+        },
+        "REB": {
+          "label": "Rebotes",
+          "line": 1.5,
+          "values": [
+            2,
+            6,
+            1,
+            2,
+            0
+          ],
+          "defRank": 14,
+          "defAllowed": "Promedio NBA",
+          "odds": [
+            {
+              "book": "Bet365",
+              "over": "-115",
+              "under": "-105"
+            },
+            {
+              "book": "Stake",
+              "over": "-112",
+              "under": "-108"
+            },
+            {
+              "book": "1xBet",
+              "over": "-110",
+              "under": "-110"
+            }
+          ]
+        },
+        "AST": {
+          "label": "Asistencias",
+          "line": 1.5,
+          "values": [
+            5,
+            3,
+            2,
+            1,
+            0
+          ],
+          "defRank": 16,
+          "defAllowed": "Promedio NBA",
+          "odds": [
+            {
+              "book": "Bet365",
+              "over": "-110",
+              "under": "-110"
+            },
+            {
+              "book": "Stake",
+              "over": "-114",
+              "under": "-106"
+            },
+            {
+              "book": "1xBet",
+              "over": "-108",
+              "under": "-112"
+            }
+          ]
+        },
+        "FG3M": {
+          "label": "Triples",
+          "line": 0.5,
+          "values": [
+            0,
+            0,
+            1,
+            1,
+            0
+          ],
+          "defRank": 12,
+          "defAllowed": "Promedio NBA",
+          "odds": [
+            {
+              "book": "Bet365",
+              "over": "+105",
+              "under": "-125"
+            },
+            {
+              "book": "Stake",
+              "over": "+100",
+              "under": "-120"
+            },
+            {
+              "book": "1xBet",
+              "over": "+102",
+              "under": "-122"
+            }
+          ]
+        },
+        "PRA": {
+          "label": "Pts + Reb + Ast",
+          "line": 10.5,
+          "values": [
+            16,
+            17,
+            9,
+            10,
+            2
+          ],
+          "defRank": 15,
+          "defAllowed": "Promedio NBA",
+          "odds": [
+            {
+              "book": "Bet365",
+              "over": "-110",
+              "under": "-110"
+            },
+            {
+              "book": "Stake",
+              "over": "-110",
+              "under": "-110"
+            },
+            {
+              "book": "1xBet",
+              "over": "-107",
+              "under": "-113"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "1629660",
+      "name": "Ty Jerome",
+      "team": "MEM",
+      "pos": "G-F",
+      "gameId": "MEM-POR",
+      "opponent": "@ POR",
+      "oppFull": "Portland Trail Blazers",
+      "dates": [
+        "Oct 21",
+        "Oct 23",
+        "Oct 25",
+        "Oct 26",
+        "Oct 29",
+        "Nov 02",
+        "Nov 04",
+        "Nov 06",
+        "Nov 09",
+        "Nov 11",
+        "Nov 13",
+        "Nov 21",
+        "Nov 23",
+        "Nov 25",
+        "Nov 27",
+        "Nov 29",
+        "Dec 01",
+        "Dec 02"
+      ],
+      "opps": [
+        "UTA",
+        "GSW",
+        "SAC",
+        "UTA",
+        "POR",
+        "NOP",
+        "IND",
+        "OKC",
+        "TOR",
+        "DEN",
+        "NOP",
+        "MIN",
+        "CHA",
+        "LAC",
+        "MIN",
+        "LAL",
+        "PHI",
+        "DET"
+      ],
+      "stats": {
+        "PTS": {
+          "label": "Puntos",
+          "line": 18.5,
+          "values": [
+            45,
+            28,
+            31,
+            15,
+            10,
+            40,
+            23,
+            21,
+            27,
+            22,
+            17,
+            18,
+            29,
+            17,
+            18,
+            11,
+            12,
+            17
+          ],
+          "defRank": 15,
+          "defAllowed": "Promedio NBA",
+          "odds": [
+            {
+              "book": "Bet365",
+              "over": "-110",
+              "under": "-110"
+            },
+            {
+              "book": "Stake",
+              "over": "-108",
+              "under": "-112"
+            },
+            {
+              "book": "1xBet",
+              "over": "-105",
+              "under": "-115"
+            }
+          ]
+        },
+        "REB": {
+          "label": "Rebotes",
+          "line": 3.5,
+          "values": [
+            7,
+            2,
+            4,
+            1,
+            2,
+            5,
+            4,
+            2,
+            6,
+            2,
+            2,
+            4,
+            4,
+            5,
+            1,
+            3,
+            4,
+            4
+          ],
+          "defRank": 14,
+          "defAllowed": "Promedio NBA",
+          "odds": [
+            {
+              "book": "Bet365",
+              "over": "-115",
+              "under": "-105"
+            },
+            {
+              "book": "Stake",
+              "over": "-112",
+              "under": "-108"
+            },
+            {
+              "book": "1xBet",
+              "over": "-110",
+              "under": "-110"
+            }
+          ]
+        },
+        "AST": {
+          "label": "Asistencias",
+          "line": 4.5,
+          "values": [
+            6,
+            5,
+            7,
+            8,
+            3,
+            5,
+            3,
+            5,
+            2,
+            5,
+            9,
+            6,
+            3,
+            7,
+            3,
+            4,
+            4,
+            4
+          ],
+          "defRank": 16,
+          "defAllowed": "Promedio NBA",
+          "odds": [
+            {
+              "book": "Bet365",
+              "over": "-110",
+              "under": "-110"
+            },
+            {
+              "book": "Stake",
+              "over": "-114",
+              "under": "-106"
+            },
+            {
+              "book": "1xBet",
+              "over": "-108",
+              "under": "-112"
+            }
+          ]
+        },
+        "FG3M": {
+          "label": "Triples",
+          "line": 2.5,
+          "values": [
+            5,
+            3,
+            1,
+            1,
+            1,
+            5,
+            2,
+            2,
+            5,
+            1,
+            2,
+            3,
+            7,
+            1,
+            2,
+            1,
+            0,
+            1
+          ],
+          "defRank": 12,
+          "defAllowed": "Promedio NBA",
+          "odds": [
+            {
+              "book": "Bet365",
+              "over": "+105",
+              "under": "-125"
+            },
+            {
+              "book": "Stake",
+              "over": "+100",
+              "under": "-120"
+            },
+            {
+              "book": "1xBet",
+              "over": "+102",
+              "under": "-122"
+            }
+          ]
+        },
+        "PRA": {
+          "label": "Pts + Reb + Ast",
+          "line": 26.5,
+          "values": [
+            58,
+            35,
+            42,
+            24,
+            15,
+            50,
+            30,
+            28,
+            35,
+            29,
+            28,
+            28,
+            36,
+            29,
+            22,
+            18,
+            20,
+            25
+          ],
+          "defRank": 15,
+          "defAllowed": "Promedio NBA",
+          "odds": [
+            {
+              "book": "Bet365",
+              "over": "-110",
+              "under": "-110"
+            },
+            {
+              "book": "Stake",
+              "over": "-110",
+              "under": "-110"
+            },
+            {
+              "book": "1xBet",
+              "over": "-107",
+              "under": "-113"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "203924",
+      "name": "Jerami Grant",
+      "team": "MEM",
+      "pos": "F",
+      "gameId": "MEM-POR",
+      "opponent": "@ POR",
+      "oppFull": "Portland Trail Blazers",
+      "dates": [
+        "Oct 21",
+        "Oct 23",
+        "Oct 25",
+        "Oct 26",
+        "Oct 29",
+        "Oct 31",
+        "Nov 02",
+        "Nov 04",
+        "Nov 06",
+        "Nov 09",
+        "Nov 11",
+        "Nov 13",
+        "Nov 16",
+        "Nov 18",
+        "Nov 19"
+      ],
+      "opps": [
+        "UTA",
+        "GSW",
+        "SAC",
+        "UTA",
+        "POR",
+        "SAC",
+        "NOP",
+        "IND",
+        "OKC",
+        "TOR",
+        "DEN",
+        "NOP",
+        "WAS",
+        "CLE",
+        "GSW"
+      ],
+      "stats": {
+        "PTS": {
+          "label": "Puntos",
+          "line": 11.5,
+          "values": [
+            15,
+            6,
+            5,
+            13,
+            2,
+            14,
+            11,
+            11,
+            10,
+            17,
+            14,
+            22,
+            8,
+            8,
+            3
+          ],
+          "defRank": 15,
+          "defAllowed": "Promedio NBA",
+          "odds": [
+            {
+              "book": "Bet365",
+              "over": "-110",
+              "under": "-110"
+            },
+            {
+              "book": "Stake",
+              "over": "-108",
+              "under": "-112"
+            },
+            {
+              "book": "1xBet",
+              "over": "-105",
+              "under": "-115"
+            }
+          ]
+        },
+        "REB": {
+          "label": "Rebotes",
+          "line": 1.5,
+          "values": [
+            2,
+            0,
+            6,
+            3,
+            1,
+            2,
+            4,
+            1,
+            0,
+            3,
+            2,
+            1,
+            1,
+            0,
+            0
+          ],
+          "defRank": 14,
+          "defAllowed": "Promedio NBA",
+          "odds": [
+            {
+              "book": "Bet365",
+              "over": "-115",
+              "under": "-105"
+            },
+            {
+              "book": "Stake",
+              "over": "-112",
+              "under": "-108"
+            },
+            {
+              "book": "1xBet",
+              "over": "-110",
+              "under": "-110"
+            }
+          ]
+        },
+        "AST": {
+          "label": "Asistencias",
+          "line": 1.5,
+          "values": [
+            3,
+            3,
+            3,
+            0,
+            3,
+            1,
+            2,
+            2,
+            2,
+            2,
+            2,
+            1,
+            2,
+            1,
+            0
+          ],
+          "defRank": 16,
+          "defAllowed": "Promedio NBA",
+          "odds": [
+            {
+              "book": "Bet365",
+              "over": "-110",
+              "under": "-110"
+            },
+            {
+              "book": "Stake",
+              "over": "-114",
+              "under": "-106"
+            },
+            {
+              "book": "1xBet",
+              "over": "-108",
+              "under": "-112"
+            }
+          ]
+        },
+        "FG3M": {
+          "label": "Triples",
+          "line": 1.5,
+          "values": [
+            2,
+            1,
+            1,
+            3,
+            0,
+            1,
+            2,
+            2,
+            2,
+            3,
+            2,
+            3,
+            2,
+            1,
+            1
+          ],
+          "defRank": 12,
+          "defAllowed": "Promedio NBA",
+          "odds": [
+            {
+              "book": "Bet365",
+              "over": "+105",
+              "under": "-125"
+            },
+            {
+              "book": "Stake",
+              "over": "+100",
+              "under": "-120"
+            },
+            {
+              "book": "1xBet",
+              "over": "+102",
+              "under": "-122"
+            }
+          ]
+        },
+        "PRA": {
+          "label": "Pts + Reb + Ast",
+          "line": 14.5,
+          "values": [
+            20,
+            9,
+            14,
+            16,
+            6,
+            17,
+            17,
+            14,
+            12,
+            22,
+            18,
+            24,
+            11,
+            9,
+            3
+          ],
+          "defRank": 15,
+          "defAllowed": "Promedio NBA",
+          "odds": [
+            {
+              "book": "Bet365",
+              "over": "-110",
+              "under": "-110"
+            },
+            {
+              "book": "Stake",
+              "over": "-110",
+              "under": "-110"
+            },
+            {
+              "book": "1xBet",
+              "over": "-107",
+              "under": "-113"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "1642914",
+      "name": "Javon Small",
+      "team": "MEM",
+      "pos": "G",
+      "gameId": "MEM-POR",
+      "opponent": "@ POR",
+      "oppFull": "Portland Trail Blazers",
+      "dates": [
+        "Oct 31",
+        "Nov 06",
+        "Nov 09",
+        "Nov 11",
+        "Nov 13",
+        "Nov 14",
+        "Nov 16",
+        "Nov 18",
+        "Nov 19",
+        "Nov 23",
+        "Nov 25",
+        "Nov 27",
+        "Nov 29",
+        "Dec 01",
+        "Dec 02"
+      ],
+      "opps": [
+        "SAC",
+        "OKC",
+        "TOR",
+        "DEN",
+        "NOP",
+        "BKN",
+        "WAS",
+        "CLE",
+        "GSW",
+        "CHA",
+        "LAC",
+        "MIN",
+        "LAL",
+        "PHI",
+        "DET"
+      ],
+      "stats": {
+        "PTS": {
+          "label": "Puntos",
+          "line": 8.5,
+          "values": [
+            7,
+            10,
+            9,
+            3,
+            10,
+            19,
+            12,
+            2,
+            14,
+            3,
+            8,
+            19,
+            2,
+            4,
+            4
+          ],
+          "defRank": 15,
+          "defAllowed": "Promedio NBA",
+          "odds": [
+            {
+              "book": "Bet365",
+              "over": "-110",
+              "under": "-110"
+            },
+            {
+              "book": "Stake",
+              "over": "-108",
+              "under": "-112"
+            },
+            {
+              "book": "1xBet",
+              "over": "-105",
+              "under": "-115"
+            }
+          ]
+        },
+        "REB": {
+          "label": "Rebotes",
+          "line": 3.5,
+          "values": [
+            1,
+            4,
+            2,
+            1,
+            2,
+            2,
+            5,
+            4,
+            7,
+            3,
+            2,
+            1,
+            1,
+            5,
+            3
+          ],
+          "defRank": 14,
+          "defAllowed": "Promedio NBA",
+          "odds": [
+            {
+              "book": "Bet365",
+              "over": "-115",
+              "under": "-105"
+            },
+            {
+              "book": "Stake",
+              "over": "-112",
+              "under": "-108"
+            },
+            {
+              "book": "1xBet",
+              "over": "-110",
+              "under": "-110"
+            }
+          ]
+        },
+        "AST": {
+          "label": "Asistencias",
+          "line": 4.5,
+          "values": [
+            5,
+            2,
+            5,
+            4,
+            5,
+            5,
+            12,
+            5,
+            7,
+            5,
+            1,
+            2,
+            2,
+            4,
+            1
+          ],
+          "defRank": 16,
+          "defAllowed": "Promedio NBA",
+          "odds": [
+            {
+              "book": "Bet365",
+              "over": "-110",
+              "under": "-110"
+            },
+            {
+              "book": "Stake",
+              "over": "-114",
+              "under": "-106"
+            },
+            {
+              "book": "1xBet",
+              "over": "-108",
+              "under": "-112"
+            }
+          ]
+        },
+        "FG3M": {
+          "label": "Triples",
+          "line": 0.5,
+          "values": [
+            2,
+            1,
+            1,
+            1,
+            2,
+            3,
+            0,
+            0,
+            2,
+            0,
+            2,
+            3,
+            0,
+            0,
+            1
+          ],
+          "defRank": 12,
+          "defAllowed": "Promedio NBA",
+          "odds": [
+            {
+              "book": "Bet365",
+              "over": "+105",
+              "under": "-125"
+            },
+            {
+              "book": "Stake",
+              "over": "+100",
+              "under": "-120"
+            },
+            {
+              "book": "1xBet",
+              "over": "+102",
+              "under": "-122"
+            }
+          ]
+        },
+        "PRA": {
+          "label": "Pts + Reb + Ast",
+          "line": 16.5,
+          "values": [
+            13,
+            16,
+            16,
+            8,
+            17,
+            26,
+            29,
+            11,
+            28,
+            11,
+            11,
+            22,
+            5,
+            13,
+            8
+          ],
+          "defRank": 15,
+          "defAllowed": "Promedio NBA",
+          "odds": [
+            {
+              "book": "Bet365",
+              "over": "-110",
+              "under": "-110"
+            },
+            {
+              "book": "Stake",
+              "over": "-110",
+              "under": "-110"
+            },
+            {
+              "book": "1xBet",
+              "over": "-107",
+              "under": "-113"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "1641744",
+      "name": "Zach Edey",
+      "team": "MEM",
+      "pos": "C",
+      "gameId": "MEM-POR",
+      "opponent": "@ POR",
+      "oppFull": "Portland Trail Blazers",
+      "dates": [
+        "Oct 21",
+        "Oct 23",
+        "Oct 26",
+        "Oct 29",
+        "Oct 31",
+        "Nov 02",
+        "Nov 04",
+        "Nov 06",
+        "Nov 09",
+        "Nov 11",
+        "Nov 16",
+        "Nov 18",
+        "Nov 21",
+        "Nov 23",
+        "Nov 25",
+        "Nov 27",
+        "Dec 02"
+      ],
+      "opps": [
+        "UTA",
+        "GSW",
+        "UTA",
+        "POR",
+        "SAC",
+        "NOP",
+        "IND",
+        "OKC",
+        "TOR",
+        "DEN",
+        "WAS",
+        "CLE",
+        "MIN",
+        "CHA",
+        "LAC",
+        "MIN",
+        "DET"
+      ],
+      "stats": {
+        "PTS": {
+          "label": "Puntos",
+          "line": 9.5,
+          "values": [
+            6,
+            8,
+            4,
+            13,
+            4,
+            6,
+            11,
+            14,
+            8,
+            2,
+            23,
+            11,
+            8,
+            8,
+            7,
+            5,
+            8
+          ],
+          "defRank": 15,
+          "defAllowed": "Promedio NBA",
+          "odds": [
+            {
+              "book": "Bet365",
+              "over": "-110",
+              "under": "-110"
+            },
+            {
+              "book": "Stake",
+              "over": "-108",
+              "under": "-112"
+            },
+            {
+              "book": "1xBet",
+              "over": "-105",
+              "under": "-115"
+            }
+          ]
+        },
+        "REB": {
+          "label": "Rebotes",
+          "line": 5.5,
+          "values": [
+            9,
+            10,
+            3,
+            7,
+            6,
+            9,
+            13,
+            6,
+            9,
+            5,
+            10,
+            2,
+            2,
+            11,
+            4,
+            6,
+            5
+          ],
+          "defRank": 14,
+          "defAllowed": "Promedio NBA",
+          "odds": [
+            {
+              "book": "Bet365",
+              "over": "-115",
+              "under": "-105"
+            },
+            {
+              "book": "Stake",
+              "over": "-112",
+              "under": "-108"
+            },
+            {
+              "book": "1xBet",
+              "over": "-110",
+              "under": "-110"
+            }
+          ]
+        },
+        "AST": {
+          "label": "Asistencias",
+          "line": 0.5,
+          "values": [
+            0,
+            3,
+            2,
+            0,
+            0,
+            1,
+            1,
+            1,
+            1,
+            0,
+            1,
+            1,
+            0,
+            1,
+            2,
+            0,
+            0
+          ],
+          "defRank": 16,
+          "defAllowed": "Promedio NBA",
+          "odds": [
+            {
+              "book": "Bet365",
+              "over": "-110",
+              "under": "-110"
+            },
+            {
+              "book": "Stake",
+              "over": "-114",
+              "under": "-106"
+            },
+            {
+              "book": "1xBet",
+              "over": "-108",
+              "under": "-112"
+            }
+          ]
+        },
+        "FG3M": {
+          "label": "Triples",
+          "line": -0.5,
+          "values": [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "defRank": 12,
+          "defAllowed": "Promedio NBA",
+          "odds": [
+            {
+              "book": "Bet365",
+              "over": "+105",
+              "under": "-125"
+            },
+            {
+              "book": "Stake",
+              "over": "+100",
+              "under": "-120"
+            },
+            {
+              "book": "1xBet",
+              "over": "+102",
+              "under": "-122"
+            }
+          ]
+        },
+        "PRA": {
+          "label": "Pts + Reb + Ast",
+          "line": 15.5,
+          "values": [
+            15,
+            21,
+            9,
+            20,
+            10,
+            16,
+            25,
+            21,
+            18,
+            7,
+            34,
+            14,
+            10,
+            20,
+            13,
+            11,
+            13
+          ],
+          "defRank": 15,
+          "defAllowed": "Promedio NBA",
+          "odds": [
+            {
+              "book": "Bet365",
+              "over": "-110",
+              "under": "-110"
+            },
+            {
+              "book": "Stake",
+              "over": "-110",
+              "under": "-110"
+            },
+            {
+              "book": "1xBet",
+              "over": "-107",
+              "under": "-113"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "1631200",
+      "name": "Kris Murray",
+      "team": "MEM",
+      "pos": "F",
+      "gameId": "MEM-POR",
+      "opponent": "@ POR",
+      "oppFull": "Portland Trail Blazers",
+      "dates": [
+        "Oct 23",
+        "Oct 29",
+        "Oct 31",
+        "Nov 02",
+        "Nov 04",
+        "Nov 06",
+        "Nov 09",
+        "Nov 13",
+        "Nov 14",
+        "Nov 16",
+        "Nov 18",
+        "Nov 19",
+        "Nov 21",
+        "Nov 23",
+        "Nov 25",
+        "Nov 27",
+        "Nov 29",
+        "Dec 01",
+        "Dec 02"
+      ],
+      "opps": [
+        "GSW",
+        "POR",
+        "SAC",
+        "NOP",
+        "IND",
+        "OKC",
+        "TOR",
+        "NOP",
+        "BKN",
+        "WAS",
+        "CLE",
+        "GSW",
+        "MIN",
+        "CHA",
+        "LAC",
+        "MIN",
+        "LAL",
+        "PHI",
+        "DET"
+      ],
+      "stats": {
+        "PTS": {
+          "label": "Puntos",
+          "line": 5.5,
+          "values": [
+            0,
+            0,
+            2,
+            0,
+            5,
+            2,
+            0,
+            0,
+            3,
+            0,
+            5,
+            0,
+            7,
+            9,
+            8,
+            6,
+            15,
+            7,
+            3
+          ],
+          "defRank": 15,
+          "defAllowed": "Promedio NBA",
+          "odds": [
+            {
+              "book": "Bet365",
+              "over": "-110",
+              "under": "-110"
+            },
+            {
+              "book": "Stake",
+              "over": "-108",
+              "under": "-112"
+            },
+            {
+              "book": "1xBet",
+              "over": "-105",
+              "under": "-115"
+            }
+          ]
+        },
+        "REB": {
+          "label": "Rebotes",
+          "line": 2.5,
+          "values": [
+            3,
+            1,
+            1,
+            4,
+            1,
+            2,
+            0,
+            1,
+            2,
+            1,
+            0,
+            1,
+            0,
+            3,
+            4,
+            6,
+            1,
+            7,
+            7
+          ],
+          "defRank": 14,
+          "defAllowed": "Promedio NBA",
+          "odds": [
+            {
+              "book": "Bet365",
+              "over": "-115",
+              "under": "-105"
+            },
+            {
+              "book": "Stake",
+              "over": "-112",
+              "under": "-108"
+            },
+            {
+              "book": "1xBet",
+              "over": "-110",
+              "under": "-110"
+            }
+          ]
+        },
+        "AST": {
+          "label": "Asistencias",
+          "line": 0.5,
+          "values": [
+            1,
+            0,
+            1,
+            1,
+            1,
+            1,
+            0,
+            0,
+            3,
+            0,
+            0,
+            0,
+            0,
+            1,
+            3,
+            2,
+            3,
+            3,
+            0
+          ],
+          "defRank": 16,
+          "defAllowed": "Promedio NBA",
+          "odds": [
+            {
+              "book": "Bet365",
+              "over": "-110",
+              "under": "-110"
+            },
+            {
+              "book": "Stake",
+              "over": "-114",
+              "under": "-106"
+            },
+            {
+              "book": "1xBet",
+              "over": "-108",
+              "under": "-112"
+            }
+          ]
+        },
+        "FG3M": {
+          "label": "Triples",
+          "line": 0.5,
+          "values": [
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            1,
+            0,
+            1,
+            0,
+            1,
+            1,
+            0,
+            0,
+            1,
+            1,
+            0
+          ],
+          "defRank": 12,
+          "defAllowed": "Promedio NBA",
+          "odds": [
+            {
+              "book": "Bet365",
+              "over": "+105",
+              "under": "-125"
+            },
+            {
+              "book": "Stake",
+              "over": "+100",
+              "under": "-120"
+            },
+            {
+              "book": "1xBet",
+              "over": "+102",
+              "under": "-122"
+            }
+          ]
+        },
+        "PRA": {
+          "label": "Pts + Reb + Ast",
+          "line": 9.5,
+          "values": [
+            4,
+            1,
+            4,
+            5,
+            7,
+            5,
+            0,
+            1,
+            8,
+            1,
+            5,
+            1,
+            7,
+            13,
+            15,
+            14,
+            19,
+            17,
+            10
+          ],
+          "defRank": 15,
+          "defAllowed": "Promedio NBA",
+          "odds": [
+            {
+              "book": "Bet365",
+              "over": "-110",
+              "under": "-110"
+            },
+            {
+              "book": "Stake",
+              "over": "-110",
+              "under": "-110"
+            },
+            {
+              "book": "1xBet",
+              "over": "-107",
+              "under": "-113"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "1641707",
+      "name": "Taylor Hendricks",
+      "team": "MEM",
+      "pos": "F",
+      "gameId": "MEM-POR",
+      "opponent": "@ POR",
+      "oppFull": "Portland Trail Blazers",
+      "dates": [
+        "Oct 25",
+        "Oct 29",
+        "Oct 31",
+        "Nov 06",
+        "Nov 09",
+        "Nov 11",
+        "Nov 13",
+        "Nov 14",
+        "Nov 16",
+        "Nov 18",
+        "Nov 19",
+        "Nov 21",
+        "Nov 23",
+        "Nov 25",
+        "Nov 27",
+        "Nov 29",
+        "Dec 01",
+        "Dec 02"
+      ],
+      "opps": [
+        "SAC",
+        "POR",
+        "SAC",
+        "OKC",
+        "TOR",
+        "DEN",
+        "NOP",
+        "BKN",
+        "WAS",
+        "CLE",
+        "GSW",
+        "MIN",
+        "CHA",
+        "LAC",
+        "MIN",
+        "LAL",
+        "PHI",
+        "DET"
+      ],
+      "stats": {
+        "PTS": {
+          "label": "Puntos",
+          "line": 9.5,
+          "values": [
+            0,
+            0,
+            6,
+            4,
+            9,
+            7,
+            10,
+            22,
+            9,
+            18,
+            11,
+            5,
+            3,
+            5,
+            7,
+            14,
+            13,
+            12
+          ],
+          "defRank": 15,
+          "defAllowed": "Promedio NBA",
+          "odds": [
+            {
+              "book": "Bet365",
+              "over": "-110",
+              "under": "-110"
+            },
+            {
+              "book": "Stake",
+              "over": "-108",
+              "under": "-112"
+            },
+            {
+              "book": "1xBet",
+              "over": "-105",
+              "under": "-115"
+            }
+          ]
+        },
+        "REB": {
+          "label": "Rebotes",
+          "line": 3.5,
+          "values": [
+            1,
+            1,
+            1,
+            2,
+            3,
+            2,
+            12,
+            5,
+            3,
+            6,
+            1,
+            7,
+            4,
+            0,
+            3,
+            3,
+            6,
+            4
+          ],
+          "defRank": 14,
+          "defAllowed": "Promedio NBA",
+          "odds": [
+            {
+              "book": "Bet365",
+              "over": "-115",
+              "under": "-105"
+            },
+            {
+              "book": "Stake",
+              "over": "-112",
+              "under": "-108"
+            },
+            {
+              "book": "1xBet",
+              "over": "-110",
+              "under": "-110"
+            }
+          ]
+        },
+        "AST": {
+          "label": "Asistencias",
+          "line": 0.5,
+          "values": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            2,
+            4,
+            0,
+            2,
+            1,
+            2,
+            1,
+            1,
+            0,
+            0,
+            2,
+            0
+          ],
+          "defRank": 16,
+          "defAllowed": "Promedio NBA",
+          "odds": [
+            {
+              "book": "Bet365",
+              "over": "-110",
+              "under": "-110"
+            },
+            {
+              "book": "Stake",
+              "over": "-114",
+              "under": "-106"
+            },
+            {
+              "book": "1xBet",
+              "over": "-108",
+              "under": "-112"
+            }
+          ]
+        },
+        "FG3M": {
+          "label": "Triples",
+          "line": 0.5,
+          "values": [
+            0,
+            0,
+            2,
+            1,
+            1,
+            1,
+            2,
+            0,
+            1,
+            1,
+            0,
+            0,
+            1,
+            0,
+            1,
+            3,
+            3,
+            2
+          ],
+          "defRank": 12,
+          "defAllowed": "Promedio NBA",
+          "odds": [
+            {
+              "book": "Bet365",
+              "over": "+105",
+              "under": "-125"
+            },
+            {
+              "book": "Stake",
+              "over": "+100",
+              "under": "-120"
+            },
+            {
+              "book": "1xBet",
+              "over": "+102",
+              "under": "-122"
+            }
+          ]
+        },
+        "PRA": {
+          "label": "Pts + Reb + Ast",
+          "line": 14.5,
+          "values": [
+            1,
+            1,
+            7,
+            6,
+            12,
+            10,
+            24,
+            31,
+            12,
+            26,
+            13,
+            14,
+            8,
+            6,
+            10,
+            17,
+            21,
+            16
+          ],
+          "defRank": 15,
+          "defAllowed": "Promedio NBA",
+          "odds": [
+            {
+              "book": "Bet365",
+              "over": "-110",
+              "under": "-110"
+            },
+            {
+              "book": "Stake",
+              "over": "-110",
+              "under": "-110"
+            },
+            {
+              "book": "1xBet",
+              "over": "-107",
+              "under": "-113"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "203081",
+      "name": "Damian Lillard",
+      "team": "POR",
+      "pos": "G",
+      "gameId": "MEM-POR",
+      "opponent": "vs MEM",
+      "oppFull": "Memphis Grizzlies",
+      "dates": [
+        "Oct 21",
+        "Oct 23",
+        "Oct 27",
+        "Oct 29",
+        "Oct 31",
+        "Nov 02",
+        "Nov 04",
+        "Nov 06",
+        "Nov 07",
+        "Nov 10",
+        "Nov 11",
+        "Nov 13",
+        "Nov 16",
+        "Nov 17",
+        "Nov 19",
+        "Nov 21",
+        "Nov 23",
+        "Nov 25"
+      ],
+      "opps": [
+        "PHX",
+        "SAC",
+        "LAL",
+        "MEM",
+        "UTA",
+        "DEN",
+        "PHX",
+        "LAL",
+        "SAS",
+        "OKC",
+        "OKC",
+        "SAC",
+        "MIN",
+        "MIN",
+        "MIL",
+        "NYK",
+        "PHI",
+        "SAS"
+      ],
+      "stats": {
+        "PTS": {
+          "label": "Puntos",
+          "line": 21.5,
+          "values": [
+            25,
+            19,
+            21,
+            9,
+            22,
+            20,
+            25,
+            22,
+            12,
+            25,
+            18,
+            29,
+            9,
+            25,
+            33,
+            15,
+            18,
+            29
+          ],
+          "defRank": 15,
+          "defAllowed": "Promedio NBA",
+          "odds": [
+            {
+              "book": "Bet365",
+              "over": "-110",
+              "under": "-110"
+            },
+            {
+              "book": "Stake",
+              "over": "-108",
+              "under": "-112"
+            },
+            {
+              "book": "1xBet",
+              "over": "-105",
+              "under": "-115"
+            }
+          ]
+        },
+        "REB": {
+          "label": "Rebotes",
+          "line": 2.5,
+          "values": [
+            3,
+            5,
+            5,
+            2,
+            5,
+            6,
+            3,
+            0,
+            0,
+            3,
+            3,
+            2,
+            2,
+            3,
+            6,
+            3,
+            3,
+            3
+          ],
+          "defRank": 14,
+          "defAllowed": "Promedio NBA",
+          "odds": [
+            {
+              "book": "Bet365",
+              "over": "-115",
+              "under": "-105"
+            },
+            {
+              "book": "Stake",
+              "over": "-112",
+              "under": "-108"
+            },
+            {
+              "book": "1xBet",
+              "over": "-110",
+              "under": "-110"
+            }
+          ]
+        },
+        "AST": {
+          "label": "Asistencias",
+          "line": 4.5,
+          "values": [
+            6,
+            2,
+            4,
+            2,
+            4,
+            6,
+            5,
+            4,
+            7,
+            3,
+            3,
+            6,
+            4,
+            5,
+            0,
+            3,
+            5,
+            7
+          ],
+          "defRank": 16,
+          "defAllowed": "Promedio NBA",
+          "odds": [
+            {
+              "book": "Bet365",
+              "over": "-110",
+              "under": "-110"
+            },
+            {
+              "book": "Stake",
+              "over": "-114",
+              "under": "-106"
+            },
+            {
+              "book": "1xBet",
+              "over": "-108",
+              "under": "-112"
+            }
+          ]
+        },
+        "FG3M": {
+          "label": "Triples",
+          "line": 3.5,
+          "values": [
+            6,
+            2,
+            4,
+            1,
+            3,
+            1,
+            2,
+            4,
+            2,
+            4,
+            2,
+            6,
+            2,
+            5,
+            5,
+            1,
+            1,
+            5
+          ],
+          "defRank": 12,
+          "defAllowed": "Promedio NBA",
+          "odds": [
+            {
+              "book": "Bet365",
+              "over": "+105",
+              "under": "-125"
+            },
+            {
+              "book": "Stake",
+              "over": "+100",
+              "under": "-120"
+            },
+            {
+              "book": "1xBet",
+              "over": "+102",
+              "under": "-122"
+            }
+          ]
+        },
+        "PRA": {
+          "label": "Pts + Reb + Ast",
+          "line": 28.5,
+          "values": [
+            34,
+            26,
+            30,
+            13,
+            31,
+            32,
+            33,
+            26,
+            19,
+            31,
+            24,
+            37,
+            15,
+            33,
+            39,
+            21,
+            26,
+            39
+          ],
+          "defRank": 15,
+          "defAllowed": "Promedio NBA",
+          "odds": [
+            {
+              "book": "Bet365",
+              "over": "-110",
+              "under": "-110"
+            },
+            {
+              "book": "Stake",
+              "over": "-110",
+              "under": "-110"
+            },
+            {
+              "book": "1xBet",
+              "over": "-107",
+              "under": "-113"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "1630703",
+      "name": "Scoot Henderson",
+      "team": "POR",
+      "pos": "G",
+      "gameId": "MEM-POR",
+      "opponent": "vs MEM",
+      "oppFull": "Memphis Grizzlies",
+      "dates": [
+        "Oct 27",
+        "Oct 29",
+        "Oct 31",
+        "Nov 02",
+        "Nov 04",
+        "Nov 06",
+        "Nov 07",
+        "Nov 10",
+        "Nov 11",
+        "Nov 13",
+        "Nov 16",
+        "Nov 17",
+        "Nov 19",
+        "Nov 21",
+        "Nov 23",
+        "Nov 25",
+        "Nov 27",
+        "Nov 29",
+        "Dec 01",
+        "Dec 03"
+      ],
+      "opps": [
+        "LAL",
+        "MEM",
+        "UTA",
+        "DEN",
+        "PHX",
+        "LAL",
+        "SAS",
+        "OKC",
+        "OKC",
+        "SAC",
+        "MIN",
+        "MIN",
+        "MIL",
+        "NYK",
+        "PHI",
+        "SAS",
+        "GSW",
+        "NOP",
+        "MIN",
+        "UTA"
+      ],
+      "stats": {
+        "PTS": {
+          "label": "Puntos",
+          "line": 14.5,
+          "values": [
+            2,
+            9,
+            14,
+            8,
+            9,
+            2,
+            13,
+            11,
+            5,
+            11,
+            10,
+            9,
+            27,
+            3,
+            17,
+            10,
+            18,
+            20,
+            11,
+            26
+          ],
+          "defRank": 15,
+          "defAllowed": "Promedio NBA",
+          "odds": [
+            {
+              "book": "Bet365",
+              "over": "-110",
+              "under": "-110"
+            },
+            {
+              "book": "Stake",
+              "over": "-108",
+              "under": "-112"
+            },
+            {
+              "book": "1xBet",
+              "over": "-105",
+              "under": "-115"
+            }
+          ]
+        },
+        "REB": {
+          "label": "Rebotes",
+          "line": 3.5,
+          "values": [
+            2,
+            4,
+            3,
+            2,
+            2,
+            2,
+            2,
+            1,
+            2,
+            0,
+            1,
+            1,
+            7,
+            1,
+            3,
+            5,
+            6,
+            5,
+            3,
+            3
+          ],
+          "defRank": 14,
+          "defAllowed": "Promedio NBA",
+          "odds": [
+            {
+              "book": "Bet365",
+              "over": "-115",
+              "under": "-105"
+            },
+            {
+              "book": "Stake",
+              "over": "-112",
+              "under": "-108"
+            },
+            {
+              "book": "1xBet",
+              "over": "-110",
+              "under": "-110"
+            }
+          ]
+        },
+        "AST": {
+          "label": "Asistencias",
+          "line": 2.5,
+          "values": [
+            3,
+            0,
+            1,
+            2,
+            1,
+            0,
+            1,
+            4,
+            2,
+            1,
+            0,
+            1,
+            3,
+            1,
+            3,
+            1,
+            7,
+            4,
+            2,
+            2
+          ],
+          "defRank": 16,
+          "defAllowed": "Promedio NBA",
+          "odds": [
+            {
+              "book": "Bet365",
+              "over": "-110",
+              "under": "-110"
+            },
+            {
+              "book": "Stake",
+              "over": "-114",
+              "under": "-106"
+            },
+            {
+              "book": "1xBet",
+              "over": "-108",
+              "under": "-112"
+            }
+          ]
+        },
+        "FG3M": {
+          "label": "Triples",
+          "line": 1.5,
+          "values": [
+            0,
+            1,
+            1,
+            2,
+            1,
+            0,
+            0,
+            3,
+            1,
+            2,
+            0,
+            0,
+            5,
+            0,
+            3,
+            1,
+            2,
+            2,
+            0,
+            4
+          ],
+          "defRank": 12,
+          "defAllowed": "Promedio NBA",
+          "odds": [
+            {
+              "book": "Bet365",
+              "over": "+105",
+              "under": "-125"
+            },
+            {
+              "book": "Stake",
+              "over": "+100",
+              "under": "-120"
+            },
+            {
+              "book": "1xBet",
+              "over": "+102",
+              "under": "-122"
+            }
+          ]
+        },
+        "PRA": {
+          "label": "Pts + Reb + Ast",
+          "line": 20.5,
+          "values": [
+            7,
+            13,
+            18,
+            12,
+            12,
+            4,
+            16,
+            16,
+            9,
+            12,
+            11,
+            11,
+            37,
+            5,
+            23,
+            16,
+            31,
+            29,
+            16,
+            31
+          ],
+          "defRank": 15,
+          "defAllowed": "Promedio NBA",
+          "odds": [
+            {
+              "book": "Bet365",
+              "over": "-110",
+              "under": "-110"
+            },
+            {
+              "book": "Stake",
+              "over": "-110",
+              "under": "-110"
+            },
+            {
+              "book": "1xBet",
+              "over": "-107",
+              "under": "-113"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "1629630",
+      "name": "Ja Morant",
+      "team": "POR",
+      "pos": "G",
+      "gameId": "MEM-POR",
+      "opponent": "vs MEM",
+      "oppFull": "Memphis Grizzlies",
+      "dates": [
+        "Oct 21",
+        "Oct 23",
+        "Oct 27",
+        "Oct 29",
+        "Nov 29",
+        "Dec 01",
+        "Dec 03"
+      ],
+      "opps": [
+        "PHX",
+        "SAC",
+        "LAL",
+        "MEM",
+        "NOP",
+        "MIN",
+        "UTA"
+      ],
+      "stats": {
+        "PTS": {
+          "label": "Puntos",
+          "line": 15.5,
+          "values": [
+            14,
+            12,
+            23,
+            14,
+            24,
+            12,
+            14
+          ],
+          "defRank": 15,
+          "defAllowed": "Promedio NBA",
+          "odds": [
+            {
+              "book": "Bet365",
+              "over": "-110",
+              "under": "-110"
+            },
+            {
+              "book": "Stake",
+              "over": "-108",
+              "under": "-112"
+            },
+            {
+              "book": "1xBet",
+              "over": "-105",
+              "under": "-115"
+            }
+          ]
+        },
+        "REB": {
+          "label": "Rebotes",
+          "line": 2.5,
+          "values": [
+            5,
+            3,
+            0,
+            2,
+            3,
+            4,
+            1
+          ],
+          "defRank": 14,
+          "defAllowed": "Promedio NBA",
+          "odds": [
+            {
+              "book": "Bet365",
+              "over": "-115",
+              "under": "-105"
+            },
+            {
+              "book": "Stake",
+              "over": "-112",
+              "under": "-108"
+            },
+            {
+              "book": "1xBet",
+              "over": "-110",
+              "under": "-110"
+            }
+          ]
+        },
+        "AST": {
+          "label": "Asistencias",
+          "line": 5.5,
+          "values": [
+            8,
+            7,
+            4,
+            3,
+            10,
+            3,
+            4
+          ],
+          "defRank": 16,
+          "defAllowed": "Promedio NBA",
+          "odds": [
+            {
+              "book": "Bet365",
+              "over": "-110",
+              "under": "-110"
+            },
+            {
+              "book": "Stake",
+              "over": "-114",
+              "under": "-106"
+            },
+            {
+              "book": "1xBet",
+              "over": "-108",
+              "under": "-112"
+            }
+          ]
+        },
+        "FG3M": {
+          "label": "Triples",
+          "line": 1.5,
+          "values": [
+            2,
+            1,
+            1,
+            2,
+            2,
+            1,
+            2
+          ],
+          "defRank": 12,
+          "defAllowed": "Promedio NBA",
+          "odds": [
+            {
+              "book": "Bet365",
+              "over": "+105",
+              "under": "-125"
+            },
+            {
+              "book": "Stake",
+              "over": "+100",
+              "under": "-120"
+            },
+            {
+              "book": "1xBet",
+              "over": "+102",
+              "under": "-122"
+            }
+          ]
+        },
+        "PRA": {
+          "label": "Pts + Reb + Ast",
+          "line": 24.5,
+          "values": [
+            27,
+            22,
+            27,
+            19,
+            37,
+            19,
+            19
+          ],
+          "defRank": 15,
+          "defAllowed": "Promedio NBA",
+          "odds": [
+            {
+              "book": "Bet365",
+              "over": "-110",
+              "under": "-110"
+            },
+            {
+              "book": "Stake",
+              "over": "-110",
+              "under": "-110"
+            },
+            {
+              "book": "1xBet",
+              "over": "-107",
+              "under": "-113"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "201950",
+      "name": "Jrue Holiday",
+      "team": "POR",
+      "pos": "G",
+      "gameId": "MEM-POR",
+      "opponent": "vs MEM",
+      "oppFull": "Memphis Grizzlies",
+      "dates": [
+        "Oct 27",
+        "Oct 29",
+        "Oct 31",
+        "Nov 02",
+        "Nov 04",
+        "Nov 06",
+        "Nov 07",
+        "Nov 10",
+        "Nov 11",
+        "Nov 13",
+        "Nov 16",
+        "Nov 17",
+        "Nov 19",
+        "Nov 21",
+        "Nov 23",
+        "Nov 25",
+        "Nov 27",
+        "Nov 29",
+        "Dec 01",
+        "Dec 03"
+      ],
+      "opps": [
+        "LAL",
+        "MEM",
+        "UTA",
+        "DEN",
+        "PHX",
+        "LAL",
+        "SAS",
+        "OKC",
+        "OKC",
+        "SAC",
+        "MIN",
+        "MIN",
+        "MIL",
+        "NYK",
+        "PHI",
+        "SAS",
+        "GSW",
+        "NOP",
+        "MIN",
+        "UTA"
+      ],
+      "stats": {
+        "PTS": {
+          "label": "Puntos",
+          "line": 14.5,
+          "values": [
+            22,
+            6,
+            14,
+            17,
+            15,
+            12,
+            11,
+            11,
+            19,
+            6,
+            10,
+            23,
+            22,
+            13,
+            18,
+            11,
+            12,
+            20,
+            10,
+            12
+          ],
+          "defRank": 15,
+          "defAllowed": "Promedio NBA",
+          "odds": [
+            {
+              "book": "Bet365",
+              "over": "-110",
+              "under": "-110"
+            },
+            {
+              "book": "Stake",
+              "over": "-108",
+              "under": "-112"
+            },
+            {
+              "book": "1xBet",
+              "over": "-105",
+              "under": "-115"
+            }
+          ]
+        },
+        "REB": {
+          "label": "Rebotes",
+          "line": 4.5,
+          "values": [
+            4,
+            6,
+            4,
+            8,
+            4,
+            1,
+            0,
+            1,
+            3,
+            5,
+            4,
+            5,
+            2,
+            9,
+            2,
+            6,
+            4,
+            3,
+            3,
+            5
+          ],
+          "defRank": 14,
+          "defAllowed": "Promedio NBA",
+          "odds": [
+            {
+              "book": "Bet365",
+              "over": "-115",
+              "under": "-105"
+            },
+            {
+              "book": "Stake",
+              "over": "-112",
+              "under": "-108"
+            },
+            {
+              "book": "1xBet",
+              "over": "-110",
+              "under": "-110"
+            }
+          ]
+        },
+        "AST": {
+          "label": "Asistencias",
+          "line": 4.5,
+          "values": [
+            3,
+            4,
+            3,
+            10,
+            0,
+            7,
+            0,
+            2,
+            5,
+            5,
+            3,
+            6,
+            7,
+            7,
+            5,
+            7,
+            6,
+            0,
+            8,
+            3
+          ],
+          "defRank": 16,
+          "defAllowed": "Promedio NBA",
+          "odds": [
+            {
+              "book": "Bet365",
+              "over": "-110",
+              "under": "-110"
+            },
+            {
+              "book": "Stake",
+              "over": "-114",
+              "under": "-106"
+            },
+            {
+              "book": "1xBet",
+              "over": "-108",
+              "under": "-112"
+            }
+          ]
+        },
+        "FG3M": {
+          "label": "Triples",
+          "line": 2.5,
+          "values": [
+            2,
+            2,
+            2,
+            3,
+            5,
+            3,
+            1,
+            2,
+            5,
+            0,
+            2,
+            5,
+            2,
+            1,
+            4,
+            3,
+            2,
+            2,
+            1,
+            2
+          ],
+          "defRank": 12,
+          "defAllowed": "Promedio NBA",
+          "odds": [
+            {
+              "book": "Bet365",
+              "over": "+105",
+              "under": "-125"
+            },
+            {
+              "book": "Stake",
+              "over": "+100",
+              "under": "-120"
+            },
+            {
+              "book": "1xBet",
+              "over": "+102",
+              "under": "-122"
+            }
+          ]
+        },
+        "PRA": {
+          "label": "Pts + Reb + Ast",
+          "line": 24.5,
+          "values": [
+            29,
+            16,
+            21,
+            35,
+            19,
+            20,
+            11,
+            14,
+            27,
+            16,
+            17,
+            34,
+            31,
+            29,
+            25,
+            24,
+            22,
+            23,
+            21,
+            20
+          ],
+          "defRank": 15,
+          "defAllowed": "Promedio NBA",
+          "odds": [
+            {
+              "book": "Bet365",
+              "over": "-110",
+              "under": "-110"
+            },
+            {
+              "book": "Stake",
+              "over": "-110",
+              "under": "-110"
+            },
+            {
+              "book": "1xBet",
+              "over": "-107",
+              "under": "-113"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "1630166",
+      "name": "Deni Avdija",
+      "team": "POR",
+      "pos": "F",
+      "gameId": "MEM-POR",
+      "opponent": "vs MEM",
+      "oppFull": "Memphis Grizzlies",
+      "dates": [
+        "Oct 21",
+        "Oct 23",
+        "Oct 27",
+        "Oct 29",
+        "Oct 31",
+        "Nov 02",
+        "Nov 04",
+        "Nov 06",
+        "Nov 07",
+        "Nov 10",
+        "Nov 11",
+        "Nov 13",
+        "Nov 16",
+        "Nov 21",
+        "Nov 23",
+        "Nov 25",
+        "Nov 27",
+        "Nov 29",
+        "Dec 01",
+        "Dec 03"
+      ],
+      "opps": [
+        "PHX",
+        "SAC",
+        "LAL",
+        "MEM",
+        "UTA",
+        "DEN",
+        "PHX",
+        "LAL",
+        "SAS",
+        "OKC",
+        "OKC",
+        "SAC",
+        "MIN",
+        "NYK",
+        "PHI",
+        "SAS",
+        "GSW",
+        "NOP",
+        "MIN",
+        "UTA"
+      ],
+      "stats": {
+        "PTS": {
+          "label": "Puntos",
+          "line": 25.5,
+          "values": [
+            18,
+            26,
+            23,
+            24,
+            24,
+            28,
+            21,
+            22,
+            15,
+            24,
+            28,
+            34,
+            27,
+            20,
+            31,
+            33,
+            26,
+            7,
+            20,
+            27
+          ],
+          "defRank": 15,
+          "defAllowed": "Promedio NBA",
+          "odds": [
+            {
+              "book": "Bet365",
+              "over": "-110",
+              "under": "-110"
+            },
+            {
+              "book": "Stake",
+              "over": "-108",
+              "under": "-112"
+            },
+            {
+              "book": "1xBet",
+              "over": "-105",
+              "under": "-115"
+            }
+          ]
+        },
+        "REB": {
+          "label": "Rebotes",
+          "line": 7.5,
+          "values": [
+            10,
+            7,
+            4,
+            9,
+            5,
+            3,
+            7,
+            9,
+            4,
+            6,
+            3,
+            6,
+            8,
+            9,
+            3,
+            12,
+            7,
+            7,
+            15,
+            8
+          ],
+          "defRank": 14,
+          "defAllowed": "Promedio NBA",
+          "odds": [
+            {
+              "book": "Bet365",
+              "over": "-115",
+              "under": "-105"
+            },
+            {
+              "book": "Stake",
+              "over": "-112",
+              "under": "-108"
+            },
+            {
+              "book": "1xBet",
+              "over": "-110",
+              "under": "-110"
+            }
+          ]
+        },
+        "AST": {
+          "label": "Asistencias",
+          "line": 5.5,
+          "values": [
+            4,
+            6,
+            9,
+            7,
+            2,
+            5,
+            12,
+            11,
+            1,
+            8,
+            6,
+            4,
+            4,
+            5,
+            7,
+            7,
+            7,
+            0,
+            7,
+            10
+          ],
+          "defRank": 16,
+          "defAllowed": "Promedio NBA",
+          "odds": [
+            {
+              "book": "Bet365",
+              "over": "-110",
+              "under": "-110"
+            },
+            {
+              "book": "Stake",
+              "over": "-114",
+              "under": "-106"
+            },
+            {
+              "book": "1xBet",
+              "over": "-108",
+              "under": "-112"
+            }
+          ]
+        },
+        "FG3M": {
+          "label": "Triples",
+          "line": 2.5,
+          "values": [
+            2,
+            1,
+            4,
+            0,
+            2,
+            2,
+            1,
+            1,
+            2,
+            2,
+            4,
+            3,
+            3,
+            2,
+            5,
+            5,
+            0,
+            0,
+            0,
+            3
+          ],
+          "defRank": 12,
+          "defAllowed": "Promedio NBA",
+          "odds": [
+            {
+              "book": "Bet365",
+              "over": "+105",
+              "under": "-125"
+            },
+            {
+              "book": "Stake",
+              "over": "+100",
+              "under": "-120"
+            },
+            {
+              "book": "1xBet",
+              "over": "+102",
+              "under": "-122"
+            }
+          ]
+        },
+        "PRA": {
+          "label": "Pts + Reb + Ast",
+          "line": 38.5,
+          "values": [
+            32,
+            39,
+            36,
+            40,
+            31,
+            36,
+            40,
+            42,
+            20,
+            38,
+            37,
+            44,
+            39,
+            34,
+            41,
+            52,
+            40,
+            14,
+            42,
+            45
+          ],
+          "defRank": 15,
+          "defAllowed": "Promedio NBA",
+          "odds": [
+            {
+              "book": "Bet365",
+              "over": "-110",
+              "under": "-110"
+            },
+            {
+              "book": "Stake",
+              "over": "-110",
+              "under": "-110"
+            },
+            {
+              "book": "1xBet",
+              "over": "-107",
+              "under": "-113"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "1642270",
+      "name": "Donovan Clingan",
+      "team": "POR",
+      "pos": "C",
+      "gameId": "MEM-POR",
+      "opponent": "vs MEM",
+      "oppFull": "Memphis Grizzlies",
+      "dates": [
+        "Oct 27",
+        "Oct 29",
+        "Oct 31",
+        "Nov 02",
+        "Nov 04",
+        "Nov 06",
+        "Nov 07",
+        "Nov 10",
+        "Nov 11",
+        "Nov 13",
+        "Nov 16",
+        "Nov 17",
+        "Nov 19",
+        "Nov 21",
+        "Nov 23",
+        "Nov 25",
+        "Nov 27",
+        "Nov 29",
+        "Dec 01",
+        "Dec 03"
+      ],
+      "opps": [
+        "LAL",
+        "MEM",
+        "UTA",
+        "DEN",
+        "PHX",
+        "LAL",
+        "SAS",
+        "OKC",
+        "OKC",
+        "SAC",
+        "MIN",
+        "MIN",
+        "MIL",
+        "NYK",
+        "PHI",
+        "SAS",
+        "GSW",
+        "NOP",
+        "MIN",
+        "UTA"
+      ],
+      "stats": {
+        "PTS": {
+          "label": "Puntos",
+          "line": 11.5,
+          "values": [
+            9,
+            11,
+            4,
+            17,
+            24,
+            17,
+            6,
+            7,
+            5,
+            13,
+            10,
+            12,
+            7,
+            22,
+            15,
+            5,
+            10,
+            11,
+            17,
+            13
+          ],
+          "defRank": 15,
+          "defAllowed": "Promedio NBA",
+          "odds": [
+            {
+              "book": "Bet365",
+              "over": "-110",
+              "under": "-110"
+            },
+            {
+              "book": "Stake",
+              "over": "-108",
+              "under": "-112"
+            },
+            {
+              "book": "1xBet",
+              "over": "-105",
+              "under": "-115"
+            }
+          ]
+        },
+        "REB": {
+          "label": "Rebotes",
+          "line": 12.5,
+          "values": [
+            10,
+            8,
+            9,
+            18,
+            11,
+            11,
+            5,
+            13,
+            12,
+            11,
+            10,
+            12,
+            13,
+            13,
+            18,
+            8,
+            12,
+            13,
+            13,
+            14
+          ],
+          "defRank": 14,
+          "defAllowed": "Promedio NBA",
+          "odds": [
+            {
+              "book": "Bet365",
+              "over": "-115",
+              "under": "-105"
+            },
+            {
+              "book": "Stake",
+              "over": "-112",
+              "under": "-108"
+            },
+            {
+              "book": "1xBet",
+              "over": "-110",
+              "under": "-110"
+            }
+          ]
+        },
+        "AST": {
+          "label": "Asistencias",
+          "line": 2.5,
+          "values": [
+            1,
+            1,
+            0,
+            3,
+            1,
+            1,
+            0,
+            3,
+            2,
+            2,
+            1,
+            5,
+            2,
+            4,
+            5,
+            2,
+            2,
+            2,
+            3,
+            1
+          ],
+          "defRank": 16,
+          "defAllowed": "Promedio NBA",
+          "odds": [
+            {
+              "book": "Bet365",
+              "over": "-110",
+              "under": "-110"
+            },
+            {
+              "book": "Stake",
+              "over": "-114",
+              "under": "-106"
+            },
+            {
+              "book": "1xBet",
+              "over": "-108",
+              "under": "-112"
+            }
+          ]
+        },
+        "FG3M": {
+          "label": "Triples",
+          "line": 0.5,
+          "values": [
+            2,
+            1,
+            0,
+            1,
+            1,
+            3,
+            0,
+            1,
+            1,
+            1,
+            0,
+            0,
+            0,
+            3,
+            1,
+            0,
+            1,
+            2,
+            0,
+            0
+          ],
+          "defRank": 12,
+          "defAllowed": "Promedio NBA",
+          "odds": [
+            {
+              "book": "Bet365",
+              "over": "+105",
+              "under": "-125"
+            },
+            {
+              "book": "Stake",
+              "over": "+100",
+              "under": "-120"
+            },
+            {
+              "book": "1xBet",
+              "over": "+102",
+              "under": "-122"
+            }
+          ]
+        },
+        "PRA": {
+          "label": "Pts + Reb + Ast",
+          "line": 27.5,
+          "values": [
+            20,
+            20,
+            13,
+            38,
+            36,
+            29,
+            11,
+            23,
+            19,
+            26,
+            21,
+            29,
+            22,
+            39,
+            38,
+            15,
+            24,
+            26,
+            33,
+            28
+          ],
+          "defRank": 15,
+          "defAllowed": "Promedio NBA",
+          "odds": [
+            {
+              "book": "Bet365",
+              "over": "-110",
+              "under": "-110"
+            },
+            {
+              "book": "Stake",
+              "over": "-110",
+              "under": "-110"
+            },
+            {
+              "book": "1xBet",
+              "over": "-107",
+              "under": "-113"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}
