@@ -10,6 +10,14 @@ TEMPORADA_ACTUAL = "2026-27"
 MAX_JUGADORES_POR_EQUIPO = 17
 MIN_MINUTOS_PROMEDIO = 12.0
 
+# Filtro anti-lesionados y jugadores no disponibles
+BAJAS_HOY = {
+    # Ejemplos: "jayson tatum", "trae young"
+}
+MAX_DIAS_SIN_JUGAR = 6
+MIN_MINUTOS_ULTIMOS_3 = 10.0
+MIN_MINUTOS_ULTIMO_JUEGO = 5.0
+
 MAPA_STATS_PP = {
     "Points": "PTS",
     "Rebounds": "REB",
@@ -139,6 +147,44 @@ def parsear_minutos(val):
         return 0.0
 
 
+def parsear_fecha_partido(fecha_raw):
+    txt = str(fecha_raw or "").strip()
+    if not txt:
+        return None
+    for fmt in ("%b %d, %Y", "%b %d %Y", "%Y-%m-%d", "%m/%d/%Y"):
+        try:
+            return datetime.strptime(txt, fmt)
+        except ValueError:
+            continue
+    return None
+
+
+def jugador_disponible(nombre, ultimos_20, minutos_list, fecha_ref_dt):
+    bajas_norm = {normalizar_nombre(x) for x in BAJAS_HOY}
+    if normalizar_nombre(nombre) in bajas_norm:
+        return False, "marcado en BAJAS_HOY"
+
+    if not ultimos_20 or not minutos_list:
+        return False, "sin registros recientes"
+
+    ultimo_min = minutos_list[-1]
+    if ultimo_min < MIN_MINUTOS_ULTIMO_JUEGO:
+        return False, f"solo {ultimo_min:.1f} min en su último juego"
+
+    ultimos_3_min = minutos_list[-3:]
+    prom_3 = sum(ultimos_3_min) / len(ultimos_3_min)
+    if prom_3 < MIN_MINUTOS_ULTIMOS_3:
+        return False, f"{prom_3:.1f} min prom en últimos 3 juegos"
+
+    ultimo_partido_dt = parsear_fecha_partido(ultimos_20[-1].get("GAME_DATE"))
+    if ultimo_partido_dt:
+        dias_sin_jugar = (fecha_ref_dt.date() - ultimo_partido_dt.date()).days
+        if dias_sin_jugar > MAX_DIAS_SIN_JUGAR:
+            return False, f"sin jugar hace {dias_sin_jugar} días"
+
+    return True, "ok"
+
+
 def parsear_tabla(endpoint_obj, index=0):
     data = endpoint_obj.get_dict()
     result_set = data["resultSets"][index]
@@ -167,7 +213,8 @@ def main():
 
     print("1. Buscando partidos NBA de hoy...")
     equipos_map = obtener_equipos_dict()
-    hoy_str = datetime.now().strftime("%Y-%m-%d")
+    hoy_dt = datetime.now()
+    hoy_str = hoy_dt.strftime("%Y-%m-%d")
 
     sb_data = scoreboardv3.ScoreboardV3(game_date=hoy_str).get_dict()
     games_raw = sb_data.get("scoreboard", {}).get("games", [])
@@ -252,6 +299,11 @@ def main():
 
                 if prom_min < MIN_MINUTOS_PROMEDIO:
                     print(f"      Saltando {nombre} ({prom_min:.1f} min prom < {MIN_MINUTOS_PROMEDIO})")
+                    continue
+
+                disponible, motivo = jugador_disponible(nombre, ultimos_20, minutos_list, hoy_dt)
+                if not disponible:
+                    print(f"      Saltando {nombre} ({motivo})")
                     continue
 
                 series = {
