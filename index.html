@@ -52,9 +52,6 @@
   <header class="sticky top-0 z-30 border-b border-borderSubtle/80 bg-bgBase/95 backdrop-blur-md">
     <div class="mx-auto flex max-w-2xl items-center justify-between px-4 py-2.5">
       <div class="flex items-center gap-2.5">
-        <div class="flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-tr from-blue-600 via-indigo-600 to-red-500 text-[11px] font-black tracking-tighter text-white shadow">
-          PL
-        </div>
         <div class="flex items-baseline gap-0.5">
           <span class="text-lg font-black italic tracking-tight text-white">Props</span>
           <span class="text-lg font-black italic tracking-tight text-emerald-400">Line</span>
@@ -538,7 +535,7 @@
 
         if (Array.isArray(json.players) && json.players.length > 0) {
           DATA = json;
-          badge.textContent = `${json.players.length} jug.`;
+          badge.textContent = "En vivo";
           updatedText.textContent = `Act: ${json.updatedAt || "Hoy"}`;
         } else {
           throw new Error("Sin jugadores");
@@ -583,234 +580,263 @@
           homeLogo.src = getTeamLogo(g.home);
           homeLogo.style.display = "inline-block";
         }
-        document.getElementById("activeGameLabel").textContent = `Partido: ${g ? `${g.away} @ ${g.home}` : state.gameFilter}`;
+        document.getElementById("activeGameLabel").textContent = g
+          ? `${g.away} @ ${g.home} (${g.time})`
+          : `Partido: ${state.gameFilter}`;
         banner.classList.remove("hidden");
         banner.classList.add("flex");
       }
 
       const heroCard = document.getElementById("heroCard");
-      const heroTeamLogo = document.getElementById("heroTeamLogo");
       if (feed.length > 0) {
         const top = feed[0];
-        const statName = STAT_SHORT[top.metric.statKey] || top.metric.statKey;
+        const m = top.metric;
+        const heroLogo = document.getElementById("heroTeamLogo");
+        heroLogo.src = getTeamLogo(top.player.team);
+        heroLogo.style.display = heroLogo.src ? "inline-block" : "none";
+
         document.getElementById("heroPlayerName").textContent = top.player.name;
-        document.getElementById("heroPropLine").textContent = `${prefijoLinea} ${top.metric.line} ${statName}`;
-        document.getElementById("heroHitBadge").textContent = `+${top.metric.hitRate}%`;
-        document.getElementById("heroSubText").textContent = `${top.metric.hits}/${top.metric.total} ${etiquetaModo} en últimos ${top.metric.total} • ${top.player.team} ${top.player.opponent}`;
-
-        const teamUrl = getTeamLogo(top.player.team);
-        if (teamUrl) {
-          heroTeamLogo.src = teamUrl;
-          heroTeamLogo.style.display = "inline-block";
-        } else {
-          heroTeamLogo.style.display = "none";
-        }
-
-        const heroImg = document.getElementById("heroPlayerImg");
-        heroImg.src = getPlayerHeadshot(top.player.id);
-        heroImg.onerror = () => { heroImg.style.opacity = "0"; };
-        heroImg.onload = () => { heroImg.style.opacity = "1"; };
-
-        heroCard.onclick = () => openPlayerDetail(top.player.id, top.metric.statKey);
+        document.getElementById("heroPropLine").textContent = `${prefijoLinea} ${m.line} ${STAT_SHORT[m.statKey] || m.statKey}`;
+        document.getElementById("heroHitBadge").textContent = `${m.hitRate}% ${etiquetaModo}`;
+        document.getElementById("heroSubText").textContent = `${m.hits}/${m.total} en sus últimos ${m.total} · Prom ${m.avg} · ${top.player.opponent || ""}`;
+        document.getElementById("heroPlayerImg").src = getPlayerHeadshot(top.player.id);
+        heroCard.onclick = () => openPlayerDetail(top.player.id, m.statKey);
       } else {
-        heroTeamLogo.style.display = "none";
-        document.getElementById("heroPlayerName").textContent = "Sin candidatos";
-        document.getElementById("heroPropLine").textContent = "Probá otra métrica o ventana";
+        document.getElementById("heroTeamLogo").style.display = "none";
+        document.getElementById("heroPlayerName").textContent = "Sin tendencias";
+        document.getElementById("heroPropLine").textContent = "Probá otro filtro o ventana";
         document.getElementById("heroHitBadge").textContent = "0%";
-        document.getElementById("heroSubText").textContent = "No hay jugadores con actividad suficiente";
+        document.getElementById("heroSubText").textContent = "";
+        heroCard.onclick = null;
       }
 
-      const list = document.getElementById("bestPropsList");
-      list.innerHTML = "";
+      const listEl = document.getElementById("bestPropsList");
+      listEl.innerHTML = "";
 
       if (feed.length === 0) {
-        list.innerHTML = '<div class="rounded-2xl border border-borderSubtle bg-bgCard p-4 text-center text-xs text-gray-400">No hay jugadores con volumen suficiente para este filtro.</div>';
-      }
+        listEl.innerHTML = `<div class="rounded-2xl border border-borderSubtle bg-bgCard p-5 text-center text-xs text-gray-400">No hay jugadores con ese filtro.</div>`;
+      } else {
+        feed.slice(0, 25).forEach(({ player, metric }) => {
+          const isHigh = metric.hitRate >= 70;
+          const isMid = metric.hitRate >= 50;
+          const badgeColor = isHigh
+            ? "border-emerald-500/40 bg-emerald-500/15 text-emerald-300"
+            : isMid
+              ? "border-amber-500/30 bg-amber-500/10 text-amber-300"
+              : "border-borderSubtle bg-bgElevated text-gray-300";
 
-      feed.forEach(({ player, metric }) => {
-        const statName = STAT_SHORT[metric.statKey] || metric.statKey;
-        const dotColorClass = state.ouMode === "UNDER" ? "bg-amber-400" : "bg-emerald-400";
-        const dotsHtml = metric.last5
-          .map(hit => `<span class="inline-block h-2 w-2 rounded-full ${hit ? dotColorClass : "bg-gray-600"}"></span>`)
-          .join("");
+          const dotsHtml = metric.last5.map(ok =>
+            `<span class="inline-block h-2 w-2 rounded-full ${ok ? 'bg-emerald-400' : 'bg-red-500/80'}"></span>`
+          ).join("");
 
-        const pillColor = metric.hitRate >= 70
-          ? (state.ouMode === "UNDER"
-              ? "border-amber-400/40 bg-amber-400/15 text-amber-300"
-              : "border-emerald-500/40 bg-emerald-500/15 text-emerald-300")
-          : metric.hitRate >= 50
-            ? "border-amber-500/40 bg-amber-500/15 text-amber-300"
-            : "border-red-500/40 bg-red-500/15 text-red-300";
-
-        const teamLogoUrl = getTeamLogo(player.team);
-
-        const card = document.createElement("div");
-        card.className = "flex cursor-pointer items-center justify-between gap-3 rounded-2xl border border-borderSubtle bg-bgCard p-3 transition hover:border-emerald-500/40 active:scale-[0.99]";
-        card.innerHTML = `
-          <div class="flex min-w-0 items-center gap-3">
-            <div class="relative h-12 w-12 shrink-0 overflow-hidden rounded-full border border-borderSubtle bg-bgElevated">
-              <img src="${getPlayerHeadshot(player.id)}" alt="${player.name}" class="h-full w-full object-cover object-top" onerror="this.style.display='none'" />
-            </div>
-            <div class="min-w-0">
-              <div class="truncate text-sm font-extrabold text-white">${player.name}</div>
-              <div class="text-xs font-semibold text-gray-300">${prefijoLinea} ${metric.line} ${statName}</div>
-              <div class="mt-1 flex items-center gap-1.5">
-                <div class="flex items-center gap-1">${dotsHtml}</div>
-                <span class="text-[10px] font-medium text-gray-400">${metric.hits}/${metric.total}</span>
-                ${teamLogoUrl ? `<img src="${teamLogoUrl}" alt="${player.team}" class="h-3.5 w-3.5 object-contain" onerror="this.style.display='none'" />` : ""}
-                <span class="text-[10px] font-bold text-gray-400">${player.team}</span>
+          const row = document.createElement("div");
+          row.className = "flex cursor-pointer items-center justify-between rounded-2xl border border-borderSubtle bg-bgCard p-3 transition hover:border-emerald-500/40 hover:bg-bgElevated/80 active:scale-[0.99]";
+          row.innerHTML = `
+            <div class="flex min-w-0 items-center gap-3">
+              <div class="relative h-11 w-11 shrink-0">
+                <div class="h-full w-full overflow-hidden rounded-full border border-borderSubtle bg-bgBase">
+                  <img src="${getPlayerHeadshot(player.id)}" alt="${player.name}" class="h-full w-full object-cover object-top" onerror="this.style.display='none'" />
+                </div>
+                <img src="${getTeamLogo(player.team)}" alt="${player.team}" class="h-3.5 w-3.5 object-contain" onerror="this.style.display='none'" />
+              </div>
+              <div class="min-w-0">
+                <div class="flex items-center gap-1.5">
+                  <p class="truncate text-sm font-bold text-white">${player.name}</p>
+                  <span class="shrink-0 rounded bg-bgElevated px-1.5 py-0.5 text-[10px] font-bold text-gray-300">${player.team || ""}</span>
+                </div>
+                <p class="truncate text-xs text-gray-400">
+                  <span class="font-semibold text-gray-200">${prefijoLinea} ${metric.line} ${STAT_SHORT[metric.statKey]}</span>
+                  · ${player.opponent || ""} · Prom ${metric.avg}
+                </p>
+                <div class="mt-1 flex items-center gap-1" title="Últimos 5 partidos (${etiquetaModo})">
+                  ${dotsHtml}
+                  <span class="ml-1 text-[10px] text-gray-400">${metric.hits}/${metric.total}</span>
+                </div>
               </div>
             </div>
-          </div>
 
-          <div class="flex shrink-0 items-center gap-2">
-            <span class="rounded-full border px-2.5 py-1 text-xs font-black ${pillColor}">
-              ${metric.hitRate}%
-            </span>
-            <span class="text-gray-500">&rsaquo;</span>
-          </div>
-        `;
-        card.onclick = () => openPlayerDetail(player.id, metric.statKey);
-        list.appendChild(card);
-      });
+            <div class="ml-2 flex shrink-0 items-center gap-2">
+              <div class="rounded-xl border px-2.5 py-1.5 text-right ${badgeColor}">
+                <span class="block text-sm font-black leading-none">${metric.hitRate}%</span>
+                <span class="text-[9px] font-bold uppercase">${etiquetaModo}</span>
+              </div>
+              <span class="text-gray-500 text-sm">&rsaquo;</span>
+            </div>
+          `;
+          row.onclick = () => openPlayerDetail(player.id, metric.statKey);
+          listEl.appendChild(row);
+        });
+      }
 
       const gamesRow = document.getElementById("homeGamesRow");
       gamesRow.innerHTML = "";
       (DATA.games || []).forEach(g => {
-        const isSelected = state.gameFilter === g.id;
-        const awayLogo = getTeamLogo(g.away);
-        const homeLogo = getTeamLogo(g.home);
-        const btn = document.createElement("button");
-        btn.className = `flex shrink-0 items-center gap-2.5 rounded-2xl border px-3.5 py-2.5 text-left transition ${
-          isSelected ? "border-emerald-500 bg-emerald-500/15" : "border-borderSubtle bg-bgCard hover:bg-bgElevated"
+        const active = state.gameFilter === g.id;
+        const card = document.createElement("button");
+        card.type = "button";
+        card.className = `shrink-0 rounded-2xl border p-3 text-left transition ${
+          active
+            ? "border-emerald-400 bg-emerald-500/15"
+            : "border-borderSubtle bg-bgCard hover:border-gray-600"
         }`;
-        btn.innerHTML = `
-          <div class="flex items-center -space-x-1.5">
-            ${awayLogo ? `<img src="${awayLogo}" alt="${g.away}" class="h-6 w-6 rounded-full border border-borderSubtle bg-bgBase p-0.5 object-contain" onerror="this.style.display='none'" />` : ""}
-            ${homeLogo ? `<img src="${homeLogo}" alt="${g.home}" class="h-6 w-6 rounded-full border border-borderSubtle bg-bgBase p-0.5 object-contain" onerror="this.style.display='none'" />` : ""}
+        card.innerHTML = `
+          <div class="flex items-center justify-between gap-3 text-[10px] font-bold text-gray-400">
+            <span>${g.time || "NBA"}</span>
+            <span>OU ${g.total || "--"}</span>
           </div>
-          <div>
-            <div class="text-xs font-black text-white">${g.away} <span class="text-gray-500">@</span> ${g.home}</div>
-            <div class="text-[10px] text-gray-400">${g.time || "Hoy"}</div>
+          <div class="mt-2 flex items-center gap-2 text-xs font-extrabold text-white">
+            <img src="${getTeamLogo(g.away)}" alt="${g.away}" class="h-5 w-5 object-contain" onerror="this.style.display='none'" />
+            <span>${g.away}</span>
+            <span class="text-[10px] text-gray-500">@</span>
+            <img src="${getTeamLogo(g.home)}" alt="${g.home}" class="h-5 w-5 object-contain" onerror="this.style.display='none'" />
+            <span>${g.home}</span>
           </div>
-          <span class="text-xs text-gray-500">&rsaquo;</span>
         `;
-        btn.onclick = () => {
+        card.onclick = () => {
           state.gameFilter = state.gameFilter === g.id ? "ALL" : g.id;
+          const nextFeed = getRankedFeed();
+          if (nextFeed.length) {
+            state.playerId = nextFeed[0].player.id;
+            state.detailStat = nextFeed[0].metric.statKey;
+          }
           renderHome();
+          renderDetailView();
         };
-        gamesRow.appendChild(btn);
+        gamesRow.appendChild(card);
       });
     }
 
-    function openPlayerDetail(playerId, statKey) {
+    function openPlayerDetail(playerId, statKey = null) {
       state.playerId = playerId;
-      if (statKey) state.detailStat = statKey;
+      const player = DATA.players.find(p => p.id === playerId) || DATA.players[0];
+      if (statKey && player?.stats?.[statKey]) {
+        state.detailStat = statKey;
+      } else if (!player?.stats?.[state.detailStat]) {
+        const firstKey = ALL_STAT_KEYS.find(k => player?.stats?.[k]) || "PTS";
+        state.detailStat = firstKey;
+      }
       state.customLine = null;
-      renderDetailView();
       switchTab("stats");
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    }
-
-    function getActivePlayer() {
-      return DATA.players.find(p => p.id === state.playerId) || DATA.players[0];
+      renderDetailView();
     }
 
     function renderDetailView() {
-      const player = getActivePlayer();
+      const player = DATA.players.find(p => p.id === state.playerId) || DATA.players[0];
       if (!player) return;
 
-      const statObj = player.stats[state.detailStat] || player.stats.PTS;
-      const line = state.customLine !== null ? state.customLine : Number(statObj.line);
+      const statKey = player.stats?.[state.detailStat]
+        ? state.detailStat
+        : (ALL_STAT_KEYS.find(k => player.stats?.[k]) || "PTS");
+      state.detailStat = statKey;
+
+      const statObj = player.stats[statKey];
+      const activeLine = state.customLine !== null ? state.customLine : Number(statObj.line);
+      const etiquetaModo = state.ouMode === "UNDER" ? "Under" : "Over";
+      const prefijoLinea = state.ouMode === "UNDER" ? "Menos de" : "Más de";
+
+      document.getElementById("detailPlayerImg").src = getPlayerHeadshot(player.id);
+      const detailLogo = document.getElementById("detailTeamLogo");
+      detailLogo.src = getTeamLogo(player.team);
+      detailLogo.style.display = detailLogo.src ? "block" : "none";
+
+      document.getElementById("playerName").textContent = player.name;
+      document.getElementById("playerMeta").textContent = `${player.team || ""} · ${player.pos || "NBA"}`;
+      document.getElementById("playerMatchup").textContent = `${player.opponent || "Próximo juego"} · ${statObj.label || statKey} (${etiquetaModo})`;
+      document.getElementById("playerContext").textContent = `${prefijoLinea} ${activeLine} ${STAT_SHORT[statKey] || statKey} · Ventana U${state.windowSize}`;
+      document.getElementById("lineInput").value = activeLine;
+      document.getElementById("chartWindowBadge").textContent = `U${state.windowSize} · ${etiquetaModo.toUpperCase()}`;
+
+      document.querySelectorAll(".detail-stat-btn").forEach(btn => {
+        const active = btn.dataset.detailStat === statKey;
+        btn.className = active
+          ? "detail-stat-btn shrink-0 rounded-lg bg-emerald-500 px-2.5 py-1.5 text-bgBase font-black"
+          : "detail-stat-btn shrink-0 rounded-lg px-2.5 py-1.5 text-gray-400 hover:text-white";
+      });
+
+      const m = getMetricsForStat(player, statKey, state.windowSize, activeLine, state.ouMode);
+      const hitEl = document.getElementById("hitRateValue");
+      hitEl.textContent = `${m.hitRate}%`;
+      hitEl.className = `mt-0.5 text-xl font-black ${m.hitRate >= 60 ? "text-emerald-400" : m.hitRate >= 40 ? "text-amber-300" : "text-red-400"}`;
+      document.getElementById("hitRateSub").textContent = `${m.hits}/${m.total} ${etiquetaModo}`;
+      document.getElementById("avgValue").textContent = m.avg;
+      document.getElementById("avgSub").textContent = `Línea: ${activeLine}`;
+
       const allVals = statObj.values || [];
+      const outcomes = allVals.map(v => esAciertoPorModo(v, activeLine, state.ouMode));
+      let streak = 0;
+      for (let i = outcomes.length - 1; i >= 0; i--) {
+        if (outcomes[i] === outcomes[outcomes.length - 1]) streak++;
+        else break;
+      }
+      const lastOutcome = outcomes[outcomes.length - 1];
+      const streakEl = document.getElementById("streakValue");
+      streakEl.textContent = `${streak} ${lastOutcome ? etiquetaModo : (state.ouMode === "UNDER" ? "Over" : "Under")}`;
+      streakEl.className = `mt-0.5 text-base font-black ${lastOutcome ? "text-emerald-400" : "text-red-400"}`;
+
       const sliceStart = Math.max(0, allVals.length - state.windowSize);
       const vals = allVals.slice(sliceStart);
       const dates = (player.dates || []).slice(sliceStart);
       const opps = (player.opps || []).slice(sliceStart);
-      const etiquetaModo = state.ouMode === "UNDER" ? "Under" : "Over";
 
-      document.getElementById("playerName").textContent = player.name;
-      document.getElementById("playerMeta").textContent = `${player.team} • ${player.pos || "NBA"}`;
-      document.getElementById("playerMatchup").textContent = `${player.opponent} (${player.oppFull || ""})`;
-      document.getElementById("playerContext").textContent = `${statObj.label} • Modo ${etiquetaModo} • Últimos ${vals.length}`;
-      document.getElementById("lineInput").value = line;
-      document.getElementById("chartWindowBadge").textContent = `U${state.windowSize}`;
+      renderChart(dates, opps, vals, activeLine, state.ouMode);
 
-      const detailImg = document.getElementById("detailPlayerImg");
-      detailImg.style.display = "block";
-      detailImg.src = getPlayerHeadshot(player.id);
-
-      const detailTeamLogo = document.getElementById("detailTeamLogo");
-      const teamUrl = getTeamLogo(player.team);
-      if (teamUrl) {
-        detailTeamLogo.src = teamUrl;
-        detailTeamLogo.style.display = "block";
-      } else {
-        detailTeamLogo.style.display = "none";
-      }
-
-      document.querySelectorAll(".detail-stat-btn").forEach(btn => {
-        const key = btn.dataset.detailStat;
-        const exists = Boolean(player.stats && player.stats[key]);
-        btn.classList.toggle("hidden", !exists);
-        const active = key === state.detailStat;
-        btn.className = `detail-stat-btn shrink-0 rounded-lg px-2.5 py-1.5 transition ${exists ? "" : "hidden"} ${
-          active ? "bg-emerald-500 text-bgBase font-black" : "text-gray-400 hover:text-white"
-        }`;
+      const oddsList = document.getElementById("oddsList");
+      oddsList.innerHTML = "";
+      const oddsArr = statObj.odds && statObj.odds.length ? statObj.odds : [{ book: "Referencia", over: "-110", under: "-110" }];
+      oddsArr.forEach(o => {
+        const div = document.createElement("div");
+        div.className = "flex items-center justify-between rounded-xl border border-borderSubtle bg-bgBase px-3 py-2 text-xs";
+        const overHighlight = state.ouMode === "OVER" ? "border-emerald-500/40 text-emerald-300" : "border-borderSubtle text-gray-200";
+        const underHighlight = state.ouMode === "UNDER" ? "border-amber-400/40 text-amber-300" : "border-borderSubtle text-gray-200";
+        div.innerHTML = `
+          <span class="font-bold text-gray-200">${o.book}</span>
+          <div class="flex items-center gap-2 font-mono font-bold">
+            <span class="rounded border bg-bgCard px-2 py-0.5 ${overHighlight}">O ${activeLine} (${o.over || "-110"})</span>
+            <span class="rounded border bg-bgCard px-2 py-0.5 ${underHighlight}">U ${activeLine} (${o.under || "-110"})</span>
+          </div>
+        `;
+        oddsList.appendChild(div);
       });
 
-      const { hitRate, hits, avg } = getMetricsForStat(player, state.detailStat, state.windowSize, line, state.ouMode);
-
-      let streak = 0;
+      const tbody = document.getElementById("gameLogBody");
+      tbody.innerHTML = "";
       for (let i = vals.length - 1; i >= 0; i--) {
-        const hit = esAciertoPorModo(vals[i], line, state.ouMode);
-        if (i === vals.length - 1) streak = hit ? 1 : -1;
-        else if ((hit && streak > 0) || (!hit && streak < 0)) streak += hit ? 1 : -1;
-        else break;
+        const v = Number(vals[i]);
+        const hit = esAciertoPorModo(v, activeLine, state.ouMode);
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td class="py-2 pr-2 text-gray-400">${dates[i] || `#${i + 1}`}</td>
+          <td class="py-2 px-2 font-semibold text-gray-200">${opps[i] || "-"}</td>
+          <td class="py-2 px-2 font-black ${hit ? "text-emerald-400" : "text-red-400"}">${v}</td>
+          <td class="py-2 pl-2 text-right">
+            <span class="rounded px-2 py-0.5 text-[10px] font-bold ${hit ? "bg-emerald-500/15 text-emerald-300" : "bg-red-500/15 text-red-300"}">
+              ${hit ? etiquetaModo : (state.ouMode === "UNDER" ? "Over" : "Under")}
+            </span>
+          </td>
+        `;
+        tbody.appendChild(tr);
       }
 
-      const hitEl = document.getElementById("hitRateValue");
-      hitEl.textContent = `${hitRate}%`;
-      hitEl.className = `mt-0.5 text-xl font-black ${hitRate >= 60 ? "text-emerald-400" : hitRate >= 45 ? "text-amber-400" : "text-red-400"}`;
-      document.getElementById("hitRateSub").textContent = `${hits}/${vals.length} ${etiquetaModo}`;
-
-      document.getElementById("avgValue").textContent = avg;
-      document.getElementById("avgSub").textContent = `Línea ${line}`;
-
-      const streakEl = document.getElementById("streakValue");
-      if (streak > 0) {
-        streakEl.textContent = `${streak} ${etiquetaModo.toUpperCase()}`;
-        streakEl.className = `mt-0.5 text-base font-black ${state.ouMode === "UNDER" ? "text-amber-400" : "text-emerald-400"}`;
-      } else if (streak < 0) {
-        streakEl.textContent = `${Math.abs(streak)} FALLO`;
-        streakEl.className = "mt-0.5 text-base font-black text-red-400";
-      } else {
-        streakEl.textContent = "0";
-        streakEl.className = "mt-0.5 text-base font-black text-gray-300";
-      }
-
-      renderChart(vals, dates, opps, line, statObj.label);
-      renderGameLog(vals, dates, opps, line);
-      renderOdds(statObj.odds || []);
+      updateSaveButtonLabel(player, statKey, activeLine, state.ouMode);
     }
 
-    function renderChart(vals, dates, opps, line, label) {
+    function renderChart(dates, opps, vals, line, modo = state.ouMode) {
       const ctx = document.getElementById("propChart").getContext("2d");
       if (chartInstance) chartInstance.destroy();
 
-      const aciertoColor = state.ouMode === "UNDER" ? "rgba(245, 158, 11, 0.9)" : "rgba(16, 185, 129, 0.9)";
-      const colors = vals.map(v => esAciertoPorModo(v, line, state.ouMode) ? aciertoColor : "rgba(239, 68, 68, 0.8)");
-      const labels = vals.map((_, i) => `${opps[i] || dates[i] || ""}`.trim());
+      const labels = vals.map((_, i) => `${dates[i] || ""} ${opps[i] ? `(${opps[i]})` : ""}`.trim() || `J${i + 1}`);
+      const colors = vals.map(v => esAciertoPorModo(v, line, modo) ? "rgba(16, 185, 129, 0.88)" : "rgba(239, 68, 68, 0.82)");
 
       chartInstance = new Chart(ctx, {
         type: "bar",
         data: {
           labels,
           datasets: [{
-            label,
+            label: modo === "UNDER" ? "Under" : "Over",
             data: vals,
             backgroundColor: colors,
-            borderRadius: 6
+            borderRadius: 6,
+            maxBarThickness: 28
           }]
         },
         options: {
@@ -820,213 +846,211 @@
             legend: { display: false },
             annotation: {
               annotations: {
-                line1: {
+                lineProp: {
                   type: "line",
                   yMin: line,
                   yMax: line,
-                  borderColor: "#f59e0b",
+                  borderColor: modo === "UNDER" ? "#fbbf24" : "#34d399",
                   borderWidth: 2,
-                  borderDash: [5, 5],
-                  label: {
-                    display: true,
-                    content: `${line}`,
-                    position: "end",
-                    backgroundColor: "#f59e0b",
-                    color: "#07090d",
-                    font: { weight: "bold", size: 10 }
-                  }
+                  borderDash: [5, 5]
                 }
               }
             }
           },
           scales: {
-            x: { ticks: { color: "#9ca3af", font: { size: 10 } }, grid: { display: false } },
-            y: { beginAtZero: true, ticks: { color: "#9ca3af", font: { size: 10 } }, grid: { color: "rgba(255,255,255,0.05)" } }
+            x: {
+              ticks: { color: "#9ca3af", font: { size: 10 }, maxRotation: 45, minRotation: 0 },
+              grid: { display: false }
+            },
+            y: {
+              beginAtZero: true,
+              ticks: { color: "#9ca3af", font: { size: 10 } },
+              grid: { color: "rgba(255,255,255,0.06)" }
+            }
           }
         }
-      });
-    }
-
-    function renderGameLog(vals, dates, opps, line) {
-      const tbody = document.getElementById("gameLogBody");
-      tbody.innerHTML = "";
-      for (let i = vals.length - 1; i >= 0; i--) {
-        const v = Number(vals[i]);
-        const isHit = esAciertoPorModo(v, line, state.ouMode);
-        const oppCode = opps[i] || "-";
-        const oppLogo = getTeamLogo(oppCode);
-        const badgeStyle = isHit
-          ? (state.ouMode === "UNDER" ? "bg-amber-400/15 text-amber-300" : "bg-emerald-500/15 text-emerald-400")
-          : "bg-red-500/15 text-red-400";
-        const estadoTexto = v > line ? "OVER" : v < line ? "UNDER" : "PUSH";
-        const tr = document.createElement("tr");
-        tr.innerHTML = `
-          <td class="py-2 pr-2 text-gray-400">${dates[i] || "-"}</td>
-          <td class="py-2 px-2 font-semibold text-gray-200">
-            <span class="inline-flex items-center gap-1.5">
-              ${oppLogo ? `<img src="${oppLogo}" alt="${oppCode}" class="h-4 w-4 object-contain" onerror="this.style.display='none'" />` : ""}
-              ${oppCode}
-            </span>
-          </td>
-          <td class="py-2 px-2 font-black text-white">${v}</td>
-          <td class="py-2 pl-2 text-right">
-            <span class="rounded px-2 py-0.5 text-[10px] font-bold ${badgeStyle}">
-              ${estadoTexto}
-            </span>
-          </td>
-        `;
-        tbody.appendChild(tr);
-      }
-    }
-
-    function toDecimalOdds(rawOdd) {
-      if (rawOdd === null || rawOdd === undefined) return "1.90";
-      const str = String(rawOdd).trim();
-      const num = parseFloat(str.replace("+", ""));
-      if (Number.isNaN(num)) return "1.90";
-      if (!str.includes("+") && !str.includes("-") && num > 1 && num < 20) return num.toFixed(2);
-      const dec = num > 0 ? (num / 100) + 1 : (100 / Math.abs(num)) + 1;
-      return dec.toFixed(2);
-    }
-
-    function renderOdds(odds) {
-      const box = document.getElementById("oddsList");
-      box.innerHTML = "";
-      odds.forEach(o => {
-        const div = document.createElement("div");
-        div.className = "flex items-center justify-between rounded-xl border border-borderSubtle bg-bgElevated px-3 py-2 text-xs";
-        div.innerHTML = `
-          <span class="font-bold text-white">${o.book}</span>
-          <div class="flex gap-2">
-            <span class="rounded bg-emerald-500/15 px-2 py-0.5 font-mono font-bold text-emerald-300">O @${toDecimalOdds(o.over)}</span>
-            <span class="rounded bg-amber-400/15 px-2 py-0.5 font-mono font-bold text-amber-300">U @${toDecimalOdds(o.under)}</span>
-          </div>
-        `;
-        box.appendChild(div);
       });
     }
 
     function renderGamesTab() {
       const grid = document.getElementById("gamesGrid");
       grid.innerHTML = "";
-      (DATA.games || []).forEach(g => {
+      const games = DATA.games || [];
+      if (!games.length) {
+        grid.innerHTML = `<div class="rounded-2xl border border-borderSubtle bg-bgCard p-4 text-xs text-gray-400">No hay partidos cargados.</div>`;
+        return;
+      }
+
+      games.forEach(g => {
         const count = DATA.players.filter(p => p.gameId === g.id).length;
-        const awayLogo = getTeamLogo(g.away);
-        const homeLogo = getTeamLogo(g.home);
         const card = document.createElement("div");
-        card.className = "flex items-center justify-between rounded-2xl border border-borderSubtle bg-bgCard p-4";
+        card.className = "flex cursor-pointer items-center justify-between rounded-2xl border border-borderSubtle bg-bgCard p-4 transition hover:border-emerald-500/40";
         card.innerHTML = `
-          <div class="flex items-center gap-3">
-            <div class="flex items-center -space-x-2">
-              ${awayLogo ? `<img src="${awayLogo}" alt="${g.away}" class="h-8 w-8 rounded-full border border-borderSubtle bg-bgElevated p-1 object-contain" onerror="this.style.display='none'" />` : ""}
-              ${homeLogo ? `<img src="${homeLogo}" alt="${g.home}" class="h-8 w-8 rounded-full border border-borderSubtle bg-bgElevated p-1 object-contain" onerror="this.style.display='none'" />` : ""}
+          <div>
+            <div class="flex items-center gap-2 text-base font-extrabold text-white">
+              <img src="${getTeamLogo(g.away)}" alt="${g.away}" class="h-6 w-6 object-contain" onerror="this.style.display='none'" />
+              <span>${g.awayName || g.away}</span>
+              <span class="text-xs font-bold text-gray-500">@</span>
+              <img src="${getTeamLogo(g.home)}" alt="${g.home}" class="h-6 w-6 object-contain" onerror="this.style.display='none'" />
+              <span>${g.homeName || g.home}</span>
             </div>
-            <div>
-              <span class="text-[11px] font-semibold text-emerald-400">${g.time || "NBA"} • ${count} jugadores</span>
-              <div class="mt-0.5 text-base font-black text-white">${g.away} @ ${g.home}</div>
-              <div class="text-xs text-gray-400">${g.awayName || ""} vs ${g.homeName || ""}</div>
-            </div>
+            <p class="mt-1 text-xs text-gray-400">${g.time || "Horario por confirmar"} · Total OU: <span class="font-bold text-gray-200">${g.total || "--"}</span></p>
           </div>
-          <button class="rounded-xl bg-emerald-500 px-3.5 py-2 text-xs font-black text-bgBase">
-            Filtrar
-          </button>
+          <div class="text-right">
+            <span class="inline-block rounded-xl bg-emerald-500/15 px-3 py-1.5 text-xs font-bold text-emerald-300">
+              ${count} jug. &rsaquo;
+            </span>
+          </div>
         `;
-        card.querySelector("button").onclick = () => {
+        card.onclick = () => {
           state.gameFilter = g.id;
-          renderHome();
+          const nextFeed = getRankedFeed();
+          if (nextFeed.length) {
+            state.playerId = nextFeed[0].player.id;
+            state.detailStat = nextFeed[0].metric.statKey;
+          }
           switchTab("home");
+          renderHome();
+          renderDetailView();
         };
         grid.appendChild(card);
       });
     }
 
     function renderInjuriesTab() {
-      const list = Array.isArray(DATA.injuries) ? DATA.injuries : [];
+      const injuries = Array.isArray(DATA.injuries) ? DATA.injuries : [];
       const countBadge = document.getElementById("injuriesCountBadge");
       const navBadge = document.getElementById("injuriesBadgeCount");
-      const container = document.getElementById("injuriesTeamsList");
+      const listContainer = document.getElementById("injuriesTeamsList");
 
-      countBadge.textContent = `${list.length} ${list.length === 1 ? "baja" : "bajas"}`;
-      if (list.length > 0) {
-        navBadge.textContent = list.length;
+      countBadge.textContent = `${injuries.length} ${injuries.length === 1 ? "baja" : "bajas"}`;
+      if (injuries.length > 0) {
+        navBadge.textContent = String(injuries.length);
         navBadge.classList.remove("hidden");
       } else {
         navBadge.classList.add("hidden");
       }
 
-      container.innerHTML = "";
-      if (!list.length) {
-        container.innerHTML = '<div class="rounded-2xl border border-borderSubtle bg-bgCard p-6 text-center text-xs text-gray-400">No hay bajas registradas en este momento.</div>';
+      listContainer.innerHTML = "";
+      if (injuries.length === 0) {
+        listContainer.innerHTML = `<div class="rounded-2xl border border-borderSubtle bg-bgCard p-5 text-center text-xs text-gray-400">No hay bajas reportadas en los equipos de la cartelera.</div>`;
         return;
       }
 
       const grouped = new Map();
-      for (const item of list) {
-        const teamCode = String(item.team || "NBA").toUpperCase();
+      injuries.forEach(inj => {
+        const teamCode = String(inj.team || "NBA").toUpperCase();
         if (!grouped.has(teamCode)) {
-          grouped.set(teamCode, {
-            team: teamCode,
-            teamName: item.teamName || teamCode,
-            players: []
-          });
+          grouped.set(teamCode, { team: teamCode, teamName: inj.teamName || teamCode, items: [] });
         }
-        grouped.get(teamCode).players.push(item);
-      }
+        grouped.get(teamCode).items.push(inj);
+      });
 
       grouped.forEach(group => {
-        const teamLogo = getTeamLogo(group.team);
-        const playersHtml = group.players.map(p => `
-          <div class="flex items-center justify-between gap-3 py-2.5 first:pt-1 last:pb-0">
+        const card = document.createElement("div");
+        card.className = "rounded-2xl border border-borderSubtle bg-bgCard p-3.5";
+
+        const rowsHtml = group.items.map(item => `
+          <div class="flex items-center justify-between gap-2 rounded-xl border border-borderSubtle/70 bg-bgBase/80 px-3 py-2">
             <div class="flex min-w-0 items-center gap-2.5">
-              <div class="h-9 w-9 shrink-0 overflow-hidden rounded-full border border-borderSubtle bg-bgElevated">
-                <img src="${getPlayerHeadshot(p.id)}" alt="${p.name}" class="h-full w-full object-cover object-top" onerror="this.style.display='none'" />
-              </div>
+              <img src="${getPlayerHeadshot(item.id)}" alt="${item.name}" class="h-9 w-9 shrink-0 rounded-full border border-borderSubtle bg-bgCard object-cover object-top" onerror="this.style.display='none'" />
               <div class="min-w-0">
-                <div class="truncate text-xs font-extrabold text-white">${p.name}</div>
-                <div class="text-[11px] text-gray-400">${p.pos || "NBA"} • ${p.reason || "No disponible"}</div>
+                <p class="truncate text-xs font-bold text-white">${item.name}</p>
+                <p class="truncate text-[11px] text-gray-400">${item.reason || "Fuera"}</p>
               </div>
             </div>
-            <span class="shrink-0 rounded-full border border-red-500/30 bg-red-500/15 px-2 py-0.5 text-[10px] font-bold text-red-300">
-              Baja
+            <span class="shrink-0 rounded-md border border-red-500/30 bg-red-500/15 px-2 py-0.5 text-[10px] font-extrabold text-red-300">
+              ${item.pos || "OUT"}
             </span>
           </div>
         `).join("");
 
-        const card = document.createElement("div");
-        card.className = "rounded-2xl border border-borderSubtle bg-bgCard p-4";
         card.innerHTML = `
-          <div class="flex items-center justify-between border-b border-borderSubtle/80 pb-3">
-            <div class="flex items-center gap-2.5">
-              ${teamLogo ? `<img src="${teamLogo}" alt="${group.team}" class="h-7 w-7 object-contain" onerror="this.style.display='none'" />` : ""}
-              <div>
-                <h3 class="text-sm font-black text-white">${group.teamName}</h3>
-                <span class="text-[10px] font-bold uppercase tracking-wider text-gray-400">${group.team}</span>
-              </div>
+          <div class="mb-2.5 flex items-center justify-between">
+            <div class="flex items-center gap-2">
+              <img src="${getTeamLogo(group.team)}" alt="${group.team}" class="h-5 w-5 object-contain" onerror="this.style.display='none'" />
+              <span class="text-sm font-extrabold text-white">${group.teamName}</span>
+              <span class="rounded bg-bgElevated px-1.5 py-0.5 text-[10px] font-bold text-gray-300">${group.team}</span>
             </div>
-            <span class="rounded-lg bg-bgElevated px-2.5 py-1 text-[11px] font-bold text-gray-300">
-              ${group.players.length} ${group.players.length === 1 ? "jugador" : "jugadores"}
-            </span>
+            <span class="text-[11px] font-bold text-red-300">${group.items.length}</span>
           </div>
-          <div class="mt-2 divide-y divide-borderSubtle/50">
-            ${playersHtml}
-          </div>
+          <div class="space-y-1.5">${rowsHtml}</div>
         `;
-        container.appendChild(card);
+        listContainer.appendChild(card);
       });
+    }
+
+    function updateSaveButtonLabel(player, statKey, line, modo = state.ouMode) {
+      const btn = document.getElementById("savePropBtn");
+      const exists = state.saved.some(s => s.playerId === player.id && s.stat === statKey && Number(s.line) === Number(line) && (s.ouMode || "OVER") === modo);
+      btn.textContent = exists ? "Guardada ✓" : "+ Guardar línea";
     }
 
     function switchTab(tabName) {
       state.activeTab = tabName;
-      ["home", "stats", "games", "injuries"].forEach(name => {
-        document.getElementById(`view-${name}`).classList.toggle("hidden", name !== tabName);
+      ["home", "stats", "games", "injuries"].forEach(t => {
+        document.getElementById(`view-${t}`).classList.toggle("hidden", t !== tabName);
       });
+
       document.querySelectorAll(".nav-btn").forEach(btn => {
         const active = btn.dataset.nav === tabName;
         btn.className = `nav-btn relative flex flex-col items-center justify-center gap-0.5 py-1 ${
-          active ? "text-emerald-400 font-bold" : "text-gray-400"
+          active ? "text-emerald-400" : "text-gray-400 hover:text-gray-200"
         }`;
+        const span = btn.querySelector("span:last-child");
+        if (span) span.className = `text-[10px] ${active ? "font-bold" : "font-semibold"}`;
       });
+
+      window.scrollTo({ top: 0, behavior: "smooth" });
     }
+
+    function setOuMode(newMode) {
+      if (state.ouMode === newMode) return;
+      state.ouMode = newMode;
+      syncOuButtons();
+      renderHome();
+      renderDetailView();
+    }
+
+    document.querySelectorAll(".nav-btn").forEach(btn => {
+      btn.addEventListener("click", () => switchTab(btn.dataset.nav));
+    });
+
+    document.querySelectorAll(".win-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        state.windowSize = Number(btn.dataset.window);
+        document.querySelectorAll(".win-btn").forEach(b => {
+          const active = Number(b.dataset.window) === state.windowSize;
+          b.className = active
+            ? "win-btn rounded-lg bg-emerald-500 px-2 py-1 text-bgBase font-bold transition"
+            : "win-btn rounded-lg px-2 py-1 text-gray-400 hover:text-white transition";
+        });
+        renderHome();
+        renderDetailView();
+      });
+    });
+
+    document.querySelectorAll(".stat-pill").forEach(pill => {
+      pill.addEventListener("click", () => {
+        state.homeStatFilter = pill.dataset.stat;
+        document.querySelectorAll(".stat-pill").forEach(p => {
+          const active = p.dataset.stat === state.homeStatFilter;
+          p.className = active
+            ? "stat-pill shrink-0 rounded-full bg-white px-4 py-1.5 text-xs font-bold text-bgBase transition"
+            : "stat-pill shrink-0 rounded-full border border-borderSubtle bg-bgCard px-4 py-1.5 text-xs font-semibold text-gray-300 hover:border-gray-500 transition";
+        });
+        const nextFeed = getRankedFeed();
+        if (nextFeed.length) {
+          state.playerId = nextFeed[0].player.id;
+          state.detailStat = nextFeed[0].metric.statKey;
+        }
+        renderHome();
+        renderDetailView();
+      });
+    });
+
+    document.getElementById("ouBtnOver").addEventListener("click", () => setOuMode("OVER"));
+    document.getElementById("ouBtnUnder").addEventListener("click", () => setOuMode("UNDER"));
 
     const statPillsContainer = document.getElementById("statPillsContainer");
     document.getElementById("scrollStatsLeft").addEventListener("click", () => {
@@ -1036,91 +1060,52 @@
       statPillsContainer.scrollBy({ left: 220, behavior: "smooth" });
     });
 
-    document.querySelectorAll(".ou-btn").forEach(btn => {
-      btn.addEventListener("click", () => {
-        state.ouMode = btn.dataset.ou;
-        syncOuButtons();
-        renderHome();
-        renderDetailView();
-      });
-    });
-
-    document.querySelectorAll(".nav-btn").forEach(btn => {
-      btn.addEventListener("click", () => switchTab(btn.dataset.nav));
-    });
-
-    document.querySelectorAll(".stat-pill").forEach(btn => {
-      btn.addEventListener("click", () => {
-        state.homeStatFilter = btn.dataset.stat;
-        document.querySelectorAll(".stat-pill").forEach(b => {
-          const active = b.dataset.stat === state.homeStatFilter;
-          b.className = active
-            ? "stat-pill shrink-0 rounded-full bg-white px-4 py-1.5 text-xs font-bold text-bgBase transition"
-            : "stat-pill shrink-0 rounded-full border border-borderSubtle bg-bgCard px-4 py-1.5 text-xs font-semibold text-gray-300 transition";
-        });
-        btn.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
-        renderHome();
-      });
-    });
-
-    document.querySelectorAll(".win-btn").forEach(btn => {
-      btn.addEventListener("click", () => {
-        state.windowSize = Number(btn.dataset.window);
-        document.querySelectorAll(".win-btn").forEach(b => {
-          const active = Number(b.dataset.window) === state.windowSize;
-          b.className = active
-            ? "win-btn rounded-lg bg-emerald-500 px-2 py-1 text-bgBase transition"
-            : "win-btn rounded-lg px-2 py-1 text-gray-400 transition";
-        });
-        renderHome();
-        renderDetailView();
-      });
+    document.getElementById("clearGameFilterBtn").addEventListener("click", () => {
+      state.gameFilter = "ALL";
+      renderHome();
     });
 
     document.querySelectorAll(".detail-stat-btn").forEach(btn => {
       btn.addEventListener("click", () => {
         state.detailStat = btn.dataset.detailStat;
         state.customLine = null;
-        btn.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
         renderDetailView();
       });
     });
 
-    document.getElementById("clearGameFilterBtn").addEventListener("click", () => {
-      state.gameFilter = "ALL";
-      renderHome();
+    document.getElementById("lineMinus").addEventListener("click", () => {
+      const current = parseFloat(document.getElementById("lineInput").value) || 0.5;
+      state.customLine = Math.max(0.5, current - 0.5);
+      renderDetailView();
     });
 
-    document.getElementById("lineInput").addEventListener("change", e => {
+    document.getElementById("linePlus").addEventListener("click", () => {
+      const current = parseFloat(document.getElementById("lineInput").value) || 0.5;
+      state.customLine = current + 0.5;
+      renderDetailView();
+    });
+
+    document.getElementById("lineInput").addEventListener("change", (e) => {
       const val = parseFloat(e.target.value);
-      if (!Number.isNaN(val)) {
+      if (!Number.isNaN(val) && val >= 0) {
         state.customLine = val;
         renderDetailView();
       }
     });
 
-    document.getElementById("lineMinus").addEventListener("click", () => {
-      const cur = parseFloat(document.getElementById("lineInput").value) || 0;
-      state.customLine = Math.max(0.5, cur - 0.5);
-      renderDetailView();
-    });
-
-    document.getElementById("linePlus").addEventListener("click", () => {
-      const cur = parseFloat(document.getElementById("lineInput").value) || 0;
-      state.customLine = cur + 0.5;
-      renderDetailView();
-    });
-
     document.getElementById("savePropBtn").addEventListener("click", () => {
-      const p = getActivePlayer();
-      if (!p) return;
+      const player = DATA.players.find(p => p.id === state.playerId);
+      if (!player) return;
+      const statKey = state.detailStat;
       const line = parseFloat(document.getElementById("lineInput").value);
-      state.saved.push({ playerId: p.id, playerName: p.name, team: p.team, stat: state.detailStat, line });
+      const idx = state.saved.findIndex(s => s.playerId === player.id && s.stat === statKey && Number(s.line) === line && (s.ouMode || "OVER") === state.ouMode);
+      if (idx >= 0) {
+        state.saved.splice(idx, 1);
+      } else {
+        state.saved.push({ playerId: player.id, name: player.name, stat: statKey, line, ouMode: state.ouMode });
+      }
       localStorage.setItem("nba_saved_props_v1", JSON.stringify(state.saved));
-
-      const btn = document.getElementById("savePropBtn");
-      btn.textContent = "✓ Guardado";
-      setTimeout(() => { btn.textContent = "+ Guardar línea"; }, 1200);
+      updateSaveButtonLabel(player, statKey, line, state.ouMode);
     });
 
     loadData();
