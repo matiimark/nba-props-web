@@ -7,15 +7,21 @@ from nba_api.stats.endpoints import scoreboardv3, playergamelog, commonteamroste
 from nba_api.stats.static import teams
 
 TEMPORADA_ACTUAL = "2026-27"
-MAX_JUGADORES_POR_EQUIPO = 12
-MIN_MINUTOS_PROMEDIO = 15.0  # Cambiá a 10.0 si querés incluir más rotación
+MAX_JUGADORES_POR_EQUIPO = 17
+MIN_MINUTOS_PROMEDIO = 12.0
 
 MAPA_STATS_PP = {
     "Points": "PTS",
     "Rebounds": "REB",
     "Assists": "AST",
     "3-PT Made": "FG3M",
+    "Turnovers": "TOV",
+    "Steals": "STL",
+    "Blocked Shots": "BLK",
     "Pts+Rebs+Asts": "PRA",
+    "Pts+Rebs": "PR",
+    "Pts+Asts": "PA",
+    "Rebs+Asts": "RA",
 }
 
 
@@ -32,10 +38,6 @@ def normalizar_nombre(nombre):
 
 
 def obtener_lineas_prizepicks():
-    """
-    Descarga las líneas NBA activas del día desde el feed público de PrizePicks
-    (sin API key ni costo) y devuelve un dict: {(nombre_normalizado, stat_key): linea_float}
-    """
     url = "https://api.prizepicks.com/projections?league_id=7&per_page=1000&single_stat=true"
     headers = {
         "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
@@ -101,9 +103,13 @@ def obtener_equipos_dict():
 
 def calcular_linea_base(valores):
     if not valores:
-        return 10.5
-    prom = sum(valores[:10]) / min(len(valores), 10)
-    return round(prom * 2) / 2 if (round(prom * 2) % 2 == 1) else round(prom) - 0.5
+        return 0.5
+    muestra = valores[:10]
+    prom = sum(muestra) / len(muestra)
+    if prom <= 0:
+        return 0.5
+    linea = round(prom * 2) / 2 if (round(prom * 2) % 2 == 1) else round(prom) - 0.5
+    return max(0.5, float(linea))
 
 
 def obtener_linea_final(lineas_map, nombre_jugador, stat_key, valores_recientes):
@@ -138,6 +144,21 @@ def parsear_tabla(endpoint_obj, index=0):
     result_set = data["resultSets"][index]
     headers = result_set["headers"]
     return [dict(zip(headers, row)) for row in result_set["rowSet"]]
+
+
+def construir_bloque_stat(etiqueta, linea, valores, def_rank=15):
+    return {
+        "label": etiqueta,
+        "line": linea,
+        "values": valores,
+        "defRank": def_rank,
+        "defAllowed": "Promedio NBA",
+        "odds": [
+            {"book": "Bet365", "over": "-110", "under": "-110"},
+            {"book": "Stake", "over": "-108", "under": "-112"},
+            {"book": "1xBet", "over": "-105", "under": "-115"},
+        ],
+    }
 
 
 def main():
@@ -233,7 +254,11 @@ def main():
                     print(f"      Saltando {nombre} ({prom_min:.1f} min prom < {MIN_MINUTOS_PROMEDIO})")
                     continue
 
-                pts_list, reb_list, ast_list, fg3_list, pra_list = [], [], [], [], []
+                series = {
+                    "PTS": [], "REB": [], "AST": [], "FG3M": [],
+                    "TOV": [], "STL": [], "BLK": [],
+                    "PRA": [], "PR": [], "PA": [], "RA": []
+                }
                 dates_list, opps_list = [], []
 
                 for row in ultimos_20:
@@ -241,25 +266,50 @@ def main():
                     reb = int(row.get("REB", 0) or 0)
                     ast = int(row.get("AST", 0) or 0)
                     fg3 = int(row.get("FG3M", 0) or 0)
+                    tov = int(row.get("TOV", 0) or 0)
+                    stl = int(row.get("STL", 0) or 0)
+                    blk = int(row.get("BLK", 0) or 0)
 
-                    pts_list.append(pts)
-                    reb_list.append(reb)
-                    ast_list.append(ast)
-                    fg3_list.append(fg3)
-                    pra_list.append(pts + reb + ast)
+                    series["PTS"].append(pts)
+                    series["REB"].append(reb)
+                    series["AST"].append(ast)
+                    series["FG3M"].append(fg3)
+                    series["TOV"].append(tov)
+                    series["STL"].append(stl)
+                    series["BLK"].append(blk)
+                    series["PRA"].append(pts + reb + ast)
+                    series["PR"].append(pts + reb)
+                    series["PA"].append(pts + ast)
+                    series["RA"].append(reb + ast)
 
                     dates_list.append(str(row.get("GAME_DATE", ""))[:6])
                     matchup = str(row.get("MATCHUP", ""))
                     rival_abrev = matchup.split(" ")[-1] if matchup else "RIV"
                     opps_list.append(rival_abrev)
 
-                linea_pts, real_pts = obtener_linea_final(lineas_reales, nombre, "PTS", list(reversed(pts_list)))
-                linea_reb, real_reb = obtener_linea_final(lineas_reales, nombre, "REB", list(reversed(reb_list)))
-                linea_ast, real_ast = obtener_linea_final(lineas_reales, nombre, "AST", list(reversed(ast_list)))
-                linea_fg3, real_fg3 = obtener_linea_final(lineas_reales, nombre, "FG3M", list(reversed(fg3_list)))
-                linea_pra, real_pra = obtener_linea_final(lineas_reales, nombre, "PRA", list(reversed(pra_list)))
+                etiquetas = {
+                    "PTS": "Puntos",
+                    "REB": "Rebotes",
+                    "AST": "Asistencias",
+                    "FG3M": "Triples",
+                    "TOV": "Pérdidas",
+                    "STL": "Robos",
+                    "BLK": "Bloqueos",
+                    "PRA": "Pts + Reb + Ast",
+                    "PR": "Pts + Reb",
+                    "PA": "Pts + Ast",
+                    "RA": "Reb + Ast",
+                }
 
-                total_lineas_reales_usadas += sum([real_pts, real_reb, real_ast, real_fg3, real_pra])
+                stats_obj = {}
+                for key, label in etiquetas.items():
+                    vals = series[key]
+                    linea, es_real = obtener_linea_final(
+                        lineas_reales, nombre, key, list(reversed(vals))
+                    )
+                    if es_real:
+                        total_lineas_reales_usadas += 1
+                    stats_obj[key] = construir_bloque_stat(label, linea, vals)
 
                 rival_label = f"{'vs' if es_local else '@'} {rival_info['abbreviation']}"
 
@@ -273,74 +323,13 @@ def main():
                     "oppFull": rival_info["full_name"],
                     "dates": dates_list,
                     "opps": opps_list,
-                    "stats": {
-                        "PTS": {
-                            "label": "Puntos",
-                            "line": linea_pts,
-                            "values": pts_list,
-                            "defRank": 15,
-                            "defAllowed": "Promedio NBA",
-                            "odds": [
-                                {"book": "Bet365", "over": "-110", "under": "-110"},
-                                {"book": "Stake", "over": "-108", "under": "-112"},
-                                {"book": "1xBet", "over": "-105", "under": "-115"}
-                            ]
-                        },
-                        "REB": {
-                            "label": "Rebotes",
-                            "line": linea_reb,
-                            "values": reb_list,
-                            "defRank": 14,
-                            "defAllowed": "Promedio NBA",
-                            "odds": [
-                                {"book": "Bet365", "over": "-115", "under": "-105"},
-                                {"book": "Stake", "over": "-112", "under": "-108"},
-                                {"book": "1xBet", "over": "-110", "under": "-110"}
-                            ]
-                        },
-                        "AST": {
-                            "label": "Asistencias",
-                            "line": linea_ast,
-                            "values": ast_list,
-                            "defRank": 16,
-                            "defAllowed": "Promedio NBA",
-                            "odds": [
-                                {"book": "Bet365", "over": "-110", "under": "-110"},
-                                {"book": "Stake", "over": "-114", "under": "-106"},
-                                {"book": "1xBet", "over": "-108", "under": "-112"}
-                            ]
-                        },
-                        "FG3M": {
-                            "label": "Triples",
-                            "line": linea_fg3,
-                            "values": fg3_list,
-                            "defRank": 12,
-                            "defAllowed": "Promedio NBA",
-                            "odds": [
-                                {"book": "Bet365", "over": "+105", "under": "-125"},
-                                {"book": "Stake", "over": "+100", "under": "-120"},
-                                {"book": "1xBet", "over": "+102", "under": "-122"}
-                            ]
-                        },
-                        "PRA": {
-                            "label": "Pts + Reb + Ast",
-                            "line": linea_pra,
-                            "values": pra_list,
-                            "defRank": 15,
-                            "defAllowed": "Promedio NBA",
-                            "odds": [
-                                {"book": "Bet365", "over": "-110", "under": "-110"},
-                                {"book": "Stake", "over": "-110", "under": "-110"},
-                                {"book": "1xBet", "over": "-107", "under": "-113"}
-                            ]
-                        }
-                    }
+                    "stats": stats_obj,
                 })
 
     salida = {
         "updatedAt": datetime.now().strftime("%d/%m/%Y %H:%M"),
         "games": games_out,
-        "players": players_out
+        "players": players_out,
     }
 
     with open("nba_props_data.json", "w", encoding="utf-8") as f:
