@@ -44,6 +44,9 @@
     .hero-gradient {
       background: linear-gradient(135deg, #0d2b1f 0%, #0f1c1a 50%, #121824 100%);
     }
+    .hero-gradient-under {
+      background: linear-gradient(135deg, #2d0d12 0%, #1d1116 50%, #121824 100%);
+    }
   </style>
 </head>
 <body class="min-h-screen bg-bgBase text-gray-100 pb-24 selection:bg-emerald-500/30 selection:text-white">
@@ -119,15 +122,15 @@
         <div class="relative z-10 max-w-[64%]">
           <div class="flex items-center gap-2">
             <img id="heroTeamLogo" src="" alt="" class="h-5 w-5 object-contain" onerror="this.style.display='none'" />
-            <span class="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-400">
-              <span class="inline-block h-2 w-2 rounded-full bg-emerald-400 animate-pulse"></span>
+            <span id="heroTrendLabel" class="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-400">
+              <span id="heroTrendDot" class="inline-block h-2 w-2 rounded-full bg-emerald-400 animate-pulse"></span>
               Tendencia del día
             </span>
           </div>
           <h2 id="heroPlayerName" class="mt-1.5 text-xl font-extrabold leading-tight text-white">--</h2>
           <p id="heroPropLine" class="text-sm font-bold text-gray-200">--</p>
 
-          <div class="mt-3 inline-flex items-center gap-1.5 rounded-full border border-emerald-400/30 bg-emerald-500/20 px-3 py-1">
+          <div id="heroBadgeBox" class="mt-3 inline-flex items-center gap-1.5 rounded-full border border-emerald-400/30 bg-emerald-500/20 px-3 py-1">
             <span id="heroHitBadge" class="text-base font-black text-emerald-300">--%</span>
           </div>
           <p id="heroSubText" class="mt-1.5 text-[11px] text-gray-300">en sus últimos partidos</p>
@@ -140,7 +143,7 @@
       <div>
         <div class="mb-2.5 flex items-center justify-between gap-2">
           <div class="flex items-center gap-2">
-            <span class="inline-block h-3.5 w-1 rounded-full bg-emerald-400"></span>
+            <span id="bestPropsAccent" class="inline-block h-3.5 w-1 rounded-full bg-emerald-400"></span>
             <h3 class="text-base font-extrabold text-white">Mejores Props</h3>
           </div>
 
@@ -148,13 +151,13 @@
             <span id="updatedAtText" class="hidden sm:inline text-[11px] text-gray-400">Actualizando...</span>
 
             <!-- Botón llamativo O / U -->
-            <div class="flex items-center rounded-xl border border-emerald-500/40 bg-bgElevated p-0.5 shadow-sm shadow-emerald-950/50" role="group" aria-label="Filtrar estadísticas Over o Under">
+            <div class="flex items-center rounded-xl border border-borderSubtle bg-bgElevated p-0.5 shadow-sm" role="group" aria-label="Filtrar estadísticas Over o Under">
               <button id="ouBtnOver" data-ou="OVER" type="button" title="Ver estadísticas Over (Más de la línea)"
                 class="ou-btn rounded-lg bg-emerald-500 px-2.5 py-1 text-[11px] font-black tracking-wide text-bgBase transition active:scale-95">
                 O
               </button>
               <button id="ouBtnUnder" data-ou="UNDER" type="button" title="Ver estadísticas Under (Menos de la línea)"
-                class="ou-btn rounded-lg px-2.5 py-1 text-[11px] font-black tracking-wide text-amber-300 hover:text-amber-200 transition active:scale-95">
+                class="ou-btn rounded-lg px-2.5 py-1 text-[11px] font-black tracking-wide text-red-400 hover:text-red-300 transition active:scale-95">
                 U
               </button>
             </div>
@@ -294,7 +297,7 @@
       <div class="flex items-center justify-between">
         <div>
           <h2 class="text-lg font-extrabold text-white">Bajas</h2>
-          <p class="text-xs text-gray-400">Jugadores fuera o sin disponibilidad reciente por equipo</p>
+          <p class="text-xs text-gray-400">Minutos limitados en naranja · Bajas e inactividad en rojo</p>
         </div>
         <span id="injuriesCountBadge" class="rounded-full border border-red-500/30 bg-red-500/10 px-2.5 py-1 text-[11px] font-bold text-red-300">
           0 bajas
@@ -393,7 +396,7 @@
         }
       ],
       injuries: [
-        { id: "2544", name: "Jugador de ejemplo", team: "LAL", teamName: "Los Angeles Lakers", pos: "F", reason: "Sin disponibilidad reciente" }
+        { id: "2544", name: "Jugador de ejemplo", team: "LAL", teamName: "Los Angeles Lakers", pos: "F", minutes: 6.2, reason: "Minutos limitados" }
       ]
     };
 
@@ -512,12 +515,33 @@
     function syncOuButtons() {
       const btnOver = document.getElementById("ouBtnOver");
       const btnUnder = document.getElementById("ouBtnUnder");
+      const heroCard = document.getElementById("heroCard");
+      const heroTrendLabel = document.getElementById("heroTrendLabel");
+      const heroTrendDot = document.getElementById("heroTrendDot");
+      const heroBadgeBox = document.getElementById("heroBadgeBox");
+      const heroHitBadge = document.getElementById("heroHitBadge");
+      const bestPropsAccent = document.getElementById("bestPropsAccent");
+
       if (state.ouMode === "OVER") {
         btnOver.className = "ou-btn rounded-lg bg-emerald-500 px-2.5 py-1 text-[11px] font-black tracking-wide text-bgBase transition active:scale-95";
-        btnUnder.className = "ou-btn rounded-lg px-2.5 py-1 text-[11px] font-black tracking-wide text-amber-300 hover:text-amber-200 transition active:scale-95";
+        btnUnder.className = "ou-btn rounded-lg px-2.5 py-1 text-[11px] font-black tracking-wide text-red-400 hover:text-red-300 transition active:scale-95";
+
+        heroCard.className = "hero-gradient relative cursor-pointer overflow-hidden rounded-2xl border border-emerald-500/25 p-4 shadow-lg shadow-emerald-950/30 transition active:scale-[0.99]";
+        heroTrendLabel.className = "inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-400";
+        heroTrendDot.className = "inline-block h-2 w-2 rounded-full bg-emerald-400 animate-pulse";
+        heroBadgeBox.className = "mt-3 inline-flex items-center gap-1.5 rounded-full border border-emerald-400/30 bg-emerald-500/20 px-3 py-1";
+        heroHitBadge.className = "text-base font-black text-emerald-300";
+        bestPropsAccent.className = "inline-block h-3.5 w-1 rounded-full bg-emerald-400";
       } else {
-        btnUnder.className = "ou-btn rounded-lg bg-amber-400 px-2.5 py-1 text-[11px] font-black tracking-wide text-bgBase transition active:scale-95";
-        btnOver.className = "ou-btn rounded-lg px-2.5 py-1 text-[11px] font-black tracking-wide text-emerald-300 hover:text-emerald-200 transition active:scale-95";
+        btnUnder.className = "ou-btn rounded-lg bg-red-500 px-2.5 py-1 text-[11px] font-black tracking-wide text-white transition active:scale-95";
+        btnOver.className = "ou-btn rounded-lg px-2.5 py-1 text-[11px] font-black tracking-wide text-emerald-400 hover:text-emerald-300 transition active:scale-95";
+
+        heroCard.className = "hero-gradient-under relative cursor-pointer overflow-hidden rounded-2xl border border-red-500/30 p-4 shadow-lg shadow-red-950/30 transition active:scale-[0.99]";
+        heroTrendLabel.className = "inline-flex items-center gap-1.5 text-xs font-semibold text-red-400";
+        heroTrendDot.className = "inline-block h-2 w-2 rounded-full bg-red-400 animate-pulse";
+        heroBadgeBox.className = "mt-3 inline-flex items-center gap-1.5 rounded-full border border-red-400/35 bg-red-500/20 px-3 py-1";
+        heroHitBadge.className = "text-base font-black text-red-300";
+        bestPropsAccent.className = "inline-block h-3.5 w-1 rounded-full bg-red-500";
       }
     }
 
@@ -556,8 +580,9 @@
     function renderHome() {
       syncOuButtons();
       const feed = getRankedFeed();
-      const prefijoLinea = state.ouMode === "UNDER" ? "Menos de" : "Más de";
-      const etiquetaModo = state.ouMode === "UNDER" ? "Under" : "Over";
+      const isUnder = state.ouMode === "UNDER";
+      const prefijoLinea = isUnder ? "Menos de" : "Más de";
+      const etiquetaModo = isUnder ? "Under" : "Over";
 
       const banner = document.getElementById("activeGameBanner");
       if (state.gameFilter === "ALL") {
@@ -610,20 +635,27 @@
         listEl.innerHTML = `<div class="rounded-2xl border border-borderSubtle bg-bgCard p-5 text-center text-xs text-gray-400">No hay jugadores con ese filtro.</div>`;
       } else {
         feed.slice(0, 25).forEach(({ player, metric }) => {
-          const isHigh = metric.hitRate >= 70;
-          const isMid = metric.hitRate >= 50;
-          const badgeColor = isHigh
-            ? "border-emerald-500/40 bg-emerald-500/15 text-emerald-300"
-            : isMid
-              ? "border-amber-500/30 bg-amber-500/10 text-amber-300"
-              : "border-borderSubtle bg-bgElevated text-gray-300";
+          const badgeColor = isUnder
+            ? (metric.hitRate > 0
+                ? "border-red-500/40 bg-red-500/15 text-red-300"
+                : "border-borderSubtle bg-bgElevated text-gray-400")
+            : (metric.hitRate >= 70
+                ? "border-emerald-500/40 bg-emerald-500/15 text-emerald-300"
+                : metric.hitRate >= 50
+                  ? "border-emerald-500/25 bg-emerald-500/10 text-emerald-200"
+                  : "border-borderSubtle bg-bgElevated text-gray-300");
+
+          const activeDotClass = isUnder ? "bg-red-400" : "bg-emerald-400";
+          const inactiveDotClass = isUnder ? "bg-emerald-500/70" : "bg-red-500/80";
 
           const dotsHtml = metric.last5.map(ok =>
-            `<span class="inline-block h-2 w-2 rounded-full ${ok ? 'bg-emerald-400' : 'bg-red-500/80'}"></span>`
+            `<span class="inline-block h-2 w-2 rounded-full ${ok ? activeDotClass : inactiveDotClass}"></span>`
           ).join("");
 
           const row = document.createElement("div");
-          row.className = "flex cursor-pointer items-center justify-between rounded-2xl border border-borderSubtle bg-bgCard p-3 transition hover:border-emerald-500/40 hover:bg-bgElevated/80 active:scale-[0.99]";
+          row.className = `flex cursor-pointer items-center justify-between rounded-2xl border border-borderSubtle bg-bgCard p-3 transition ${
+            isUnder ? "hover:border-red-500/40" : "hover:border-emerald-500/40"
+          } hover:bg-bgElevated/80 active:scale-[0.99]`;
           row.innerHTML = `
             <div class="flex min-w-0 items-center gap-3">
               <div class="relative h-11 w-11 shrink-0">
@@ -724,8 +756,9 @@
 
       const statObj = player.stats[statKey];
       const activeLine = state.customLine !== null ? state.customLine : Number(statObj.line);
-      const etiquetaModo = state.ouMode === "UNDER" ? "Under" : "Over";
-      const prefijoLinea = state.ouMode === "UNDER" ? "Menos de" : "Más de";
+      const isUnder = state.ouMode === "UNDER";
+      const etiquetaModo = isUnder ? "Under" : "Over";
+      const prefijoLinea = isUnder ? "Menos de" : "Más de";
 
       document.getElementById("detailPlayerImg").src = getPlayerHeadshot(player.id);
       const detailLogo = document.getElementById("detailTeamLogo");
@@ -742,14 +775,18 @@
       document.querySelectorAll(".detail-stat-btn").forEach(btn => {
         const active = btn.dataset.detailStat === statKey;
         btn.className = active
-          ? "detail-stat-btn shrink-0 rounded-lg bg-emerald-500 px-2.5 py-1.5 text-bgBase font-black"
+          ? `detail-stat-btn shrink-0 rounded-lg ${isUnder ? "bg-red-500 text-white" : "bg-emerald-500 text-bgBase"} px-2.5 py-1.5 font-black`
           : "detail-stat-btn shrink-0 rounded-lg px-2.5 py-1.5 text-gray-400 hover:text-white";
       });
 
       const m = getMetricsForStat(player, statKey, state.windowSize, activeLine, state.ouMode);
       const hitEl = document.getElementById("hitRateValue");
       hitEl.textContent = `${m.hitRate}%`;
-      hitEl.className = `mt-0.5 text-xl font-black ${m.hitRate >= 60 ? "text-emerald-400" : m.hitRate >= 40 ? "text-amber-300" : "text-red-400"}`;
+      hitEl.className = `mt-0.5 text-xl font-black ${
+        isUnder
+          ? (m.hitRate > 0 ? "text-red-400" : "text-gray-400")
+          : (m.hitRate >= 50 ? "text-emerald-400" : "text-gray-400")
+      }`;
       document.getElementById("hitRateSub").textContent = `${m.hits}/${m.total} ${etiquetaModo}`;
       document.getElementById("avgValue").textContent = m.avg;
       document.getElementById("avgSub").textContent = `Línea: ${activeLine}`;
@@ -763,8 +800,10 @@
       }
       const lastOutcome = outcomes[outcomes.length - 1];
       const streakEl = document.getElementById("streakValue");
-      streakEl.textContent = `${streak} ${lastOutcome ? etiquetaModo : (state.ouMode === "UNDER" ? "Over" : "Under")}`;
-      streakEl.className = `mt-0.5 text-base font-black ${lastOutcome ? "text-emerald-400" : "text-red-400"}`;
+      streakEl.textContent = `${streak} ${lastOutcome ? etiquetaModo : (isUnder ? "Over" : "Under")}`;
+      streakEl.className = `mt-0.5 text-base font-black ${
+        lastOutcome ? (isUnder ? "text-red-400" : "text-emerald-400") : "text-gray-400"
+      }`;
 
       const sliceStart = Math.max(0, allVals.length - state.windowSize);
       const vals = allVals.slice(sliceStart);
@@ -779,8 +818,8 @@
       oddsArr.forEach(o => {
         const div = document.createElement("div");
         div.className = "flex items-center justify-between rounded-xl border border-borderSubtle bg-bgBase px-3 py-2 text-xs";
-        const overHighlight = state.ouMode === "OVER" ? "border-emerald-500/40 text-emerald-300" : "border-borderSubtle text-gray-200";
-        const underHighlight = state.ouMode === "UNDER" ? "border-amber-400/40 text-amber-300" : "border-borderSubtle text-gray-200";
+        const overHighlight = !isUnder ? "border-emerald-500/40 text-emerald-300" : "border-borderSubtle text-gray-200";
+        const underHighlight = isUnder ? "border-red-500/40 text-red-300" : "border-borderSubtle text-gray-200";
         div.innerHTML = `
           <span class="font-bold text-gray-200">${o.book}</span>
           <div class="flex items-center gap-2 font-mono font-bold">
@@ -796,14 +835,20 @@
       for (let i = vals.length - 1; i >= 0; i--) {
         const v = Number(vals[i]);
         const hit = esAciertoPorModo(v, activeLine, state.ouMode);
+        const hitBadgeStyle = hit
+          ? (isUnder ? "bg-red-500/15 text-red-300" : "bg-emerald-500/15 text-emerald-300")
+          : "bg-bgElevated text-gray-400";
+        const hitValueStyle = hit
+          ? (isUnder ? "text-red-400" : "text-emerald-400")
+          : "text-gray-400";
         const tr = document.createElement("tr");
         tr.innerHTML = `
           <td class="py-2 pr-2 text-gray-400">${dates[i] || `#${i + 1}`}</td>
           <td class="py-2 px-2 font-semibold text-gray-200">${opps[i] || "-"}</td>
-          <td class="py-2 px-2 font-black ${hit ? "text-emerald-400" : "text-red-400"}">${v}</td>
+          <td class="py-2 px-2 font-black ${hitValueStyle}">${v}</td>
           <td class="py-2 pl-2 text-right">
-            <span class="rounded px-2 py-0.5 text-[10px] font-bold ${hit ? "bg-emerald-500/15 text-emerald-300" : "bg-red-500/15 text-red-300"}">
-              ${hit ? etiquetaModo : (state.ouMode === "UNDER" ? "Over" : "Under")}
+            <span class="rounded px-2 py-0.5 text-[10px] font-bold ${hitBadgeStyle}">
+              ${hit ? etiquetaModo : (isUnder ? "Over" : "Under")}
             </span>
           </td>
         `;
@@ -817,15 +862,20 @@
       const ctx = document.getElementById("propChart").getContext("2d");
       if (chartInstance) chartInstance.destroy();
 
+      const isUnder = modo === "UNDER";
       const labels = vals.map((_, i) => `${dates[i] || ""} ${opps[i] ? `(${opps[i]})` : ""}`.trim() || `J${i + 1}`);
-      const colors = vals.map(v => esAciertoPorModo(v, line, modo) ? "rgba(16, 185, 129, 0.88)" : "rgba(239, 68, 68, 0.82)");
+      const colors = vals.map(v => {
+        const hit = esAciertoPorModo(v, line, modo);
+        if (!hit) return "rgba(107, 114, 128, 0.45)";
+        return isUnder ? "rgba(239, 68, 68, 0.88)" : "rgba(16, 185, 129, 0.88)";
+      });
 
       chartInstance = new Chart(ctx, {
         type: "bar",
         data: {
           labels,
           datasets: [{
-            label: modo === "UNDER" ? "Under" : "Over",
+            label: isUnder ? "Under" : "Over",
             data: vals,
             backgroundColor: colors,
             borderRadius: 6,
@@ -843,7 +893,7 @@
                   type: "line",
                   yMin: line,
                   yMax: line,
-                  borderColor: modo === "UNDER" ? "#fbbf24" : "#34d399",
+                  borderColor: isUnder ? "#f87171" : "#34d399",
                   borderWidth: 2,
                   borderDash: [5, 5]
                 }
@@ -910,13 +960,58 @@
       });
     }
 
+    function getInjuryBadgeInfo(item) {
+      const text = `${item.reason || ""} ${item.status || ""} ${item.note || ""} ${item.injury || ""}`.toLowerCase();
+      const rawMinutes = item.minutes ?? item.avgMinutes ?? item.avgMin ?? item.mpg;
+      const minsArray = Array.isArray(item.minutesList) ? item.minutesList : (Array.isArray(item.recentMinutes) ? item.recentMinutes : null);
+      const computedAvgMin = minsArray && minsArray.length
+        ? minsArray.reduce((acc, n) => acc + (Number(n) || 0), 0) / minsArray.length
+        : (rawMinutes !== undefined && rawMinutes !== null && rawMinutes !== "" ? Number(rawMinutes) : null);
+
+      const inactiveDaysRaw = item.daysInactive ?? item.inactiveDays ?? item.daysOut ?? item.daysSinceLastGame ?? item.lastPlayedDaysAgo;
+      const inactiveDays = inactiveDaysRaw !== undefined && inactiveDaysRaw !== null && inactiveDaysRaw !== "" ? Number(inactiveDaysRaw) : null;
+
+      const hasInactivity =
+        (typeof inactiveDays === "number" && !Number.isNaN(inactiveDays) && inactiveDays > 0) ||
+        /\b(out|lesion|lesionado|injur|dnp|suspend|suspension|inactividad|dias|días|fuera)\b/.test(text);
+
+      const isLimitedByMinutes =
+        (typeof computedAvgMin === "number" && !Number.isNaN(computedAvgMin) && computedAvgMin < 8) ||
+        /\b(limit|minuto|minutos|poco|restrict|rotation|rotacion|rotación)\b/.test(text);
+
+      if (hasInactivity && !isLimitedByMinutes) {
+        return {
+          label: "Baja",
+          detail: item.reason || (inactiveDays ? `${inactiveDays} días sin jugar` : "Inactividad"),
+          badgeClass: "border-red-500/40 bg-red-500/15 text-red-300"
+        };
+      }
+
+      if (isLimitedByMinutes) {
+        const minLabel = typeof computedAvgMin === "number" && !Number.isNaN(computedAvgMin)
+          ? `${computedAvgMin.toFixed(1)} min · ${item.reason || "Minutos limitados"}`
+          : (item.reason || "Minutos limitados");
+        return {
+          label: "Limitado",
+          detail: minLabel,
+          badgeClass: "border-amber-500/40 bg-amber-500/15 text-amber-300"
+        };
+      }
+
+      return {
+        label: "Baja",
+        detail: item.reason || "Fuera",
+        badgeClass: "border-red-500/40 bg-red-500/15 text-red-300"
+      };
+    }
+
     function renderInjuriesTab() {
       const injuries = Array.isArray(DATA.injuries) ? DATA.injuries : [];
       const countBadge = document.getElementById("injuriesCountBadge");
       const navBadge = document.getElementById("injuriesBadgeCount");
       const listContainer = document.getElementById("injuriesTeamsList");
 
-      countBadge.textContent = `${injuries.length} ${injuries.length === 1 ? "baja" : "bajas"}`;
+      countBadge.textContent = `${injuries.length} ${injuries.length === 1 ? "registro" : "registros"}`;
       if (injuries.length > 0) {
         navBadge.textContent = String(injuries.length);
         navBadge.classList.remove("hidden");
@@ -943,20 +1038,23 @@
         const card = document.createElement("div");
         card.className = "rounded-2xl border border-borderSubtle bg-bgCard p-3.5";
 
-        const rowsHtml = group.items.map(item => `
-          <div class="flex items-center justify-between gap-2 rounded-xl border border-borderSubtle/70 bg-bgBase/80 px-3 py-2">
-            <div class="flex min-w-0 items-center gap-2.5">
-              <img src="${getPlayerHeadshot(item.id)}" alt="${item.name}" class="h-9 w-9 shrink-0 rounded-full border border-borderSubtle bg-bgCard object-cover object-top" onerror="this.style.display='none'" />
-              <div class="min-w-0">
-                <p class="truncate text-xs font-bold text-white">${item.name}</p>
-                <p class="truncate text-[11px] text-gray-400">${item.reason || "Fuera"}</p>
+        const rowsHtml = group.items.map(item => {
+          const info = getInjuryBadgeInfo(item);
+          return `
+            <div class="flex items-center justify-between gap-2 rounded-xl border border-borderSubtle/70 bg-bgBase/80 px-3 py-2">
+              <div class="flex min-w-0 items-center gap-2.5">
+                <img src="${getPlayerHeadshot(item.id)}" alt="${item.name}" class="h-9 w-9 shrink-0 rounded-full border border-borderSubtle bg-bgCard object-cover object-top" onerror="this.style.display='none'" />
+                <div class="min-w-0">
+                  <p class="truncate text-xs font-bold text-white">${item.name}</p>
+                  <p class="truncate text-[11px] text-gray-400">${info.detail}</p>
+                </div>
               </div>
+              <span class="shrink-0 rounded-md border px-2 py-0.5 text-[10px] font-extrabold ${info.badgeClass}">
+                ${info.label}
+              </span>
             </div>
-            <span class="shrink-0 rounded-md border border-red-500/30 bg-red-500/15 px-2 py-0.5 text-[10px] font-extrabold text-red-300">
-              ${item.pos || "OUT"}
-            </span>
-          </div>
-        `).join("");
+          `;
+        }).join("");
 
         card.innerHTML = `
           <div class="mb-2.5 flex items-center justify-between">
@@ -965,7 +1063,7 @@
               <span class="text-sm font-extrabold text-white">${group.teamName}</span>
               <span class="rounded bg-bgElevated px-1.5 py-0.5 text-[10px] font-bold text-gray-300">${group.team}</span>
             </div>
-            <span class="text-[11px] font-bold text-red-300">${group.items.length}</span>
+            <span class="text-[11px] font-bold text-gray-300">${group.items.length}</span>
           </div>
           <div class="space-y-1.5">${rowsHtml}</div>
         `;
@@ -1103,5 +1201,11 @@
 
     loadData();
   </script>
+
+  <!-- VERCEL WEB ANALYTICS -->
+  <script>
+    window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+  </script>
+  <script defer src="/_vercel/insights/script.js"></script>
 </body>
 </html>
