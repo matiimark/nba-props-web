@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>NBA LAB • Props Analytics</title>
+  <title>PropsLine • NBA Props Analytics</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-annotation@3.0.1"></script>
@@ -35,6 +35,12 @@
     }
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .scroll-touch {
+      overflow-x: auto;
+      scroll-behavior: smooth;
+      touch-action: pan-x;
+      -webkit-overflow-scrolling: touch;
+    }
     .hero-gradient {
       background: linear-gradient(135deg, #0d2b1f 0%, #0f1c1a 50%, #121824 100%);
     }
@@ -47,11 +53,11 @@
     <div class="mx-auto flex max-w-2xl items-center justify-between px-4 py-2.5">
       <div class="flex items-center gap-2.5">
         <div class="flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-tr from-blue-600 via-indigo-600 to-red-500 text-[11px] font-black tracking-tighter text-white shadow">
-          NBA
+          PL
         </div>
-        <div class="flex items-baseline gap-1.5">
-          <span class="text-lg font-black italic tracking-tight text-white">NBA</span>
-          <span class="text-lg font-black italic tracking-tight text-emerald-400">LAB</span>
+        <div class="flex items-baseline gap-0.5">
+          <span class="text-lg font-black italic tracking-tight text-white">Props</span>
+          <span class="text-lg font-black italic tracking-tight text-emerald-400">Line</span>
         </div>
         <span id="dataSourceBadge" class="ml-1 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2 py-0.5 text-[10px] font-semibold text-emerald-300">
           Cargando...
@@ -70,23 +76,35 @@
 
   <main class="mx-auto max-w-2xl px-4 pt-3">
 
-    <!-- VISTA 1: INICIO (FEED ESTILO NBA LAB) -->
+    <!-- VISTA 1: INICIO (FEED ESTILO PROPSLINE) -->
     <section id="view-home" class="space-y-4">
 
-      <!-- Píldoras horizontales de métricas -->
-      <div class="no-scrollbar flex items-center gap-2 overflow-x-auto pb-1">
-        <button data-stat="ALL" class="stat-pill shrink-0 rounded-full bg-white px-4 py-1.5 text-xs font-bold text-bgBase transition">Todos</button>
-        <button data-stat="PTS" class="stat-pill shrink-0 rounded-full border border-borderSubtle bg-bgCard px-4 py-1.5 text-xs font-semibold text-gray-300 transition">Puntos</button>
-        <button data-stat="REB" class="stat-pill shrink-0 rounded-full border border-borderSubtle bg-bgCard px-4 py-1.5 text-xs font-semibold text-gray-300 transition">Rebotes</button>
-        <button data-stat="AST" class="stat-pill shrink-0 rounded-full border border-borderSubtle bg-bgCard px-4 py-1.5 text-xs font-semibold text-gray-300 transition">Asistencias</button>
-        <button data-stat="FG3M" class="stat-pill shrink-0 rounded-full border border-borderSubtle bg-bgCard px-4 py-1.5 text-xs font-semibold text-gray-300 transition">Triples</button>
-        <button data-stat="PRA" class="stat-pill shrink-0 rounded-full border border-borderSubtle bg-bgCard px-4 py-1.5 text-xs font-semibold text-gray-300 transition">P+R+A</button>
-        <button data-stat="PR" class="stat-pill shrink-0 rounded-full border border-borderSubtle bg-bgCard px-4 py-1.5 text-xs font-semibold text-gray-300 transition">Pts+Reb</button>
-        <button data-stat="PA" class="stat-pill shrink-0 rounded-full border border-borderSubtle bg-bgCard px-4 py-1.5 text-xs font-semibold text-gray-300 transition">Pts+Ast</button>
-        <button data-stat="RA" class="stat-pill shrink-0 rounded-full border border-borderSubtle bg-bgCard px-4 py-1.5 text-xs font-semibold text-gray-300 transition">Reb+Ast</button>
-        <button data-stat="TOV" class="stat-pill shrink-0 rounded-full border border-borderSubtle bg-bgCard px-4 py-1.5 text-xs font-semibold text-gray-300 transition">Pérdidas</button>
-        <button data-stat="STL" class="stat-pill shrink-0 rounded-full border border-borderSubtle bg-bgCard px-4 py-1.5 text-xs font-semibold text-gray-300 transition">Robos</button>
-        <button data-stat="BLK" class="stat-pill shrink-0 rounded-full border border-borderSubtle bg-bgCard px-4 py-1.5 text-xs font-semibold text-gray-300 transition">Bloqueos</button>
+      <!-- Píldoras horizontales deslizables de métricas -->
+      <div class="relative flex items-center gap-1.5">
+        <button id="scrollStatsLeft" type="button" aria-label="Deslizar estadísticas a la izquierda"
+          class="hidden sm:flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-borderSubtle bg-bgCard text-xs font-bold text-gray-300 hover:border-emerald-500/40 hover:text-white transition">
+          &lsaquo;
+        </button>
+
+        <div id="statPillsContainer" class="no-scrollbar scroll-touch flex flex-1 items-center gap-2 pb-1 pr-4">
+          <button data-stat="ALL" class="stat-pill shrink-0 rounded-full bg-white px-4 py-1.5 text-xs font-bold text-bgBase transition">Todos</button>
+          <button data-stat="PTS" class="stat-pill shrink-0 rounded-full border border-borderSubtle bg-bgCard px-4 py-1.5 text-xs font-semibold text-gray-300 transition">Puntos</button>
+          <button data-stat="REB" class="stat-pill shrink-0 rounded-full border border-borderSubtle bg-bgCard px-4 py-1.5 text-xs font-semibold text-gray-300 transition">Rebotes</button>
+          <button data-stat="AST" class="stat-pill shrink-0 rounded-full border border-borderSubtle bg-bgCard px-4 py-1.5 text-xs font-semibold text-gray-300 transition">Asistencias</button>
+          <button data-stat="FG3M" class="stat-pill shrink-0 rounded-full border border-borderSubtle bg-bgCard px-4 py-1.5 text-xs font-semibold text-gray-300 transition">Triples</button>
+          <button data-stat="PRA" class="stat-pill shrink-0 rounded-full border border-borderSubtle bg-bgCard px-4 py-1.5 text-xs font-semibold text-gray-300 transition">P+R+A</button>
+          <button data-stat="PR" class="stat-pill shrink-0 rounded-full border border-borderSubtle bg-bgCard px-4 py-1.5 text-xs font-semibold text-gray-300 transition">Pts+Reb</button>
+          <button data-stat="PA" class="stat-pill shrink-0 rounded-full border border-borderSubtle bg-bgCard px-4 py-1.5 text-xs font-semibold text-gray-300 transition">Pts+Ast</button>
+          <button data-stat="RA" class="stat-pill shrink-0 rounded-full border border-borderSubtle bg-bgCard px-4 py-1.5 text-xs font-semibold text-gray-300 transition">Reb+Ast</button>
+          <button data-stat="TOV" class="stat-pill shrink-0 rounded-full border border-borderSubtle bg-bgCard px-4 py-1.5 text-xs font-semibold text-gray-300 transition">Pérdidas</button>
+          <button data-stat="STL" class="stat-pill shrink-0 rounded-full border border-borderSubtle bg-bgCard px-4 py-1.5 text-xs font-semibold text-gray-300 transition">Robos</button>
+          <button data-stat="BLK" class="stat-pill shrink-0 rounded-full border border-borderSubtle bg-bgCard px-4 py-1.5 text-xs font-semibold text-gray-300 transition">Bloqueos</button>
+        </div>
+
+        <button id="scrollStatsRight" type="button" aria-label="Deslizar estadísticas a la derecha"
+          class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-emerald-500/30 bg-bgCard text-xs font-bold text-emerald-400 hover:bg-bgElevated transition">
+          &rsaquo;
+        </button>
       </div>
 
       <!-- Filtro activo de partido -->
@@ -124,14 +142,29 @@
         <img id="heroPlayerImg" src="" alt="" class="pointer-events-none absolute bottom-0 right-1 h-36 w-44 object-contain object-bottom drop-shadow-[0_6px_16px_rgba(0,0,0,0.85)]" />
       </div>
 
-      <!-- LISTA: MEJORES PROPS -->
+      <!-- LISTA: MEJORES PROPS + SELECTOR LLAMATIVO O / U -->
       <div>
-        <div class="mb-2.5 flex items-center justify-between">
+        <div class="mb-2.5 flex items-center justify-between gap-2">
           <div class="flex items-center gap-2">
             <span class="inline-block h-3.5 w-1 rounded-full bg-emerald-400"></span>
             <h3 class="text-base font-extrabold text-white">Mejores Props</h3>
           </div>
-          <span id="updatedAtText" class="text-[11px] text-gray-400">Actualizando...</span>
+
+          <div class="flex items-center gap-2">
+            <span id="updatedAtText" class="hidden sm:inline text-[11px] text-gray-400">Actualizando...</span>
+
+            <!-- Botón llamativo O / U -->
+            <div class="flex items-center rounded-xl border border-emerald-500/40 bg-bgElevated p-0.5 shadow-sm shadow-emerald-950/50" role="group" aria-label="Filtrar estadísticas Over o Under">
+              <button id="ouBtnOver" data-ou="OVER" type="button" title="Ver estadísticas Over (Más de la línea)"
+                class="ou-btn rounded-lg bg-emerald-500 px-2.5 py-1 text-[11px] font-black tracking-wide text-bgBase transition active:scale-95">
+                O
+              </button>
+              <button id="ouBtnUnder" data-ou="UNDER" type="button" title="Ver estadísticas Under (Menos de la línea)"
+                class="ou-btn rounded-lg px-2.5 py-1 text-[11px] font-black tracking-wide text-amber-300 hover:text-amber-200 transition active:scale-95">
+                U
+              </button>
+            </div>
+          </div>
         </div>
 
         <div id="bestPropsList" class="space-y-2.5"></div>
@@ -143,7 +176,7 @@
           <h3 class="text-sm font-extrabold text-white">Próximos Partidos</h3>
           <button onclick="switchTab('games')" class="text-xs font-semibold text-emerald-400 hover:underline">Ver todo &rsaquo;</button>
         </div>
-        <div id="homeGamesRow" class="no-scrollbar flex gap-2.5 overflow-x-auto pb-1"></div>
+        <div id="homeGamesRow" class="no-scrollbar scroll-touch flex gap-2.5 pb-1"></div>
       </div>
     </section>
 
@@ -158,7 +191,6 @@
         </button>
       </div>
 
-      <!-- Cabecera del jugador seleccionado -->
       <div class="relative overflow-hidden rounded-2xl border border-borderSubtle bg-gradient-to-b from-bgElevated to-bgCard p-4">
         <div class="flex items-center gap-3.5">
           <div class="relative h-16 w-16 shrink-0">
@@ -176,8 +208,7 @@
           </div>
         </div>
 
-        <!-- Selector deslizable de métricas dentro del jugador -->
-        <div class="no-scrollbar mt-3.5 flex items-center gap-1 overflow-x-auto rounded-xl border border-borderSubtle bg-bgBase p-1 text-[11px] font-bold">
+        <div class="no-scrollbar scroll-touch mt-3.5 flex items-center gap-1 rounded-xl border border-borderSubtle bg-bgBase p-1 text-[11px] font-bold">
           <button data-detail-stat="PTS" class="detail-stat-btn shrink-0 rounded-lg px-2.5 py-1.5 text-gray-400">PTS</button>
           <button data-detail-stat="REB" class="detail-stat-btn shrink-0 rounded-lg px-2.5 py-1.5 text-gray-400">REB</button>
           <button data-detail-stat="AST" class="detail-stat-btn shrink-0 rounded-lg px-2.5 py-1.5 text-gray-400">AST</button>
@@ -191,7 +222,6 @@
           <button data-detail-stat="BLK" class="detail-stat-btn shrink-0 rounded-lg px-2.5 py-1.5 text-gray-400">BLOQ</button>
         </div>
 
-        <!-- Control de Línea Prop -->
         <div class="mt-3 flex items-center justify-between rounded-xl border border-borderSubtle bg-bgBase/80 px-3 py-2">
           <div>
             <span class="block text-[10px] font-bold uppercase tracking-wider text-gray-400">Línea Prop Activa</span>
@@ -205,7 +235,6 @@
         </div>
       </div>
 
-      <!-- KPIs Compactos -->
       <div class="grid grid-cols-3 gap-2.5">
         <div class="rounded-2xl border border-borderSubtle bg-bgCard p-3 text-center">
           <span class="block text-[10px] font-bold uppercase text-gray-400">Acierto</span>
@@ -224,7 +253,6 @@
         </div>
       </div>
 
-      <!-- Gráfico de Rendimiento Reciente -->
       <div class="rounded-2xl border border-borderSubtle bg-bgCard p-4">
         <div class="mb-2 flex items-center justify-between">
           <h3 class="text-xs font-extrabold uppercase tracking-wider text-gray-300">Rendimiento Reciente</h3>
@@ -235,13 +263,11 @@
         </div>
       </div>
 
-      <!-- Cuotas de Referencia -->
       <div class="rounded-2xl border border-borderSubtle bg-bgCard p-4">
         <h3 class="mb-2.5 text-xs font-extrabold uppercase tracking-wider text-gray-300">Cuotas de Referencia</h3>
         <div id="oddsList" class="space-y-2"></div>
       </div>
 
-      <!-- Historial de Partidos -->
       <div class="rounded-2xl border border-borderSubtle bg-bgCard p-4">
         <h3 class="mb-2 text-xs font-extrabold uppercase tracking-wider text-gray-300">Historial de Partidos</h3>
         <div class="overflow-x-auto">
@@ -269,17 +295,22 @@
       <div id="gamesGrid" class="space-y-2.5"></div>
     </section>
 
-    <!-- VISTA 4: MIS GUARDADOS -->
-    <section id="view-saved" class="hidden space-y-3">
-      <div>
-        <h2 class="text-lg font-extrabold text-white">Mis Props Guardados</h2>
-        <p class="text-xs text-gray-400">Tus líneas seleccionadas en este teléfono</p>
+    <!-- VISTA 4: BAJAS POR EQUIPO -->
+    <section id="view-injuries" class="hidden space-y-3">
+      <div class="flex items-center justify-between">
+        <div>
+          <h2 class="text-lg font-extrabold text-white">Bajas</h2>
+          <p class="text-xs text-gray-400">Jugadores fuera o sin disponibilidad reciente por equipo</p>
+        </div>
+        <span id="injuriesCountBadge" class="rounded-full border border-red-500/30 bg-red-500/10 px-2.5 py-1 text-[11px] font-bold text-red-300">
+          0 bajas
+        </span>
       </div>
-      <div id="savedList" class="space-y-2.5"></div>
+      <div id="injuriesTeamsList" class="space-y-3"></div>
     </section>
   </main>
 
-  <!-- BARRA DE NAVEGACIÓN INFERIOR (APP NATIVA) -->
+  <!-- BARRA DE NAVEGACIÓN INFERIOR (4 BOTONES) -->
   <nav class="fixed bottom-0 left-0 right-0 z-40 border-t border-borderSubtle bg-bgBase/95 backdrop-blur-md">
     <div class="mx-auto grid max-w-2xl grid-cols-4 py-1.5">
       <button data-nav="home" class="nav-btn flex flex-col items-center justify-center gap-0.5 py-1 text-emerald-400">
@@ -297,12 +328,12 @@
         <span class="text-[10px] font-semibold">Partidos</span>
       </button>
 
-      <button data-nav="saved" class="nav-btn relative flex flex-col items-center justify-center gap-0.5 py-1 text-gray-400">
+      <button data-nav="injuries" class="nav-btn relative flex flex-col items-center justify-center gap-0.5 py-1 text-gray-400">
         <div class="relative">
-          <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z"/></svg>
-          <span id="savedBadgeCount" class="hidden absolute -right-2.5 -top-1 flex h-4 min-w-[16px] items-center justify-center rounded-full bg-emerald-500 px-1 text-[9px] font-black text-bgBase">0</span>
+          <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
+          <span id="injuriesBadgeCount" class="hidden absolute -right-2.5 -top-1 flex h-4 min-w-[16px] items-center justify-center rounded-full bg-red-500 px-1 text-[9px] font-black text-white">0</span>
         </div>
-        <span class="text-[10px] font-semibold">Guardados</span>
+        <span class="text-[10px] font-semibold">Bajas</span>
       </button>
     </div>
   </nav>
@@ -366,6 +397,9 @@
             BLK: { label: "Bloqueos", line: 0.5, values: [1, 0, 1, 1, 0, 2, 1, 1, 0, 1], odds: [{ book: "Bet365", over: "+105", under: "-125" }] }
           }
         }
+      ],
+      injuries: [
+        { id: "2544", name: "Jugador de ejemplo", team: "LAL", teamName: "Los Angeles Lakers", pos: "F", reason: "Sin disponibilidad reciente" }
       ]
     };
 
@@ -374,6 +408,7 @@
       activeTab: "home",
       gameFilter: "ALL",
       homeStatFilter: "ALL",
+      ouMode: "OVER",
       playerId: "",
       detailStat: "PTS",
       windowSize: 10,
@@ -397,10 +432,16 @@
       return `https://cdn.nba.com/headshots/nba/latest/1040x760/${playerId}.png`;
     }
 
-    function getMetricsForStat(player, statKey, winSize = state.windowSize, overrideLine = null) {
+    function esAciertoPorModo(valor, linea, modo = state.ouMode) {
+      const v = Number(valor);
+      const l = Number(linea);
+      return modo === "UNDER" ? v < l : v > l;
+    }
+
+    function getMetricsForStat(player, statKey, winSize = state.windowSize, overrideLine = null, modo = state.ouMode) {
       const statObj = player?.stats?.[statKey];
       if (!statObj) {
-        return { statKey, hitRate: 0, hits: 0, total: 0, line: 0, avg: "0.0", totalMade: 0, last5: [] };
+        return { statKey, ouMode: modo, hitRate: 0, hits: 0, total: 0, line: 0, avg: "0.0", totalMade: 0, last5: [] };
       }
 
       const line = overrideLine !== null ? Number(overrideLine) : Number(statObj.line);
@@ -410,9 +451,10 @@
       const total = vals.length;
       const totalMade = vals.reduce((acc, v) => acc + (Number(v) || 0), 0);
 
-      if (total === 0 || totalMade <= 0 || (line <= 0 && totalMade === 0)) {
+      if (total === 0 || (modo === "OVER" && totalMade <= 0)) {
         return {
           statKey,
+          ouMode: modo,
           hitRate: 0,
           hits: 0,
           total,
@@ -423,12 +465,12 @@
         };
       }
 
-      const hits = vals.filter(v => Number(v) > line).length;
+      const hits = vals.filter(v => esAciertoPorModo(v, line, modo)).length;
       const hitRate = hits > 0 ? Math.round((hits / total) * 100) : 0;
       const avg = (totalMade / total).toFixed(1);
-      const last5 = allVals.slice(-5).map(v => Number(v) > line);
+      const last5 = allVals.slice(-5).map(v => esAciertoPorModo(v, line, modo));
 
-      return { statKey, hitRate, hits, total, line, avg, totalMade, last5 };
+      return { statKey, ouMode: modo, hitRate, hits, total, line, avg, totalMade, last5 };
     }
 
     function getBestPropForPlayer(player) {
@@ -459,6 +501,9 @@
         .filter(item => item.metric && item.metric.total > 0)
         .filter(item => {
           if (LOW_VOLUME_STATS.has(state.homeStatFilter)) {
+            if (state.ouMode === "UNDER") {
+              return item.metric.hits > 0;
+            }
             return item.metric.totalMade >= 2 && item.metric.hits > 0;
           }
           return true;
@@ -468,6 +513,18 @@
           if (b.metric.hits !== a.metric.hits) return b.metric.hits - a.metric.hits;
           return parseFloat(b.metric.avg) - parseFloat(a.metric.avg);
         });
+    }
+
+    function syncOuButtons() {
+      const btnOver = document.getElementById("ouBtnOver");
+      const btnUnder = document.getElementById("ouBtnUnder");
+      if (state.ouMode === "OVER") {
+        btnOver.className = "ou-btn rounded-lg bg-emerald-500 px-2.5 py-1 text-[11px] font-black tracking-wide text-bgBase transition active:scale-95";
+        btnUnder.className = "ou-btn rounded-lg px-2.5 py-1 text-[11px] font-black tracking-wide text-amber-300 hover:text-amber-200 transition active:scale-95";
+      } else {
+        btnUnder.className = "ou-btn rounded-lg bg-amber-400 px-2.5 py-1 text-[11px] font-black tracking-wide text-bgBase transition active:scale-95";
+        btnOver.className = "ou-btn rounded-lg px-2.5 py-1 text-[11px] font-black tracking-wide text-emerald-300 hover:text-emerald-200 transition active:scale-95";
+      }
     }
 
     async function loadData() {
@@ -499,14 +556,18 @@
         state.detailStat = feed[0].metric.statKey;
       }
 
+      syncOuButtons();
       renderHome();
       renderGamesTab();
-      renderSavedTab();
+      renderInjuriesTab();
       renderDetailView();
     }
 
     function renderHome() {
+      syncOuButtons();
       const feed = getRankedFeed();
+      const prefijoLinea = state.ouMode === "UNDER" ? "Menos de" : "Más de";
+      const etiquetaModo = state.ouMode === "UNDER" ? "Under" : "Over";
 
       const banner = document.getElementById("activeGameBanner");
       if (state.gameFilter === "ALL") {
@@ -533,9 +594,9 @@
         const top = feed[0];
         const statName = STAT_SHORT[top.metric.statKey] || top.metric.statKey;
         document.getElementById("heroPlayerName").textContent = top.player.name;
-        document.getElementById("heroPropLine").textContent = `Más de ${top.metric.line} ${statName}`;
+        document.getElementById("heroPropLine").textContent = `${prefijoLinea} ${top.metric.line} ${statName}`;
         document.getElementById("heroHitBadge").textContent = `+${top.metric.hitRate}%`;
-        document.getElementById("heroSubText").textContent = `${top.metric.hits}/${top.metric.total} en últimos ${top.metric.total} • ${top.player.team} ${top.player.opponent}`;
+        document.getElementById("heroSubText").textContent = `${top.metric.hits}/${top.metric.total} ${etiquetaModo} en últimos ${top.metric.total} • ${top.player.team} ${top.player.opponent}`;
 
         const teamUrl = getTeamLogo(top.player.team);
         if (teamUrl) {
@@ -563,17 +624,20 @@
       list.innerHTML = "";
 
       if (feed.length === 0) {
-        list.innerHTML = '<div class="rounded-2xl border border-borderSubtle bg-bgCard p-4 text-center text-xs text-gray-400">No hay jugadores con volumen suficiente para este filtro (si agregaste métricas nuevas, corré actualizar_nba.py).</div>';
+        list.innerHTML = '<div class="rounded-2xl border border-borderSubtle bg-bgCard p-4 text-center text-xs text-gray-400">No hay jugadores con volumen suficiente para este filtro.</div>';
       }
 
       feed.forEach(({ player, metric }) => {
         const statName = STAT_SHORT[metric.statKey] || metric.statKey;
+        const dotColorClass = state.ouMode === "UNDER" ? "bg-amber-400" : "bg-emerald-400";
         const dotsHtml = metric.last5
-          .map(hit => `<span class="inline-block h-2 w-2 rounded-full ${hit ? "bg-emerald-400" : "bg-gray-600"}"></span>`)
+          .map(hit => `<span class="inline-block h-2 w-2 rounded-full ${hit ? dotColorClass : "bg-gray-600"}"></span>`)
           .join("");
 
         const pillColor = metric.hitRate >= 70
-          ? "border-emerald-500/40 bg-emerald-500/15 text-emerald-300"
+          ? (state.ouMode === "UNDER"
+              ? "border-amber-400/40 bg-amber-400/15 text-amber-300"
+              : "border-emerald-500/40 bg-emerald-500/15 text-emerald-300")
           : metric.hitRate >= 50
             ? "border-amber-500/40 bg-amber-500/15 text-amber-300"
             : "border-red-500/40 bg-red-500/15 text-red-300";
@@ -589,7 +653,7 @@
             </div>
             <div class="min-w-0">
               <div class="truncate text-sm font-extrabold text-white">${player.name}</div>
-              <div class="text-xs font-semibold text-gray-300">Más de ${metric.line} ${statName}</div>
+              <div class="text-xs font-semibold text-gray-300">${prefijoLinea} ${metric.line} ${statName}</div>
               <div class="mt-1 flex items-center gap-1.5">
                 <div class="flex items-center gap-1">${dotsHtml}</div>
                 <span class="text-[10px] font-medium text-gray-400">${metric.hits}/${metric.total}</span>
@@ -663,11 +727,12 @@
       const vals = allVals.slice(sliceStart);
       const dates = (player.dates || []).slice(sliceStart);
       const opps = (player.opps || []).slice(sliceStart);
+      const etiquetaModo = state.ouMode === "UNDER" ? "Under" : "Over";
 
       document.getElementById("playerName").textContent = player.name;
       document.getElementById("playerMeta").textContent = `${player.team} • ${player.pos || "NBA"}`;
       document.getElementById("playerMatchup").textContent = `${player.opponent} (${player.oppFull || ""})`;
-      document.getElementById("playerContext").textContent = `${statObj.label} • Últimos ${vals.length}`;
+      document.getElementById("playerContext").textContent = `${statObj.label} • Modo ${etiquetaModo} • Últimos ${vals.length}`;
       document.getElementById("lineInput").value = line;
       document.getElementById("chartWindowBadge").textContent = `U${state.windowSize}`;
 
@@ -694,30 +759,30 @@
         }`;
       });
 
-      const { hitRate, hits, avg } = getMetricsForStat(player, state.detailStat, state.windowSize, line);
+      const { hitRate, hits, avg } = getMetricsForStat(player, state.detailStat, state.windowSize, line, state.ouMode);
 
       let streak = 0;
       for (let i = vals.length - 1; i >= 0; i--) {
-        const over = Number(vals[i]) > line;
-        if (i === vals.length - 1) streak = over ? 1 : -1;
-        else if ((over && streak > 0) || (!over && streak < 0)) streak += over ? 1 : -1;
+        const hit = esAciertoPorModo(vals[i], line, state.ouMode);
+        if (i === vals.length - 1) streak = hit ? 1 : -1;
+        else if ((hit && streak > 0) || (!hit && streak < 0)) streak += hit ? 1 : -1;
         else break;
       }
 
       const hitEl = document.getElementById("hitRateValue");
       hitEl.textContent = `${hitRate}%`;
       hitEl.className = `mt-0.5 text-xl font-black ${hitRate >= 60 ? "text-emerald-400" : hitRate >= 45 ? "text-amber-400" : "text-red-400"}`;
-      document.getElementById("hitRateSub").textContent = `${hits}/${vals.length} Over`;
+      document.getElementById("hitRateSub").textContent = `${hits}/${vals.length} ${etiquetaModo}`;
 
       document.getElementById("avgValue").textContent = avg;
       document.getElementById("avgSub").textContent = `Línea ${line}`;
 
       const streakEl = document.getElementById("streakValue");
       if (streak > 0) {
-        streakEl.textContent = `${streak} OVER`;
-        streakEl.className = "mt-0.5 text-base font-black text-emerald-400";
+        streakEl.textContent = `${streak} ${etiquetaModo.toUpperCase()}`;
+        streakEl.className = `mt-0.5 text-base font-black ${state.ouMode === "UNDER" ? "text-amber-400" : "text-emerald-400"}`;
       } else if (streak < 0) {
-        streakEl.textContent = `${Math.abs(streak)} UNDER`;
+        streakEl.textContent = `${Math.abs(streak)} FALLO`;
         streakEl.className = "mt-0.5 text-base font-black text-red-400";
       } else {
         streakEl.textContent = "0";
@@ -733,7 +798,8 @@
       const ctx = document.getElementById("propChart").getContext("2d");
       if (chartInstance) chartInstance.destroy();
 
-      const colors = vals.map(v => Number(v) > line ? "rgba(16, 185, 129, 0.9)" : "rgba(239, 68, 68, 0.8)");
+      const aciertoColor = state.ouMode === "UNDER" ? "rgba(245, 158, 11, 0.9)" : "rgba(16, 185, 129, 0.9)";
+      const colors = vals.map(v => esAciertoPorModo(v, line, state.ouMode) ? aciertoColor : "rgba(239, 68, 68, 0.8)");
       const labels = vals.map((_, i) => `${opps[i] || dates[i] || ""}`.trim());
 
       chartInstance = new Chart(ctx, {
@@ -786,9 +852,13 @@
       tbody.innerHTML = "";
       for (let i = vals.length - 1; i >= 0; i--) {
         const v = Number(vals[i]);
-        const isOver = v > line;
+        const isHit = esAciertoPorModo(v, line, state.ouMode);
         const oppCode = opps[i] || "-";
         const oppLogo = getTeamLogo(oppCode);
+        const badgeStyle = isHit
+          ? (state.ouMode === "UNDER" ? "bg-amber-400/15 text-amber-300" : "bg-emerald-500/15 text-emerald-400")
+          : "bg-red-500/15 text-red-400";
+        const estadoTexto = v > line ? "OVER" : v < line ? "UNDER" : "PUSH";
         const tr = document.createElement("tr");
         tr.innerHTML = `
           <td class="py-2 pr-2 text-gray-400">${dates[i] || "-"}</td>
@@ -800,8 +870,8 @@
           </td>
           <td class="py-2 px-2 font-black text-white">${v}</td>
           <td class="py-2 pl-2 text-right">
-            <span class="rounded px-2 py-0.5 text-[10px] font-bold ${isOver ? "bg-emerald-500/15 text-emerald-400" : "bg-red-500/15 text-red-400"}">
-              ${isOver ? "OVER" : "UNDER"}
+            <span class="rounded px-2 py-0.5 text-[10px] font-bold ${badgeStyle}">
+              ${estadoTexto}
             </span>
           </td>
         `;
@@ -829,7 +899,7 @@
           <span class="font-bold text-white">${o.book}</span>
           <div class="flex gap-2">
             <span class="rounded bg-emerald-500/15 px-2 py-0.5 font-mono font-bold text-emerald-300">O @${toDecimalOdds(o.over)}</span>
-            <span class="rounded bg-red-500/15 px-2 py-0.5 font-mono font-bold text-red-300">U @${toDecimalOdds(o.under)}</span>
+            <span class="rounded bg-amber-400/15 px-2 py-0.5 font-mono font-bold text-amber-300">U @${toDecimalOdds(o.under)}</span>
           </div>
         `;
         box.appendChild(div);
@@ -870,56 +940,84 @@
       });
     }
 
-    function renderSavedTab() {
-      const badge = document.getElementById("savedBadgeCount");
-      if (state.saved.length > 0) {
-        badge.textContent = state.saved.length;
-        badge.classList.remove("hidden");
+    function renderInjuriesTab() {
+      const list = Array.isArray(DATA.injuries) ? DATA.injuries : [];
+      const countBadge = document.getElementById("injuriesCountBadge");
+      const navBadge = document.getElementById("injuriesBadgeCount");
+      const container = document.getElementById("injuriesTeamsList");
+
+      countBadge.textContent = `${list.length} ${list.length === 1 ? "baja" : "bajas"}`;
+      if (list.length > 0) {
+        navBadge.textContent = list.length;
+        navBadge.classList.remove("hidden");
       } else {
-        badge.classList.add("hidden");
+        navBadge.classList.add("hidden");
       }
 
-      const box = document.getElementById("savedList");
-      box.innerHTML = "";
-      if (!state.saved.length) {
-        box.innerHTML = '<div class="rounded-2xl border border-borderSubtle bg-bgCard p-6 text-center text-xs text-gray-400">Todavía no guardaste ninguna línea. Entrá a cualquier jugador y tocá <b>+ Guardar línea</b>.</div>';
+      container.innerHTML = "";
+      if (!list.length) {
+        container.innerHTML = '<div class="rounded-2xl border border-borderSubtle bg-bgCard p-6 text-center text-xs text-gray-400">No hay bajas registradas en este momento.</div>';
         return;
       }
 
-      state.saved.forEach((item, idx) => {
-        const teamLogo = getTeamLogo(item.team);
-        const div = document.createElement("div");
-        div.className = "flex items-center justify-between rounded-2xl border border-borderSubtle bg-bgCard p-3.5 text-xs";
-        div.innerHTML = `
-          <div class="flex cursor-pointer items-center gap-3">
-            ${teamLogo ? `<img src="${teamLogo}" alt="${item.team}" class="h-7 w-7 object-contain" onerror="this.style.display='none'" />` : ""}
-            <div>
-              <div class="text-sm font-extrabold text-white">${item.playerName}</div>
-              <div class="text-emerald-400 font-bold">Más de ${item.line} ${STAT_SHORT[item.stat] || item.stat} <span class="text-gray-400 font-normal">(${item.team})</span></div>
+      const grouped = new Map();
+      for (const item of list) {
+        const teamCode = String(item.team || "NBA").toUpperCase();
+        if (!grouped.has(teamCode)) {
+          grouped.set(teamCode, {
+            team: teamCode,
+            teamName: item.teamName || teamCode,
+            players: []
+          });
+        }
+        grouped.get(teamCode).players.push(item);
+      }
+
+      grouped.forEach(group => {
+        const teamLogo = getTeamLogo(group.team);
+        const playersHtml = group.players.map(p => `
+          <div class="flex items-center justify-between gap-3 py-2.5 first:pt-1 last:pb-0">
+            <div class="flex min-w-0 items-center gap-2.5">
+              <div class="h-9 w-9 shrink-0 overflow-hidden rounded-full border border-borderSubtle bg-bgElevated">
+                <img src="${getPlayerHeadshot(p.id)}" alt="${p.name}" class="h-full w-full object-cover object-top" onerror="this.style.display='none'" />
+              </div>
+              <div class="min-w-0">
+                <div class="truncate text-xs font-extrabold text-white">${p.name}</div>
+                <div class="text-[11px] text-gray-400">${p.pos || "NBA"} • ${p.reason || "No disponible"}</div>
+              </div>
             </div>
+            <span class="shrink-0 rounded-full border border-red-500/30 bg-red-500/15 px-2 py-0.5 text-[10px] font-bold text-red-300">
+              Baja
+            </span>
           </div>
-          <button class="rounded-lg bg-red-500/15 px-2.5 py-1.5 font-bold text-red-300">Quitar</button>
+        `).join("");
+
+        const card = document.createElement("div");
+        card.className = "rounded-2xl border border-borderSubtle bg-bgCard p-4";
+        card.innerHTML = `
+          <div class="flex items-center justify-between border-b border-borderSubtle/80 pb-3">
+            <div class="flex items-center gap-2.5">
+              ${teamLogo ? `<img src="${teamLogo}" alt="${group.team}" class="h-7 w-7 object-contain" onerror="this.style.display='none'" />` : ""}
+              <div>
+                <h3 class="text-sm font-black text-white">${group.teamName}</h3>
+                <span class="text-[10px] font-bold uppercase tracking-wider text-gray-400">${group.team}</span>
+              </div>
+            </div>
+            <span class="rounded-lg bg-bgElevated px-2.5 py-1 text-[11px] font-bold text-gray-300">
+              ${group.players.length} ${group.players.length === 1 ? "jugador" : "jugadores"}
+            </span>
+          </div>
+          <div class="mt-2 divide-y divide-borderSubtle/50">
+            ${playersHtml}
+          </div>
         `;
-        div.querySelector("div").onclick = () => {
-          if (item.playerId) {
-            state.customLine = item.line;
-            openPlayerDetail(item.playerId, item.stat);
-            state.customLine = item.line;
-            renderDetailView();
-          }
-        };
-        div.querySelector("button").onclick = () => {
-          state.saved.splice(idx, 1);
-          localStorage.setItem("nba_saved_props_v1", JSON.stringify(state.saved));
-          renderSavedTab();
-        };
-        box.appendChild(div);
+        container.appendChild(card);
       });
     }
 
     function switchTab(tabName) {
       state.activeTab = tabName;
-      ["home", "stats", "games", "saved"].forEach(name => {
+      ["home", "stats", "games", "injuries"].forEach(name => {
         document.getElementById(`view-${name}`).classList.toggle("hidden", name !== tabName);
       });
       document.querySelectorAll(".nav-btn").forEach(btn => {
@@ -929,6 +1027,23 @@
         }`;
       });
     }
+
+    const statPillsContainer = document.getElementById("statPillsContainer");
+    document.getElementById("scrollStatsLeft").addEventListener("click", () => {
+      statPillsContainer.scrollBy({ left: -220, behavior: "smooth" });
+    });
+    document.getElementById("scrollStatsRight").addEventListener("click", () => {
+      statPillsContainer.scrollBy({ left: 220, behavior: "smooth" });
+    });
+
+    document.querySelectorAll(".ou-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        state.ouMode = btn.dataset.ou;
+        syncOuButtons();
+        renderHome();
+        renderDetailView();
+      });
+    });
 
     document.querySelectorAll(".nav-btn").forEach(btn => {
       btn.addEventListener("click", () => switchTab(btn.dataset.nav));
@@ -943,6 +1058,7 @@
             ? "stat-pill shrink-0 rounded-full bg-white px-4 py-1.5 text-xs font-bold text-bgBase transition"
             : "stat-pill shrink-0 rounded-full border border-borderSubtle bg-bgCard px-4 py-1.5 text-xs font-semibold text-gray-300 transition";
         });
+        btn.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
         renderHome();
       });
     });
@@ -965,6 +1081,7 @@
       btn.addEventListener("click", () => {
         state.detailStat = btn.dataset.detailStat;
         state.customLine = null;
+        btn.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
         renderDetailView();
       });
     });
@@ -1000,7 +1117,6 @@
       const line = parseFloat(document.getElementById("lineInput").value);
       state.saved.push({ playerId: p.id, playerName: p.name, team: p.team, stat: state.detailStat, line });
       localStorage.setItem("nba_saved_props_v1", JSON.stringify(state.saved));
-      renderSavedTab();
 
       const btn = document.getElementById("savePropBtn");
       btn.textContent = "✓ Guardado";
