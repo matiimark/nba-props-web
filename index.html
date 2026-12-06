@@ -56,9 +56,6 @@
           <span class="text-lg font-black italic tracking-tight text-white">Props</span>
           <span class="text-lg font-black italic tracking-tight text-emerald-400">Line</span>
         </div>
-        <span id="dataSourceBadge" class="ml-1 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2 py-0.5 text-[10px] font-semibold text-emerald-300">
-          Cargando...
-        </span>
       </div>
 
       <!-- Selector rápido de Ventana -->
@@ -525,7 +522,6 @@
     }
 
     async function loadData() {
-      const badge = document.getElementById("dataSourceBadge");
       const updatedText = document.getElementById("updatedAtText");
 
       try {
@@ -535,15 +531,12 @@
 
         if (Array.isArray(json.players) && json.players.length > 0) {
           DATA = json;
-          badge.textContent = "En vivo";
           updatedText.textContent = `Act: ${json.updatedAt || "Hoy"}`;
         } else {
           throw new Error("Sin jugadores");
         }
       } catch (err) {
         DATA = FALLBACK_DATA;
-        badge.textContent = "Demo";
-        badge.className = "ml-1 rounded-full border border-amber-500/30 bg-amber-500/10 px-2 py-0.5 text-[10px] font-semibold text-amber-300";
         updatedText.textContent = "Modo respaldo";
       }
 
