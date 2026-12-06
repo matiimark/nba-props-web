@@ -297,17 +297,17 @@
       <div class="flex items-center justify-between">
         <div>
           <h2 class="text-lg font-extrabold text-white">Bajas</h2>
-          <p class="text-xs text-gray-400">Minutos limitados en naranja · Bajas e inactividad en rojo</p>
+          <p class="text-xs text-gray-400">Menos de 10 min en naranja · 4+ días sin jugar en rojo</p>
         </div>
         <span id="injuriesCountBadge" class="rounded-full border border-red-500/30 bg-red-500/10 px-2.5 py-1 text-[11px] font-bold text-red-300">
-          0 bajas
+          0 registros
         </span>
       </div>
       <div id="injuriesTeamsList" class="space-y-3"></div>
     </section>
   </main>
 
-  <!-- BARRA DE NAVEGACIÓN INFERIOR (4 BOTONES) -->
+  <!-- BARRA DE NAVEGACIÓN INFERIOR (4 BOTONES UNIFORMES) -->
   <nav class="fixed bottom-0 left-0 right-0 z-40 border-t border-borderSubtle bg-bgBase/95 backdrop-blur-md">
     <div class="mx-auto grid max-w-2xl grid-cols-4 py-1.5">
       <button data-nav="home" class="nav-btn flex flex-col items-center justify-center gap-0.5 py-1 text-emerald-400">
@@ -325,11 +325,8 @@
         <span class="text-[10px] font-semibold">Partidos</span>
       </button>
 
-      <button data-nav="injuries" class="nav-btn relative flex flex-col items-center justify-center gap-0.5 py-1 text-gray-400">
-        <div class="relative">
-          <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
-          <span id="injuriesBadgeCount" class="hidden absolute -right-2.5 -top-1 flex h-4 min-w-[16px] items-center justify-center rounded-full bg-red-500 px-1 text-[9px] font-black text-white">0</span>
-        </div>
+      <button data-nav="injuries" class="nav-btn flex flex-col items-center justify-center gap-0.5 py-1 text-gray-400">
+        <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
         <span class="text-[10px] font-semibold">Bajas</span>
       </button>
     </div>
@@ -973,46 +970,70 @@
     }
 
     function getInjuryBadgeInfo(item) {
-      const text = `${item.reason || ""} ${item.status || ""} ${item.note || ""} ${item.injury || ""}`.toLowerCase();
+      const detailText = item.reason || item.status || item.note || item.injury || "";
+      const text = detailText.toLowerCase();
+
       const rawMinutes = item.minutes ?? item.avgMinutes ?? item.avgMin ?? item.mpg;
       const minsArray = Array.isArray(item.minutesList) ? item.minutesList : (Array.isArray(item.recentMinutes) ? item.recentMinutes : null);
-      const computedAvgMin = minsArray && minsArray.length
+      let computedAvgMin = minsArray && minsArray.length
         ? minsArray.reduce((acc, n) => acc + (Number(n) || 0), 0) / minsArray.length
         : (rawMinutes !== undefined && rawMinutes !== null && rawMinutes !== "" ? Number(rawMinutes) : null);
 
+      if ((computedAvgMin === null || Number.isNaN(computedAvgMin)) && text) {
+        const minMatch = text.match(/(\d+(?:[.,]\d+)?)\s*(?:min|mins|minutos|mpg)/i);
+        if (minMatch) {
+          computedAvgMin = parseFloat(minMatch[1].replace(",", "."));
+        }
+      }
+
       const inactiveDaysRaw = item.daysInactive ?? item.inactiveDays ?? item.daysOut ?? item.daysSinceLastGame ?? item.lastPlayedDaysAgo;
-      const inactiveDays = inactiveDaysRaw !== undefined && inactiveDaysRaw !== null && inactiveDaysRaw !== "" ? Number(inactiveDaysRaw) : null;
+      let inactiveDays = inactiveDaysRaw !== undefined && inactiveDaysRaw !== null && inactiveDaysRaw !== "" ? Number(inactiveDaysRaw) : null;
 
-      const hasInactivity =
-        (typeof inactiveDays === "number" && !Number.isNaN(inactiveDays) && inactiveDays > 0) ||
-        /\b(out|lesion|lesionado|injur|dnp|suspend|suspension|inactividad|dias|días|fuera)\b/.test(text);
+      if ((inactiveDays === null || Number.isNaN(inactiveDays)) && text) {
+        const daysMatch = text.match(/(?:hace|sin jugar(?:\s+hace)?|inactiv[oa](?:\s+(?:de|por|hace))?|out(?:\s+for)?)\s*(\d+)\s*(?:d[ií]as|days)/i);
+        if (daysMatch) {
+          inactiveDays = parseInt(daysMatch[1], 10);
+        }
+      }
 
-      const isLimitedByMinutes =
-        (typeof computedAvgMin === "number" && !Number.isNaN(computedAvgMin) && computedAvgMin < 8) ||
-        /\b(limit|minuto|minutos|poco|restrict|rotation|rotacion|rotación)\b/.test(text);
+      // 1) Si juega y tiene menos de 10 minutos -> Naranja ("Limitado")
+      const playsUnder10Min =
+        (typeof computedAvgMin === "number" && !Number.isNaN(computedAvgMin) && computedAvgMin > 0 && computedAvgMin < 10) ||
+        /\b(menos de 10|under 10|minutos limitados|minuto[s]? limitad[oa]|restricci[oó]n de minutos|minute[s]? restriction|poco[s]? minuto[s]?)\b/i.test(text);
 
-      if (hasInactivity && !isLimitedByMinutes) {
+      if (playsUnder10Min) {
+        return {
+          label: "Limitado",
+          detail: detailText || `${computedAvgMin.toFixed(1)} min · Menos de 10 min`,
+          badgeClass: "border-amber-500/40 bg-amber-500/15 text-amber-300"
+        };
+      }
+
+      // 2) Si no juega hace 4 días o más -> Rojo ("Baja")
+      const inactive4OrMoreDays =
+        (typeof inactiveDays === "number" && !Number.isNaN(inactiveDays) && inactiveDays >= 4) ||
+        /\b(out|lesion|lesionado|injur|dnp|suspend|suspension|baja|fuera)\b/i.test(text);
+
+      if (inactive4OrMoreDays) {
         return {
           label: "Baja",
-          detail: item.reason || (inactiveDays ? `${inactiveDays} días sin jugar` : "Inactividad"),
+          detail: detailText || (inactiveDays ? `Sin jugar hace ${inactiveDays} días` : "Baja"),
           badgeClass: "border-red-500/40 bg-red-500/15 text-red-300"
         };
       }
 
-      if (isLimitedByMinutes) {
-        const minLabel = typeof computedAvgMin === "number" && !Number.isNaN(computedAvgMin)
-          ? `${computedAvgMin.toFixed(1)} min · ${item.reason || "Minutos limitados"}`
-          : (item.reason || "Minutos limitados");
+      // Si tiene menos de 4 días sin jugar o un promedio numérico menor a 10
+      if (typeof computedAvgMin === "number" && !Number.isNaN(computedAvgMin) && computedAvgMin < 10) {
         return {
           label: "Limitado",
-          detail: minLabel,
+          detail: detailText || `${computedAvgMin.toFixed(1)} min`,
           badgeClass: "border-amber-500/40 bg-amber-500/15 text-amber-300"
         };
       }
 
       return {
         label: "Baja",
-        detail: item.reason || "Fuera",
+        detail: detailText || "Baja",
         badgeClass: "border-red-500/40 bg-red-500/15 text-red-300"
       };
     }
@@ -1020,16 +1041,9 @@
     function renderInjuriesTab() {
       const injuries = Array.isArray(DATA.injuries) ? DATA.injuries : [];
       const countBadge = document.getElementById("injuriesCountBadge");
-      const navBadge = document.getElementById("injuriesBadgeCount");
       const listContainer = document.getElementById("injuriesTeamsList");
 
       countBadge.textContent = `${injuries.length} ${injuries.length === 1 ? "registro" : "registros"}`;
-      if (injuries.length > 0) {
-        navBadge.textContent = String(injuries.length);
-        navBadge.classList.remove("hidden");
-      } else {
-        navBadge.classList.add("hidden");
-      }
 
       listContainer.innerHTML = "";
       if (injuries.length === 0) {
@@ -1097,7 +1111,7 @@
 
       document.querySelectorAll(".nav-btn").forEach(btn => {
         const active = btn.dataset.nav === tabName;
-        btn.className = `nav-btn relative flex flex-col items-center justify-center gap-0.5 py-1 ${
+        btn.className = `nav-btn flex flex-col items-center justify-center gap-0.5 py-1 ${
           active ? "text-emerald-400" : "text-gray-400 hover:text-gray-200"
         }`;
         const span = btn.querySelector("span:last-child");
