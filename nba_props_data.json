@@ -1,5 +1,5 @@
 {
-  "updatedAt": "06/12/2026 11:51",
+  "updatedAt": "06/12/2026 12:20",
   "games": [
     {
       "id": "PHX-HOU",
@@ -63455,6 +63455,216 @@
           ]
         }
       }
+    }
+  ],
+  "injuries": [
+    {
+      "id": "1627749",
+      "name": "Dejounte Murray",
+      "team": "PHX",
+      "teamName": "Phoenix Suns",
+      "pos": "G",
+      "reason": "Sin jugar hace 25 días"
+    },
+    {
+      "id": "1626167",
+      "name": "Myles Turner",
+      "team": "MIL",
+      "teamName": "Milwaukee Bucks",
+      "pos": "C-F",
+      "reason": "Sin jugar hace 8 días"
+    },
+    {
+      "id": "1642857",
+      "name": "Kasparas Jakučionis",
+      "team": "MIL",
+      "teamName": "Milwaukee Bucks",
+      "pos": "G",
+      "reason": "9.7 min prom en últimos 3 juegos"
+    },
+    {
+      "id": "1630182",
+      "name": "Josh Green",
+      "team": "UTA",
+      "teamName": "Utah Jazz",
+      "pos": "G",
+      "reason": "Solo 3.0 min en su último juego"
+    },
+    {
+      "id": "1642268",
+      "name": "Isaiah Collier",
+      "team": "UTA",
+      "teamName": "Utah Jazz",
+      "pos": "G",
+      "reason": "Sin jugar hace 13 días"
+    },
+    {
+      "id": "1629004",
+      "name": "Svi Mykhailiuk",
+      "team": "UTA",
+      "teamName": "Utah Jazz",
+      "pos": "G-F",
+      "reason": "Sin jugar hace 9 días"
+    },
+    {
+      "id": "1628374",
+      "name": "Lauri Markkanen",
+      "team": "UTA",
+      "teamName": "Utah Jazz",
+      "pos": "F-C",
+      "reason": "Sin jugar hace 30 días"
+    },
+    {
+      "id": "1628975",
+      "name": "Jevon Carter",
+      "team": "ORL",
+      "teamName": "Orlando Magic",
+      "pos": "G",
+      "reason": "Sin jugar hace 7 días"
+    },
+    {
+      "id": "1631288",
+      "name": "Jamal Cain",
+      "team": "ORL",
+      "teamName": "Orlando Magic",
+      "pos": "F",
+      "reason": "5.3 min prom en últimos 3 juegos"
+    },
+    {
+      "id": "1642859",
+      "name": "Jase Richardson",
+      "team": "ORL",
+      "teamName": "Orlando Magic",
+      "pos": "G",
+      "reason": "Solo 4.0 min en su último juego"
+    },
+    {
+      "id": "1630596",
+      "name": "Evan Mobley",
+      "team": "CLE",
+      "teamName": "Cleveland Cavaliers",
+      "pos": "C",
+      "reason": "Sin jugar hace 25 días"
+    },
+    {
+      "id": "1641807",
+      "name": "Norchad Omier",
+      "team": "CLE",
+      "teamName": "Cleveland Cavaliers",
+      "pos": "F",
+      "reason": "Sin jugar hace 13 días"
+    },
+    {
+      "id": "1642267",
+      "name": "Bub Carrington",
+      "team": "WAS",
+      "teamName": "Washington Wizards",
+      "pos": "G",
+      "reason": "8.0 min prom en últimos 3 juegos"
+    },
+    {
+      "id": "203114",
+      "name": "Khris Middleton",
+      "team": "WAS",
+      "teamName": "Washington Wizards",
+      "pos": "F",
+      "reason": "Solo 3.0 min en su último juego"
+    },
+    {
+      "id": "203083",
+      "name": "Andre Drummond",
+      "team": "NYK",
+      "teamName": "New York Knicks",
+      "pos": "C",
+      "reason": "Sin jugar hace 11 días"
+    },
+    {
+      "id": "1642278",
+      "name": "Tyler Kolek",
+      "team": "NYK",
+      "teamName": "New York Knicks",
+      "pos": "G",
+      "reason": "9.0 min prom en últimos 3 juegos"
+    },
+    {
+      "id": "1642949",
+      "name": "Yanic Konan Niederhäuser",
+      "team": "LAC",
+      "teamName": "Los Angeles Clippers",
+      "pos": "C",
+      "reason": "Sin jugar hace 9 días"
+    },
+    {
+      "id": "1630163",
+      "name": "LaMelo Ball",
+      "team": "MIN",
+      "teamName": "Minnesota Timberwolves",
+      "pos": "G",
+      "reason": "Sin jugar hace 11 días"
+    },
+    {
+      "id": "1641740",
+      "name": "Jaylen Clark",
+      "team": "MIN",
+      "teamName": "Minnesota Timberwolves",
+      "pos": "G",
+      "reason": "Solo 3.0 min en su último juego"
+    },
+    {
+      "id": "1631119",
+      "name": "Jaylin Williams",
+      "team": "OKC",
+      "teamName": "Oklahoma City Thunder",
+      "pos": "F",
+      "reason": "Sin jugar hace 16 días"
+    },
+    {
+      "id": "1643717",
+      "name": "Josh Dix",
+      "team": "OKC",
+      "teamName": "Oklahoma City Thunder",
+      "pos": "G",
+      "reason": "Sin jugar hace 8 días"
+    },
+    {
+      "id": "1628370",
+      "name": "Malik Monk",
+      "team": "SAC",
+      "teamName": "Sacramento Kings",
+      "pos": "G",
+      "reason": "Sin jugar hace 7 días"
+    },
+    {
+      "id": "203897",
+      "name": "Zach LaVine",
+      "team": "SAC",
+      "teamName": "Sacramento Kings",
+      "pos": "G",
+      "reason": "Sin jugar hace 13 días"
+    },
+    {
+      "id": "1642367",
+      "name": "Jonathan Mogbo",
+      "team": "SAC",
+      "teamName": "Sacramento Kings",
+      "pos": "F",
+      "reason": "Solo 2.0 min en su último juego"
+    },
+    {
+      "id": "1643624",
+      "name": "Bryce Hopkins",
+      "team": "DEN",
+      "teamName": "Denver Nuggets",
+      "pos": "F",
+      "reason": "8.0 min prom en últimos 3 juegos"
+    },
+    {
+      "id": "1642461",
+      "name": "Spencer Jones",
+      "team": "DEN",
+      "teamName": "Denver Nuggets",
+      "pos": "F",
+      "reason": "Sin jugar hace 7 días"
     }
   ]
 }

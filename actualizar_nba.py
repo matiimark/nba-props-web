@@ -162,14 +162,14 @@ def parsear_fecha_partido(fecha_raw):
 def jugador_disponible(nombre, ultimos_20, minutos_list, fecha_ref_dt):
     bajas_norm = {normalizar_nombre(x) for x in BAJAS_HOY}
     if normalizar_nombre(nombre) in bajas_norm:
-        return False, "marcado en BAJAS_HOY"
+        return False, "Marcado en BAJAS_HOY"
 
     if not ultimos_20 or not minutos_list:
-        return False, "sin registros recientes"
+        return False, "Sin registros recientes"
 
     ultimo_min = minutos_list[-1]
     if ultimo_min < MIN_MINUTOS_ULTIMO_JUEGO:
-        return False, f"solo {ultimo_min:.1f} min en su último juego"
+        return False, f"Solo {ultimo_min:.1f} min en su último juego"
 
     ultimos_3_min = minutos_list[-3:]
     prom_3 = sum(ultimos_3_min) / len(ultimos_3_min)
@@ -180,9 +180,24 @@ def jugador_disponible(nombre, ultimos_20, minutos_list, fecha_ref_dt):
     if ultimo_partido_dt:
         dias_sin_jugar = (fecha_ref_dt.date() - ultimo_partido_dt.date()).days
         if dias_sin_jugar > MAX_DIAS_SIN_JUGAR:
-            return False, f"sin jugar hace {dias_sin_jugar} días"
+            return False, f"Sin jugar hace {dias_sin_jugar} días"
 
     return True, "ok"
+
+
+def registrar_baja(injuries_out, player_id, nombre, team_info, posicion, motivo):
+    pid_str = str(player_id)
+    for item in injuries_out:
+        if item["id"] == pid_str:
+            return
+    injuries_out.append({
+        "id": pid_str,
+        "name": nombre,
+        "team": team_info.get("abbreviation", "NBA"),
+        "teamName": team_info.get("full_name", team_info.get("abbreviation", "NBA")),
+        "pos": posicion or "NBA",
+        "reason": motivo,
+    })
 
 
 def parsear_tabla(endpoint_obj, index=0):
@@ -226,6 +241,7 @@ def main():
 
     games_out = []
     players_out = []
+    injuries_out = []
     total_lineas_reales_usadas = 0
 
     for g in games_raw:
@@ -303,7 +319,8 @@ def main():
 
                 disponible, motivo = jugador_disponible(nombre, ultimos_20, minutos_list, hoy_dt)
                 if not disponible:
-                    print(f"      Saltando {nombre} ({motivo})")
+                    print(f"      Baja registrada: {nombre} ({motivo})")
+                    registrar_baja(injuries_out, player_id, nombre, team_info, posicion, motivo)
                     continue
 
                 series = {
@@ -382,14 +399,15 @@ def main():
         "updatedAt": datetime.now().strftime("%d/%m/%Y %H:%M"),
         "games": games_out,
         "players": players_out,
+        "injuries": injuries_out,
     }
 
     with open("nba_props_data.json", "w", encoding="utf-8") as f:
         json.dump(salida, f, ensure_ascii=False, indent=2)
 
     print(
-        f"\n¡Listo! Se guardaron {len(games_out)} partidos, {len(players_out)} jugadores "
-        f"y {total_lineas_reales_usadas} líneas reales en nba_props_data.json"
+        f"\n¡Listo! Se guardaron {len(games_out)} partidos, {len(players_out)} jugadores, "
+        f"{len(injuries_out)} bajas y {total_lineas_reales_usadas} líneas reales en nba_props_data.json"
     )
 
 
