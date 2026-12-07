@@ -49,266 +49,285 @@
     }
   </style>
 </head>
-<body class="min-h-screen bg-bgBase text-gray-100 pb-24 selection:bg-emerald-500/30 selection:text-white">
+<body class="min-h-screen bg-bgBase text-gray-100 pb-24 md:pb-12 selection:bg-emerald-500/30 selection:text-white">
 
-  <!-- HEADER COMPACTO -->
+  <!-- HEADER COMPACTO EN MÓVIL / AMPLIO CON NAV EN PC -->
   <header class="sticky top-0 z-30 border-b border-borderSubtle/80 bg-bgBase/95 backdrop-blur-md">
-    <div class="mx-auto flex max-w-2xl items-center justify-between px-4 py-2.5">
-      <div class="flex items-center gap-2.5">
-        <div class="flex items-baseline gap-0.5">
-          <span class="text-lg font-black italic tracking-tight text-white">Props</span>
-          <span class="text-lg font-black italic tracking-tight text-emerald-400">Line</span>
-        </div>
+    <div class="mx-auto flex max-w-2xl md:max-w-6xl items-center justify-between px-4 md:px-6 py-2.5 md:py-3.5">
+      <div class="flex items-center gap-6">
+        <button type="button" onclick="switchTab('home')" class="flex items-baseline gap-0.5 text-left">
+          <span class="text-lg md:text-2xl font-black italic tracking-tight text-white">Props</span>
+          <span class="text-lg md:text-2xl font-black italic tracking-tight text-emerald-400">Line</span>
+        </button>
+
+        <!-- Navegación limpia exclusiva para PC -->
+        <nav class="hidden md:flex items-center gap-1 rounded-xl border border-borderSubtle/70 bg-bgCard/80 p-1">
+          <button data-nav-desktop="home" class="desktop-nav-btn rounded-lg bg-emerald-500/15 px-3.5 py-1.5 text-xs font-bold text-emerald-400 transition">Inicio</button>
+          <button data-nav-desktop="stats" class="desktop-nav-btn rounded-lg px-3.5 py-1.5 text-xs font-semibold text-gray-400 hover:text-white transition">Stats</button>
+          <button data-nav-desktop="games" class="desktop-nav-btn rounded-lg px-3.5 py-1.5 text-xs font-semibold text-gray-400 hover:text-white transition">Partidos</button>
+          <button data-nav-desktop="injuries" class="desktop-nav-btn rounded-lg px-3.5 py-1.5 text-xs font-semibold text-gray-400 hover:text-white transition">Bajas</button>
+        </nav>
       </div>
 
       <!-- Selector rápido de Ventana -->
-      <div class="flex items-center rounded-xl border border-borderSubtle bg-bgCard p-0.5 text-[11px] font-bold">
-        <button data-window="5" class="win-btn rounded-lg px-2 py-1 text-gray-400 transition">U5</button>
-        <button data-window="10" class="win-btn rounded-lg bg-emerald-500 px-2 py-1 text-bgBase transition">U10</button>
-        <button data-window="15" class="win-btn rounded-lg px-2 py-1 text-gray-400 transition">U15</button>
-        <button data-window="20" class="win-btn rounded-lg px-2 py-1 text-gray-400 transition">U20</button>
+      <div class="flex items-center rounded-xl border border-borderSubtle bg-bgCard p-0.5 md:p-1 text-[11px] md:text-xs font-bold">
+        <button data-window="5" class="win-btn rounded-lg px-2 md:px-3 py-1 text-gray-400 transition">U5</button>
+        <button data-window="10" class="win-btn rounded-lg bg-emerald-500 px-2 md:px-3 py-1 text-bgBase transition">U10</button>
+        <button data-window="15" class="win-btn rounded-lg px-2 md:px-3 py-1 text-gray-400 transition">U15</button>
+        <button data-window="20" class="win-btn rounded-lg px-2 md:px-3 py-1 text-gray-400 transition">U20</button>
       </div>
     </div>
   </header>
 
-  <main class="mx-auto max-w-2xl px-4 pt-3">
+  <main class="mx-auto max-w-2xl md:max-w-6xl px-4 md:px-6 pt-3 md:pt-6">
 
     <!-- VISTA 1: INICIO (FEED ESTILO PROPSLINE) -->
-    <section id="view-home" class="space-y-4">
+    <section id="view-home" class="space-y-4 md:space-y-6">
 
       <!-- Píldoras horizontales deslizables de métricas -->
-      <div class="relative flex items-center gap-1.5">
+      <div class="relative flex items-center gap-1.5 md:gap-2">
         <button id="scrollStatsLeft" type="button" aria-label="Deslizar estadísticas a la izquierda"
-          class="hidden sm:flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-borderSubtle bg-bgCard text-xs font-bold text-gray-300 hover:border-emerald-500/40 hover:text-white transition">
+          class="hidden sm:flex h-7 w-7 md:h-8 md:w-8 shrink-0 items-center justify-center rounded-full border border-borderSubtle bg-bgCard text-xs font-bold text-gray-300 hover:border-emerald-500/40 hover:text-white transition">
           &lsaquo;
         </button>
 
-        <div id="statPillsContainer" class="no-scrollbar scroll-touch flex flex-1 items-center gap-2 pb-1 pr-4">
-          <button data-stat="ALL" class="stat-pill shrink-0 rounded-full bg-white px-4 py-1.5 text-xs font-bold text-bgBase transition">Todos</button>
-          <button data-stat="PTS" class="stat-pill shrink-0 rounded-full border border-borderSubtle bg-bgCard px-4 py-1.5 text-xs font-semibold text-gray-300 transition">Puntos</button>
-          <button data-stat="REB" class="stat-pill shrink-0 rounded-full border border-borderSubtle bg-bgCard px-4 py-1.5 text-xs font-semibold text-gray-300 transition">Rebotes</button>
-          <button data-stat="AST" class="stat-pill shrink-0 rounded-full border border-borderSubtle bg-bgCard px-4 py-1.5 text-xs font-semibold text-gray-300 transition">Asistencias</button>
-          <button data-stat="FG3M" class="stat-pill shrink-0 rounded-full border border-borderSubtle bg-bgCard px-4 py-1.5 text-xs font-semibold text-gray-300 transition">Triples</button>
-          <button data-stat="PRA" class="stat-pill shrink-0 rounded-full border border-borderSubtle bg-bgCard px-4 py-1.5 text-xs font-semibold text-gray-300 transition">P+R+A</button>
-          <button data-stat="PR" class="stat-pill shrink-0 rounded-full border border-borderSubtle bg-bgCard px-4 py-1.5 text-xs font-semibold text-gray-300 transition">Pts+Reb</button>
-          <button data-stat="PA" class="stat-pill shrink-0 rounded-full border border-borderSubtle bg-bgCard px-4 py-1.5 text-xs font-semibold text-gray-300 transition">Pts+Ast</button>
-          <button data-stat="RA" class="stat-pill shrink-0 rounded-full border border-borderSubtle bg-bgCard px-4 py-1.5 text-xs font-semibold text-gray-300 transition">Reb+Ast</button>
-          <button data-stat="TOV" class="stat-pill shrink-0 rounded-full border border-borderSubtle bg-bgCard px-4 py-1.5 text-xs font-semibold text-gray-300 transition">Pérdidas</button>
-          <button data-stat="STL" class="stat-pill shrink-0 rounded-full border border-borderSubtle bg-bgCard px-4 py-1.5 text-xs font-semibold text-gray-300 transition">Robos</button>
-          <button data-stat="BLK" class="stat-pill shrink-0 rounded-full border border-borderSubtle bg-bgCard px-4 py-1.5 text-xs font-semibold text-gray-300 transition">Bloqueos</button>
+        <div id="statPillsContainer" class="no-scrollbar scroll-touch flex flex-1 items-center gap-2 md:gap-2.5 pb-1 pr-4">
+          <button data-stat="ALL" class="stat-pill shrink-0 rounded-full bg-white px-4 md:px-5 py-1.5 md:py-2 text-xs font-bold text-bgBase transition">Todos</button>
+          <button data-stat="PTS" class="stat-pill shrink-0 rounded-full border border-borderSubtle bg-bgCard px-4 md:px-5 py-1.5 md:py-2 text-xs font-semibold text-gray-300 transition">Puntos</button>
+          <button data-stat="REB" class="stat-pill shrink-0 rounded-full border border-borderSubtle bg-bgCard px-4 md:px-5 py-1.5 md:py-2 text-xs font-semibold text-gray-300 transition">Rebotes</button>
+          <button data-stat="AST" class="stat-pill shrink-0 rounded-full border border-borderSubtle bg-bgCard px-4 md:px-5 py-1.5 md:py-2 text-xs font-semibold text-gray-300 transition">Asistencias</button>
+          <button data-stat="FG3M" class="stat-pill shrink-0 rounded-full border border-borderSubtle bg-bgCard px-4 md:px-5 py-1.5 md:py-2 text-xs font-semibold text-gray-300 transition">Triples</button>
+          <button data-stat="PRA" class="stat-pill shrink-0 rounded-full border border-borderSubtle bg-bgCard px-4 md:px-5 py-1.5 md:py-2 text-xs font-semibold text-gray-300 transition">P+R+A</button>
+          <button data-stat="PR" class="stat-pill shrink-0 rounded-full border border-borderSubtle bg-bgCard px-4 md:px-5 py-1.5 md:py-2 text-xs font-semibold text-gray-300 transition">Pts+Reb</button>
+          <button data-stat="PA" class="stat-pill shrink-0 rounded-full border border-borderSubtle bg-bgCard px-4 md:px-5 py-1.5 md:py-2 text-xs font-semibold text-gray-300 transition">Pts+Ast</button>
+          <button data-stat="RA" class="stat-pill shrink-0 rounded-full border border-borderSubtle bg-bgCard px-4 md:px-5 py-1.5 md:py-2 text-xs font-semibold text-gray-300 transition">Reb+Ast</button>
+          <button data-stat="TOV" class="stat-pill shrink-0 rounded-full border border-borderSubtle bg-bgCard px-4 md:px-5 py-1.5 md:py-2 text-xs font-semibold text-gray-300 transition">Pérdidas</button>
+          <button data-stat="STL" class="stat-pill shrink-0 rounded-full border border-borderSubtle bg-bgCard px-4 md:px-5 py-1.5 md:py-2 text-xs font-semibold text-gray-300 transition">Robos</button>
+          <button data-stat="BLK" class="stat-pill shrink-0 rounded-full border border-borderSubtle bg-bgCard px-4 md:px-5 py-1.5 md:py-2 text-xs font-semibold text-gray-300 transition">Bloqueos</button>
         </div>
 
         <button id="scrollStatsRight" type="button" aria-label="Deslizar estadísticas a la derecha"
-          class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-emerald-500/30 bg-bgCard text-xs font-bold text-emerald-400 hover:bg-bgElevated transition">
+          class="flex h-7 w-7 md:h-8 md:w-8 shrink-0 items-center justify-center rounded-full border border-emerald-500/30 bg-bgCard text-xs font-bold text-emerald-400 hover:bg-bgElevated transition">
           &rsaquo;
         </button>
       </div>
 
       <!-- Filtro activo de partido -->
-      <div id="activeGameBanner" class="hidden items-center justify-between rounded-xl border border-emerald-500/30 bg-emerald-500/10 px-3 py-2 text-xs">
+      <div id="activeGameBanner" class="hidden items-center justify-between rounded-xl border border-emerald-500/30 bg-emerald-500/10 px-3 md:px-4 py-2 md:py-2.5 text-xs md:text-sm">
         <div class="flex items-center gap-2">
-          <img id="activeGameAwayLogo" src="" alt="" class="h-5 w-5 object-contain" onerror="this.style.display='none'" />
-          <span class="text-[10px] font-bold text-gray-400">@</span>
-          <img id="activeGameHomeLogo" src="" alt="" class="h-5 w-5 object-contain" onerror="this.style.display='none'" />
+          <img id="activeGameAwayLogo" src="" alt="" class="h-5 w-5 md:h-6 md:w-6 object-contain" onerror="this.style.display='none'" />
+          <span class="text-[10px] md:text-xs font-bold text-gray-400">@</span>
+          <img id="activeGameHomeLogo" src="" alt="" class="h-5 w-5 md:h-6 md:w-6 object-contain" onerror="this.style.display='none'" />
           <span id="activeGameLabel" class="font-semibold text-emerald-300">Filtrando partido</span>
         </div>
-        <button id="clearGameFilterBtn" class="rounded-lg bg-bgBase/70 px-2.5 py-1 text-[11px] font-bold text-white hover:bg-bgBase">
+        <button id="clearGameFilterBtn" class="rounded-lg bg-bgBase/70 px-2.5 md:px-3 py-1 text-[11px] md:text-xs font-bold text-white hover:bg-bgBase">
           Ver todos
         </button>
       </div>
 
-      <!-- TARJETA HERO: TENDENCIA DEL DÍA -->
-      <div id="heroCard" class="hero-gradient relative cursor-pointer overflow-hidden rounded-2xl border border-emerald-500/25 p-4 shadow-lg shadow-emerald-950/30 transition active:scale-[0.99]">
-        <div class="relative z-10 max-w-[64%]">
+      <!-- TARJETA HERO: TENDENCIA DEL DÍA (COMPACTA EN MÓVIL, BANNER AMPLIO EN PC) -->
+      <div id="heroCard" class="hero-gradient relative cursor-pointer overflow-hidden rounded-2xl md:rounded-3xl border border-emerald-500/25 p-4 md:p-7 shadow-lg shadow-emerald-950/30 transition active:scale-[0.99]">
+        <div class="relative z-10 max-w-[64%] md:max-w-[60%]">
           <div class="flex items-center gap-2">
-            <img id="heroTeamLogo" src="" alt="" class="h-5 w-5 object-contain" onerror="this.style.display='none'" />
-            <span id="heroTrendLabel" class="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-400">
+            <img id="heroTeamLogo" src="" alt="" class="h-5 w-5 md:h-7 md:w-7 object-contain" onerror="this.style.display='none'" />
+            <span id="heroTrendLabel" class="inline-flex items-center gap-1.5 text-xs md:text-sm font-semibold text-emerald-400">
               <span id="heroTrendDot" class="inline-block h-2 w-2 rounded-full bg-emerald-400 animate-pulse"></span>
               Tendencia del día
             </span>
           </div>
-          <h2 id="heroPlayerName" class="mt-1.5 text-xl font-extrabold leading-tight text-white">--</h2>
-          <p id="heroPropLine" class="text-sm font-bold text-gray-200">--</p>
+          <h2 id="heroPlayerName" class="mt-1.5 md:mt-2 text-xl md:text-3xl font-extrabold leading-tight text-white">--</h2>
+          <p id="heroPropLine" class="text-sm md:text-lg font-bold text-gray-200 md:mt-0.5">--</p>
 
-          <div id="heroBadgeBox" class="mt-3 inline-flex items-center gap-1.5 rounded-full border border-emerald-400/30 bg-emerald-500/20 px-3 py-1">
-            <span id="heroHitBadge" class="text-base font-black text-emerald-300">--%</span>
+          <div class="mt-3 md:mt-4 flex flex-wrap items-center gap-2.5 md:gap-3">
+            <div id="heroBadgeBox" class="inline-flex items-center gap-1.5 rounded-full border border-emerald-400/30 bg-emerald-500/20 px-3 md:px-4 py-1 md:py-1.5">
+              <span id="heroHitBadge" class="text-base md:text-xl font-black text-emerald-300">--%</span>
+            </div>
+            <p id="heroSubText" class="mt-1.5 md:mt-0 text-[11px] md:text-sm text-gray-300">en sus últimos partidos</p>
           </div>
-          <p id="heroSubText" class="mt-1.5 text-[11px] text-gray-300">en sus últimos partidos</p>
         </div>
 
-        <img id="heroPlayerImg" src="" alt="" class="pointer-events-none absolute bottom-0 right-1 h-36 w-44 object-contain object-bottom drop-shadow-[0_6px_16px_rgba(0,0,0,0.85)]" />
+        <img id="heroPlayerImg" src="" alt="" class="pointer-events-none absolute bottom-0 right-1 md:right-8 h-36 w-44 md:h-52 md:w-64 object-contain object-bottom drop-shadow-[0_6px_16px_rgba(0,0,0,0.85)]" />
       </div>
 
       <!-- LISTA: MEJORES PROPS + SELECTOR LLAMATIVO O / U -->
       <div>
-        <div class="mb-2.5 flex items-center justify-between gap-2">
+        <div class="mb-2.5 md:mb-3.5 flex items-center justify-between gap-2">
           <div class="flex items-center gap-2">
-            <span id="bestPropsAccent" class="inline-block h-3.5 w-1 rounded-full bg-emerald-400"></span>
-            <h3 class="text-base font-extrabold text-white">Mejores Props</h3>
+            <span id="bestPropsAccent" class="inline-block h-3.5 md:h-4 w-1 rounded-full bg-emerald-400"></span>
+            <h3 class="text-base md:text-lg font-extrabold text-white">Mejores Props</h3>
           </div>
 
-          <div class="flex items-center gap-2">
-            <span id="updatedAtText" class="hidden sm:inline text-[11px] text-gray-400">Actualizando...</span>
+          <div class="flex items-center gap-2 md:gap-3">
+            <span id="updatedAtText" class="hidden sm:inline text-[11px] md:text-xs text-gray-400">Actualizando...</span>
 
             <!-- Botón llamativo O / U -->
-            <div class="flex items-center rounded-xl border border-borderSubtle bg-bgElevated p-0.5 shadow-sm" role="group" aria-label="Filtrar estadísticas Over o Under">
+            <div class="flex items-center rounded-xl border border-borderSubtle bg-bgElevated p-0.5 md:p-1 shadow-sm" role="group" aria-label="Filtrar estadísticas Over o Under">
               <button id="ouBtnOver" data-ou="OVER" type="button" title="Ver estadísticas Over (Más de la línea)"
-                class="ou-btn rounded-lg bg-emerald-500 px-2.5 py-1 text-[11px] font-black tracking-wide text-bgBase transition active:scale-95">
+                class="ou-btn rounded-lg bg-emerald-500 px-2.5 md:px-3.5 py-1 text-[11px] md:text-xs font-black tracking-wide text-bgBase transition active:scale-95">
                 O
               </button>
               <button id="ouBtnUnder" data-ou="UNDER" type="button" title="Ver estadísticas Under (Menos de la línea)"
-                class="ou-btn rounded-lg px-2.5 py-1 text-[11px] font-black tracking-wide text-red-400 hover:text-red-300 transition active:scale-95">
+                class="ou-btn rounded-lg px-2.5 md:px-3.5 py-1 text-[11px] md:text-xs font-black tracking-wide text-red-400 hover:text-red-300 transition active:scale-95">
                 U
               </button>
             </div>
           </div>
         </div>
 
-        <div id="bestPropsList" class="space-y-2.5"></div>
+        <!-- 1 columna en móvil, grilla de 2 columnas aireada en PC -->
+        <div id="bestPropsList" class="grid grid-cols-1 md:grid-cols-2 gap-2.5 md:gap-3.5"></div>
       </div>
 
       <!-- PRÓXIMOS PARTIDOS -->
-      <div class="pt-1">
-        <div class="mb-2.5 flex items-center justify-between">
-          <h3 class="text-sm font-extrabold text-white">Próximos Partidos</h3>
-          <button onclick="switchTab('games')" class="text-xs font-semibold text-emerald-400 hover:underline">Ver todo &rsaquo;</button>
+      <div class="pt-1 md:pt-2">
+        <div class="mb-2.5 md:mb-3 flex items-center justify-between">
+          <h3 class="text-sm md:text-base font-extrabold text-white">Próximos Partidos</h3>
+          <button onclick="switchTab('games')" class="text-xs md:text-sm font-semibold text-emerald-400 hover:underline">Ver todo &rsaquo;</button>
         </div>
-        <div id="homeGamesRow" class="no-scrollbar scroll-touch flex gap-2.5 pb-1"></div>
+        <div id="homeGamesRow" class="no-scrollbar scroll-touch flex gap-2.5 md:gap-3 pb-1"></div>
       </div>
     </section>
 
     <!-- VISTA 2: STATS / DETALLE DEL JUGADOR -->
-    <section id="view-stats" class="hidden space-y-4">
+    <section id="view-stats" class="hidden space-y-4 md:space-y-5">
       <div class="flex items-center justify-between">
-        <button onclick="switchTab('home')" class="inline-flex items-center gap-1.5 rounded-xl border border-borderSubtle bg-bgCard px-3 py-1.5 text-xs font-semibold text-gray-200 hover:bg-bgElevated">
+        <button onclick="switchTab('home')" class="inline-flex items-center gap-1.5 rounded-xl border border-borderSubtle bg-bgCard px-3 md:px-4 py-1.5 md:py-2 text-xs font-semibold text-gray-200 hover:bg-bgElevated">
           &larr; Volver
         </button>
-        <button id="savePropBtn" class="rounded-xl border border-emerald-500/40 bg-emerald-500/15 px-3.5 py-1.5 text-xs font-bold text-emerald-300 transition active:scale-95">
+        <button id="savePropBtn" class="rounded-xl border border-emerald-500/40 bg-emerald-500/15 px-3.5 md:px-4 py-1.5 md:py-2 text-xs font-bold text-emerald-300 transition active:scale-95">
           + Guardar línea
         </button>
       </div>
 
-      <div class="relative overflow-hidden rounded-2xl border border-borderSubtle bg-gradient-to-b from-bgElevated to-bgCard p-4">
-        <div class="flex items-center gap-3.5">
-          <div class="relative h-16 w-16 shrink-0">
-            <div class="h-full w-full overflow-hidden rounded-full border border-borderSubtle bg-bgBase">
-              <img id="detailPlayerImg" src="" alt="" class="h-full w-full object-cover object-top" />
+      <div class="relative overflow-hidden rounded-2xl border border-borderSubtle bg-gradient-to-b from-bgElevated to-bgCard p-4 md:p-6">
+        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3.5 md:gap-6">
+          <div class="flex items-center gap-3.5 md:gap-4">
+            <div class="relative h-16 w-16 md:h-20 md:w-20 shrink-0">
+              <div class="h-full w-full overflow-hidden rounded-full border border-borderSubtle bg-bgBase">
+                <img id="detailPlayerImg" src="" alt="" class="h-full w-full object-cover object-top" />
+              </div>
+              <img id="detailTeamLogo" src="" alt="" class="absolute -bottom-1 -right-1 h-6 w-6 md:h-7 md:w-7 rounded-full border border-borderSubtle bg-bgBase p-0.5 object-contain" onerror="this.style.display='none'" />
             </div>
-            <img id="detailTeamLogo" src="" alt="" class="absolute -bottom-1 -right-1 h-6 w-6 rounded-full border border-borderSubtle bg-bgBase p-0.5 object-contain" onerror="this.style.display='none'" />
-          </div>
-          <div class="min-w-0 flex-1">
-            <div class="flex items-center gap-2">
-              <h2 id="playerName" class="truncate text-xl font-extrabold text-white">--</h2>
+            <div class="min-w-0 flex-1">
+              <div class="flex items-center gap-2">
+                <h2 id="playerName" class="truncate text-xl md:text-2xl font-extrabold text-white">--</h2>
+              </div>
+              <p id="playerMeta" class="text-xs md:text-sm font-semibold text-gray-400">--</p>
+              <span id="playerMatchup" class="mt-1 inline-block rounded-md bg-emerald-500/15 px-2.5 py-0.5 text-[11px] md:text-xs font-bold text-emerald-300">--</span>
             </div>
-            <p id="playerMeta" class="text-xs font-semibold text-gray-400">--</p>
-            <span id="playerMatchup" class="mt-1 inline-block rounded-md bg-emerald-500/15 px-2 py-0.5 text-[11px] font-bold text-emerald-300">--</span>
+          </div>
+
+          <!-- Línea Prop Activa integrada a la derecha en PC -->
+          <div class="flex items-center justify-between md:justify-end gap-4 rounded-xl border border-borderSubtle bg-bgBase/80 px-3 md:px-4 py-2 md:py-2.5">
+            <div>
+              <span class="block text-[10px] font-bold uppercase tracking-wider text-gray-400">Línea Prop Activa</span>
+              <span id="playerContext" class="text-xs md:text-sm text-gray-300">--</span>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <button id="lineMinus" class="flex h-8 w-8 items-center justify-center rounded-lg border border-borderSubtle bg-bgElevated text-base font-bold text-white active:bg-gray-700">-</button>
+              <input id="lineInput" type="number" step="0.5" class="w-16 rounded-lg border border-borderSubtle bg-bgCard py-1 text-center text-sm font-black text-emerald-400 outline-none focus:border-emerald-400" />
+              <button id="linePlus" class="flex h-8 w-8 items-center justify-center rounded-lg border border-borderSubtle bg-bgElevated text-base font-bold text-white active:bg-gray-700">+</button>
+            </div>
           </div>
         </div>
 
-        <div class="no-scrollbar scroll-touch mt-3.5 flex items-center gap-1 rounded-xl border border-borderSubtle bg-bgBase p-1 text-[11px] font-bold">
-          <button data-detail-stat="PTS" class="detail-stat-btn shrink-0 rounded-lg px-2.5 py-1.5 text-gray-400">PTS</button>
-          <button data-detail-stat="REB" class="detail-stat-btn shrink-0 rounded-lg px-2.5 py-1.5 text-gray-400">REB</button>
-          <button data-detail-stat="AST" class="detail-stat-btn shrink-0 rounded-lg px-2.5 py-1.5 text-gray-400">AST</button>
-          <button data-detail-stat="FG3M" class="detail-stat-btn shrink-0 rounded-lg px-2.5 py-1.5 text-gray-400">3PM</button>
-          <button data-detail-stat="PRA" class="detail-stat-btn shrink-0 rounded-lg px-2.5 py-1.5 text-gray-400">PRA</button>
-          <button data-detail-stat="PR" class="detail-stat-btn shrink-0 rounded-lg px-2.5 py-1.5 text-gray-400">PR</button>
-          <button data-detail-stat="PA" class="detail-stat-btn shrink-0 rounded-lg px-2.5 py-1.5 text-gray-400">PA</button>
-          <button data-detail-stat="RA" class="detail-stat-btn shrink-0 rounded-lg px-2.5 py-1.5 text-gray-400">RA</button>
-          <button data-detail-stat="TOV" class="detail-stat-btn shrink-0 rounded-lg px-2.5 py-1.5 text-gray-400">PÉRD</button>
-          <button data-detail-stat="STL" class="detail-stat-btn shrink-0 rounded-lg px-2.5 py-1.5 text-gray-400">ROB</button>
-          <button data-detail-stat="BLK" class="detail-stat-btn shrink-0 rounded-lg px-2.5 py-1.5 text-gray-400">BLOQ</button>
+        <div class="no-scrollbar scroll-touch mt-3.5 md:mt-4 flex items-center gap-1 md:gap-1.5 rounded-xl border border-borderSubtle bg-bgBase p-1 text-[11px] md:text-xs font-bold">
+          <button data-detail-stat="PTS" class="detail-stat-btn shrink-0 rounded-lg px-2.5 md:px-3 py-1.5 text-gray-400">PTS</button>
+          <button data-detail-stat="REB" class="detail-stat-btn shrink-0 rounded-lg px-2.5 md:px-3 py-1.5 text-gray-400">REB</button>
+          <button data-detail-stat="AST" class="detail-stat-btn shrink-0 rounded-lg px-2.5 md:px-3 py-1.5 text-gray-400">AST</button>
+          <button data-detail-stat="FG3M" class="detail-stat-btn shrink-0 rounded-lg px-2.5 md:px-3 py-1.5 text-gray-400">3PM</button>
+          <button data-detail-stat="PRA" class="detail-stat-btn shrink-0 rounded-lg px-2.5 md:px-3 py-1.5 text-gray-400">PRA</button>
+          <button data-detail-stat="PR" class="detail-stat-btn shrink-0 rounded-lg px-2.5 md:px-3 py-1.5 text-gray-400">PR</button>
+          <button data-detail-stat="PA" class="detail-stat-btn shrink-0 rounded-lg px-2.5 md:px-3 py-1.5 text-gray-400">PA</button>
+          <button data-detail-stat="RA" class="detail-stat-btn shrink-0 rounded-lg px-2.5 md:px-3 py-1.5 text-gray-400">RA</button>
+          <button data-detail-stat="TOV" class="detail-stat-btn shrink-0 rounded-lg px-2.5 md:px-3 py-1.5 text-gray-400">PÉRD</button>
+          <button data-detail-stat="STL" class="detail-stat-btn shrink-0 rounded-lg px-2.5 md:px-3 py-1.5 text-gray-400">ROB</button>
+          <button data-detail-stat="BLK" class="detail-stat-btn shrink-0 rounded-lg px-2.5 md:px-3 py-1.5 text-gray-400">BLOQ</button>
         </div>
+      </div>
 
-        <div class="mt-3 flex items-center justify-between rounded-xl border border-borderSubtle bg-bgBase/80 px-3 py-2">
-          <div>
-            <span class="block text-[10px] font-bold uppercase tracking-wider text-gray-400">Línea Prop Activa</span>
-            <span id="playerContext" class="text-xs text-gray-300">--</span>
+      <div class="grid grid-cols-3 gap-2.5 md:gap-4">
+        <div class="rounded-2xl border border-borderSubtle bg-bgCard p-3 md:p-4 text-center">
+          <span class="block text-[10px] md:text-xs font-bold uppercase text-gray-400">Acierto</span>
+          <p id="hitRateValue" class="mt-0.5 text-xl md:text-2xl font-black text-emerald-400">--%</p>
+          <span id="hitRateSub" class="text-[10px] md:text-xs text-gray-400">--</span>
+        </div>
+        <div class="rounded-2xl border border-borderSubtle bg-bgCard p-3 md:p-4 text-center">
+          <span class="block text-[10px] md:text-xs font-bold uppercase text-gray-400">Promedio</span>
+          <p id="avgValue" class="mt-0.5 text-xl md:text-2xl font-black text-white">--</p>
+          <span id="avgSub" class="text-[10px] md:text-xs text-gray-400">--</span>
+        </div>
+        <div class="rounded-2xl border border-borderSubtle bg-bgCard p-3 md:p-4 text-center">
+          <span class="block text-[10px] md:text-xs font-bold uppercase text-gray-400">Racha</span>
+          <p id="streakValue" class="mt-0.5 text-base md:text-xl font-black text-emerald-400">--</p>
+          <span class="text-[10px] md:text-xs text-gray-400">seguidos</span>
+        </div>
+      </div>
+
+      <!-- Distribución de 2 columnas en PC para gráfico + cuotas/historial -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 md:gap-5">
+        <div class="lg:col-span-7 rounded-2xl border border-borderSubtle bg-bgCard p-4 md:p-5">
+          <div class="mb-2 md:mb-3 flex items-center justify-between">
+            <h3 class="text-xs md:text-sm font-extrabold uppercase tracking-wider text-gray-300">Rendimiento Reciente</h3>
+            <span id="chartWindowBadge" class="rounded bg-bgElevated px-2.5 py-0.5 text-[10px] md:text-xs font-bold text-emerald-400">U10</span>
           </div>
-          <div class="flex items-center gap-1.5">
-            <button id="lineMinus" class="flex h-8 w-8 items-center justify-center rounded-lg border border-borderSubtle bg-bgElevated text-base font-bold text-white active:bg-gray-700">-</button>
-            <input id="lineInput" type="number" step="0.5" class="w-16 rounded-lg border border-borderSubtle bg-bgCard py-1 text-center text-sm font-black text-emerald-400 outline-none focus:border-emerald-400" />
-            <button id="linePlus" class="flex h-8 w-8 items-center justify-center rounded-lg border border-borderSubtle bg-bgElevated text-base font-bold text-white active:bg-gray-700">+</button>
+          <div class="h-56 md:h-80 w-full">
+            <canvas id="propChart"></canvas>
           </div>
         </div>
-      </div>
 
-      <div class="grid grid-cols-3 gap-2.5">
-        <div class="rounded-2xl border border-borderSubtle bg-bgCard p-3 text-center">
-          <span class="block text-[10px] font-bold uppercase text-gray-400">Acierto</span>
-          <p id="hitRateValue" class="mt-0.5 text-xl font-black text-emerald-400">--%</p>
-          <span id="hitRateSub" class="text-[10px] text-gray-400">--</span>
-        </div>
-        <div class="rounded-2xl border border-borderSubtle bg-bgCard p-3 text-center">
-          <span class="block text-[10px] font-bold uppercase text-gray-400">Promedio</span>
-          <p id="avgValue" class="mt-0.5 text-xl font-black text-white">--</p>
-          <span id="avgSub" class="text-[10px] text-gray-400">--</span>
-        </div>
-        <div class="rounded-2xl border border-borderSubtle bg-bgCard p-3 text-center">
-          <span class="block text-[10px] font-bold uppercase text-gray-400">Racha</span>
-          <p id="streakValue" class="mt-0.5 text-base font-black text-emerald-400">--</p>
-          <span class="text-[10px] text-gray-400">seguidos</span>
-        </div>
-      </div>
+        <div class="lg:col-span-5 space-y-4">
+          <div class="rounded-2xl border border-borderSubtle bg-bgCard p-4 md:p-5">
+            <h3 class="mb-2.5 text-xs md:text-sm font-extrabold uppercase tracking-wider text-gray-300">Cuotas de Referencia</h3>
+            <div id="oddsList" class="space-y-2"></div>
+          </div>
 
-      <div class="rounded-2xl border border-borderSubtle bg-bgCard p-4">
-        <div class="mb-2 flex items-center justify-between">
-          <h3 class="text-xs font-extrabold uppercase tracking-wider text-gray-300">Rendimiento Reciente</h3>
-          <span id="chartWindowBadge" class="rounded bg-bgElevated px-2 py-0.5 text-[10px] font-bold text-emerald-400">U10</span>
-        </div>
-        <div class="h-56 w-full">
-          <canvas id="propChart"></canvas>
-        </div>
-      </div>
-
-      <div class="rounded-2xl border border-borderSubtle bg-bgCard p-4">
-        <h3 class="mb-2.5 text-xs font-extrabold uppercase tracking-wider text-gray-300">Cuotas de Referencia</h3>
-        <div id="oddsList" class="space-y-2"></div>
-      </div>
-
-      <div class="rounded-2xl border border-borderSubtle bg-bgCard p-4">
-        <h3 class="mb-2 text-xs font-extrabold uppercase tracking-wider text-gray-300">Historial de Partidos</h3>
-        <div class="overflow-x-auto">
-          <table class="w-full text-left text-xs">
-            <thead>
-              <tr class="border-b border-borderSubtle text-gray-400">
-                <th class="py-2 pr-2">Fecha</th>
-                <th class="py-2 px-2">Rival</th>
-                <th class="py-2 px-2">Valor</th>
-                <th class="py-2 pl-2 text-right">Estado</th>
-              </tr>
-            </thead>
-            <tbody id="gameLogBody" class="divide-y divide-borderSubtle/50"></tbody>
-          </table>
+          <div class="rounded-2xl border border-borderSubtle bg-bgCard p-4 md:p-5">
+            <h3 class="mb-2 text-xs md:text-sm font-extrabold uppercase tracking-wider text-gray-300">Historial de Partidos</h3>
+            <div class="overflow-x-auto max-h-72 overflow-y-auto">
+              <table class="w-full text-left text-xs">
+                <thead>
+                  <tr class="border-b border-borderSubtle text-gray-400">
+                    <th class="py-2 pr-2">Fecha</th>
+                    <th class="py-2 px-2">Rival</th>
+                    <th class="py-2 px-2">Valor</th>
+                    <th class="py-2 pl-2 text-right">Estado</th>
+                  </tr>
+                </thead>
+                <tbody id="gameLogBody" class="divide-y divide-borderSubtle/50"></tbody>
+              </table>
+            </div>
+          </div>
         </div>
       </div>
     </section>
 
     <!-- VISTA 3: PARTIDOS DE HOY -->
-    <section id="view-games" class="hidden space-y-3">
+    <section id="view-games" class="hidden space-y-3 md:space-y-4">
       <div>
-        <h2 class="text-lg font-extrabold text-white">Cartelera NBA</h2>
-        <p class="text-xs text-gray-400">Tocá un partido para filtrar los jugadores en Inicio</p>
+        <h2 class="text-lg md:text-xl font-extrabold text-white">Cartelera NBA</h2>
+        <p class="text-xs md:text-sm text-gray-400">Tocá un partido para filtrar los jugadores en Inicio</p>
       </div>
-      <div id="gamesGrid" class="space-y-2.5"></div>
+      <div id="gamesGrid" class="grid grid-cols-1 md:grid-cols-2 gap-2.5 md:gap-3.5"></div>
     </section>
 
     <!-- VISTA 4: BAJAS POR EQUIPO -->
-    <section id="view-injuries" class="hidden space-y-3">
+    <section id="view-injuries" class="hidden space-y-3 md:space-y-4">
       <div class="flex items-center justify-between">
         <div>
-          <h2 class="text-lg font-extrabold text-white">Bajas</h2>
-          <p class="text-xs text-gray-400">Menos de 10 min en naranja · 4+ días sin jugar en rojo</p>
+          <h2 class="text-lg md:text-xl font-extrabold text-white">Bajas</h2>
+          <p class="text-xs md:text-sm text-gray-400">Menos de 10 min en naranja · 4+ días sin jugar en rojo</p>
         </div>
-        <span id="injuriesCountBadge" class="rounded-full border border-red-500/30 bg-red-500/10 px-2.5 py-1 text-[11px] font-bold text-red-300">
+        <span id="injuriesCountBadge" class="rounded-full border border-red-500/30 bg-red-500/10 px-2.5 md:px-3 py-1 text-[11px] md:text-xs font-bold text-red-300">
           0 registros
         </span>
       </div>
-      <div id="injuriesTeamsList" class="space-y-3"></div>
+      <div id="injuriesTeamsList" class="grid grid-cols-1 md:grid-cols-2 gap-3 md:gap-4 items-start"></div>
     </section>
   </main>
 
-  <!-- BARRA DE NAVEGACIÓN INFERIOR (4 BOTONES UNIFORMES) -->
-  <nav class="fixed bottom-0 left-0 right-0 z-40 border-t border-borderSubtle bg-bgBase/95 backdrop-blur-md">
+  <!-- BARRA DE NAVEGACIÓN INFERIOR (SOLO MÓVIL, OCULTA EN PC) -->
+  <nav class="md:hidden fixed bottom-0 left-0 right-0 z-40 border-t border-borderSubtle bg-bgBase/95 backdrop-blur-md">
     <div class="mx-auto grid max-w-2xl grid-cols-4 py-1.5">
       <button data-nav="home" class="nav-btn flex flex-col items-center justify-center gap-0.5 py-1 text-emerald-400">
         <svg class="h-5 w-5" fill="currentColor" viewBox="0 0 20 20"><path d="M10.707 2.293a1 1 0 00-1.414 0l-7 7a1 1 0 001.414 1.414L4 10.414V17a1 1 0 001 1h2a1 1 0 001-1v-2a1 1 0 011-1h2a1 1 0 011 1v2a1 1 0 001 1h2a1 1 0 001-1v-6.586l.293.293a1 1 0 001.414-1.414l-7-7z"/></svg>
@@ -520,25 +539,25 @@
       const bestPropsAccent = document.getElementById("bestPropsAccent");
 
       if (state.ouMode === "OVER") {
-        btnOver.className = "ou-btn rounded-lg bg-emerald-500 px-2.5 py-1 text-[11px] font-black tracking-wide text-bgBase transition active:scale-95";
-        btnUnder.className = "ou-btn rounded-lg px-2.5 py-1 text-[11px] font-black tracking-wide text-red-400 hover:text-red-300 transition active:scale-95";
+        btnOver.className = "ou-btn rounded-lg bg-emerald-500 px-2.5 md:px-3.5 py-1 text-[11px] md:text-xs font-black tracking-wide text-bgBase transition active:scale-95";
+        btnUnder.className = "ou-btn rounded-lg px-2.5 md:px-3.5 py-1 text-[11px] md:text-xs font-black tracking-wide text-red-400 hover:text-red-300 transition active:scale-95";
 
-        heroCard.className = "hero-gradient relative cursor-pointer overflow-hidden rounded-2xl border border-emerald-500/25 p-4 shadow-lg shadow-emerald-950/30 transition active:scale-[0.99]";
-        heroTrendLabel.className = "inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-400";
+        heroCard.className = "hero-gradient relative cursor-pointer overflow-hidden rounded-2xl md:rounded-3xl border border-emerald-500/25 p-4 md:p-7 shadow-lg shadow-emerald-950/30 transition active:scale-[0.99]";
+        heroTrendLabel.className = "inline-flex items-center gap-1.5 text-xs md:text-sm font-semibold text-emerald-400";
         heroTrendDot.className = "inline-block h-2 w-2 rounded-full bg-emerald-400 animate-pulse";
-        heroBadgeBox.className = "mt-3 inline-flex items-center gap-1.5 rounded-full border border-emerald-400/30 bg-emerald-500/20 px-3 py-1";
-        heroHitBadge.className = "text-base font-black text-emerald-300";
-        bestPropsAccent.className = "inline-block h-3.5 w-1 rounded-full bg-emerald-400";
+        heroBadgeBox.className = "mt-3 md:mt-0 inline-flex items-center gap-1.5 rounded-full border border-emerald-400/30 bg-emerald-500/20 px-3 md:px-4 py-1 md:py-1.5";
+        heroHitBadge.className = "text-base md:text-xl font-black text-emerald-300";
+        bestPropsAccent.className = "inline-block h-3.5 md:h-4 w-1 rounded-full bg-emerald-400";
       } else {
-        btnUnder.className = "ou-btn rounded-lg bg-red-500 px-2.5 py-1 text-[11px] font-black tracking-wide text-white transition active:scale-95";
-        btnOver.className = "ou-btn rounded-lg px-2.5 py-1 text-[11px] font-black tracking-wide text-emerald-400 hover:text-emerald-300 transition active:scale-95";
+        btnUnder.className = "ou-btn rounded-lg bg-red-500 px-2.5 md:px-3.5 py-1 text-[11px] md:text-xs font-black tracking-wide text-white transition active:scale-95";
+        btnOver.className = "ou-btn rounded-lg px-2.5 md:px-3.5 py-1 text-[11px] md:text-xs font-black tracking-wide text-emerald-400 hover:text-emerald-300 transition active:scale-95";
 
-        heroCard.className = "hero-gradient-under relative cursor-pointer overflow-hidden rounded-2xl border border-red-500/30 p-4 shadow-lg shadow-red-950/30 transition active:scale-[0.99]";
-        heroTrendLabel.className = "inline-flex items-center gap-1.5 text-xs font-semibold text-red-400";
+        heroCard.className = "hero-gradient-under relative cursor-pointer overflow-hidden rounded-2xl md:rounded-3xl border border-red-500/30 p-4 md:p-7 shadow-lg shadow-red-950/30 transition active:scale-[0.99]";
+        heroTrendLabel.className = "inline-flex items-center gap-1.5 text-xs md:text-sm font-semibold text-red-400";
         heroTrendDot.className = "inline-block h-2 w-2 rounded-full bg-red-400 animate-pulse";
-        heroBadgeBox.className = "mt-3 inline-flex items-center gap-1.5 rounded-full border border-red-400/35 bg-red-500/20 px-3 py-1";
-        heroHitBadge.className = "text-base font-black text-red-300";
-        bestPropsAccent.className = "inline-block h-3.5 w-1 rounded-full bg-red-500";
+        heroBadgeBox.className = "mt-3 md:mt-0 inline-flex items-center gap-1.5 rounded-full border border-red-400/35 bg-red-500/20 px-3 md:px-4 py-1 md:py-1.5";
+        heroHitBadge.className = "text-base md:text-xl font-black text-red-300";
+        bestPropsAccent.className = "inline-block h-3.5 md:h-4 w-1 rounded-full bg-red-500";
       }
     }
 
@@ -629,9 +648,9 @@
       listEl.innerHTML = "";
 
       if (feed.length === 0) {
-        listEl.innerHTML = `<div class="rounded-2xl border border-borderSubtle bg-bgCard p-5 text-center text-xs text-gray-400">No hay jugadores con ese filtro.</div>`;
+        listEl.innerHTML = `<div class="md:col-span-2 rounded-2xl border border-borderSubtle bg-bgCard p-5 text-center text-xs md:text-sm text-gray-400">No hay jugadores con ese filtro.</div>`;
       } else {
-        feed.slice(0, 25).forEach(({ player, metric }) => {
+        feed.slice(0, 26).forEach(({ player, metric }) => {
           const badgeColor = isUnder
             ? (metric.hitRate > 0
                 ? "border-red-500/40 bg-red-500/15 text-red-300"
@@ -650,20 +669,20 @@
           ).join("");
 
           const row = document.createElement("div");
-          row.className = `flex cursor-pointer items-center justify-between rounded-2xl border border-borderSubtle bg-bgCard p-3 transition ${
+          row.className = `flex cursor-pointer items-center justify-between rounded-2xl border border-borderSubtle bg-bgCard p-3 md:p-4 transition ${
             isUnder ? "hover:border-red-500/40" : "hover:border-emerald-500/40"
           } hover:bg-bgElevated/80 active:scale-[0.99]`;
           row.innerHTML = `
-            <div class="flex min-w-0 items-center gap-3">
-              <div class="relative h-11 w-11 shrink-0">
+            <div class="flex min-w-0 items-center gap-3 md:gap-3.5">
+              <div class="relative h-11 w-11 md:h-12 md:w-12 shrink-0">
                 <div class="h-full w-full overflow-hidden rounded-full border border-borderSubtle bg-bgBase">
                   <img src="${getPlayerHeadshot(player.id)}" alt="${player.name}" class="h-full w-full object-cover object-top" onerror="this.style.display='none'" />
                 </div>
-                <img src="${getTeamLogo(player.team)}" alt="${player.team}" class="h-3.5 w-3.5 object-contain" onerror="this.style.display='none'" />
+                <img src="${getTeamLogo(player.team)}" alt="${player.team}" class="h-3.5 w-3.5 md:h-4 md:w-4 object-contain" onerror="this.style.display='none'" />
               </div>
               <div class="min-w-0">
                 <div class="flex items-center gap-1.5">
-                  <p class="truncate text-sm font-bold text-white">${player.name}</p>
+                  <p class="truncate text-sm md:text-[15px] font-bold text-white">${player.name}</p>
                   <span class="shrink-0 rounded bg-bgElevated px-1.5 py-0.5 text-[10px] font-bold text-gray-300">${player.team || ""}</span>
                 </div>
                 <p class="truncate text-xs text-gray-400">
@@ -678,8 +697,8 @@
             </div>
 
             <div class="ml-2 flex shrink-0 items-center gap-2">
-              <div class="rounded-xl border px-2.5 py-1.5 text-right ${badgeColor}">
-                <span class="block text-sm font-black leading-none">${metric.hitRate}%</span>
+              <div class="rounded-xl border px-2.5 md:px-3 py-1.5 text-right ${badgeColor}">
+                <span class="block text-sm md:text-base font-black leading-none">${metric.hitRate}%</span>
                 <span class="text-[9px] font-bold uppercase">${etiquetaModo}</span>
               </div>
               <span class="text-gray-500 text-sm">&rsaquo;</span>
@@ -696,17 +715,17 @@
         const active = state.gameFilter === g.id;
         const card = document.createElement("button");
         card.type = "button";
-        card.className = `shrink-0 rounded-2xl border p-3 text-left transition ${
+        card.className = `shrink-0 rounded-2xl border p-3 md:px-4 md:py-3.5 text-left transition ${
           active
             ? "border-emerald-400 bg-emerald-500/15"
             : "border-borderSubtle bg-bgCard hover:border-gray-600"
         }`;
         card.innerHTML = `
-          <div class="flex items-center justify-between gap-3 text-[10px] font-bold text-gray-400">
+          <div class="flex items-center justify-between gap-3 text-[10px] md:text-[11px] font-bold text-gray-400">
             <span>${g.time || "NBA"}</span>
             <span>OU ${g.total || "--"}</span>
           </div>
-          <div class="mt-2 flex items-center gap-2 text-xs font-extrabold text-white">
+          <div class="mt-2 flex items-center gap-2 text-xs md:text-sm font-extrabold text-white">
             <img src="${getTeamLogo(g.away)}" alt="${g.away}" class="h-5 w-5 object-contain" onerror="this.style.display='none'" />
             <span>${g.away}</span>
             <span class="text-[10px] text-gray-500">@</span>
@@ -784,14 +803,14 @@
       document.querySelectorAll(".detail-stat-btn").forEach(btn => {
         const active = btn.dataset.detailStat === statKey;
         btn.className = active
-          ? `detail-stat-btn shrink-0 rounded-lg ${isUnder ? "bg-red-500 text-white" : "bg-emerald-500 text-bgBase"} px-2.5 py-1.5 font-black`
-          : "detail-stat-btn shrink-0 rounded-lg px-2.5 py-1.5 text-gray-400 hover:text-white";
+          ? `detail-stat-btn shrink-0 rounded-lg ${isUnder ? "bg-red-500 text-white" : "bg-emerald-500 text-bgBase"} px-2.5 md:px-3 py-1.5 font-black`
+          : "detail-stat-btn shrink-0 rounded-lg px-2.5 md:px-3 py-1.5 text-gray-400 hover:text-white";
       });
 
       const m = getMetricsForStat(player, statKey, state.windowSize, activeLine, state.ouMode);
       const hitEl = document.getElementById("hitRateValue");
       hitEl.textContent = `${m.hitRate}%`;
-      hitEl.className = `mt-0.5 text-xl font-black ${
+      hitEl.className = `mt-0.5 text-xl md:text-2xl font-black ${
         isUnder
           ? (m.hitRate > 0 ? "text-red-400" : "text-gray-400")
           : (m.hitRate >= 50 ? "text-emerald-400" : "text-gray-400")
@@ -810,7 +829,7 @@
       const lastOutcome = outcomes[outcomes.length - 1];
       const streakEl = document.getElementById("streakValue");
       streakEl.textContent = `${streak} ${lastOutcome ? etiquetaModo : (isUnder ? "Over" : "Under")}`;
-      streakEl.className = `mt-0.5 text-base font-black ${
+      streakEl.className = `mt-0.5 text-base md:text-xl font-black ${
         lastOutcome ? (isUnder ? "text-red-400" : "text-emerald-400") : "text-gray-400"
       }`;
 
@@ -888,7 +907,7 @@
             data: vals,
             backgroundColor: colors,
             borderRadius: 6,
-            maxBarThickness: 28
+            maxBarThickness: 32
           }]
         },
         options: {
@@ -929,14 +948,14 @@
       grid.innerHTML = "";
       const games = DATA.games || [];
       if (!games.length) {
-        grid.innerHTML = `<div class="rounded-2xl border border-borderSubtle bg-bgCard p-4 text-xs text-gray-400">No hay partidos cargados.</div>`;
+        grid.innerHTML = `<div class="md:col-span-2 rounded-2xl border border-borderSubtle bg-bgCard p-4 text-xs text-gray-400">No hay partidos cargados.</div>`;
         return;
       }
 
       games.forEach(g => {
         const count = DATA.players.filter(p => p.gameId === g.id).length;
         const card = document.createElement("div");
-        card.className = "flex cursor-pointer items-center justify-between rounded-2xl border border-borderSubtle bg-bgCard p-4 transition hover:border-emerald-500/40";
+        card.className = "flex cursor-pointer items-center justify-between rounded-2xl border border-borderSubtle bg-bgCard p-4 md:p-5 transition hover:border-emerald-500/40";
         card.innerHTML = `
           <div>
             <div class="flex items-center gap-2 text-base font-extrabold text-white">
@@ -996,7 +1015,6 @@
         }
       }
 
-      // 1) Si juega y tiene menos de 10 minutos -> Naranja ("Limitado")
       const playsUnder10Min =
         (typeof computedAvgMin === "number" && !Number.isNaN(computedAvgMin) && computedAvgMin > 0 && computedAvgMin < 10) ||
         /\b(menos de 10|under 10|minutos limitados|minuto[s]? limitad[oa]|restricci[oó]n de minutos|minute[s]? restriction|poco[s]? minuto[s]?)\b/i.test(text);
@@ -1009,7 +1027,6 @@
         };
       }
 
-      // 2) Si no juega hace 4 días o más -> Rojo ("Baja")
       const inactive4OrMoreDays =
         (typeof inactiveDays === "number" && !Number.isNaN(inactiveDays) && inactiveDays >= 4) ||
         /\b(out|lesion|lesionado|injur|dnp|suspend|suspension|baja|fuera)\b/i.test(text);
@@ -1022,7 +1039,6 @@
         };
       }
 
-      // Si tiene menos de 4 días sin jugar o un promedio numérico menor a 10
       if (typeof computedAvgMin === "number" && !Number.isNaN(computedAvgMin) && computedAvgMin < 10) {
         return {
           label: "Limitado",
@@ -1047,7 +1063,7 @@
 
       listContainer.innerHTML = "";
       if (injuries.length === 0) {
-        listContainer.innerHTML = `<div class="rounded-2xl border border-borderSubtle bg-bgCard p-5 text-center text-xs text-gray-400">No hay bajas reportadas en los equipos de la cartelera.</div>`;
+        listContainer.innerHTML = `<div class="md:col-span-2 rounded-2xl border border-borderSubtle bg-bgCard p-5 text-center text-xs text-gray-400">No hay bajas reportadas en los equipos de la cartelera.</div>`;
         return;
       }
 
@@ -1062,7 +1078,7 @@
 
       grouped.forEach(group => {
         const card = document.createElement("div");
-        card.className = "rounded-2xl border border-borderSubtle bg-bgCard p-3.5";
+        card.className = "rounded-2xl border border-borderSubtle bg-bgCard p-3.5 md:p-4";
 
         const rowsHtml = group.items.map(item => {
           const info = getInjuryBadgeInfo(item);
@@ -1118,6 +1134,13 @@
         if (span) span.className = `text-[10px] ${active ? "font-bold" : "font-semibold"}`;
       });
 
+      document.querySelectorAll(".desktop-nav-btn").forEach(btn => {
+        const active = btn.dataset.navDesktop === tabName;
+        btn.className = active
+          ? "desktop-nav-btn rounded-lg bg-emerald-500/15 px-3.5 py-1.5 text-xs font-bold text-emerald-400 transition"
+          : "desktop-nav-btn rounded-lg px-3.5 py-1.5 text-xs font-semibold text-gray-400 hover:text-white transition";
+      });
+
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
@@ -1133,14 +1156,18 @@
       btn.addEventListener("click", () => switchTab(btn.dataset.nav));
     });
 
+    document.querySelectorAll(".desktop-nav-btn").forEach(btn => {
+      btn.addEventListener("click", () => switchTab(btn.dataset.navDesktop));
+    });
+
     document.querySelectorAll(".win-btn").forEach(btn => {
       btn.addEventListener("click", () => {
         state.windowSize = Number(btn.dataset.window);
         document.querySelectorAll(".win-btn").forEach(b => {
           const active = Number(b.dataset.window) === state.windowSize;
           b.className = active
-            ? "win-btn rounded-lg bg-emerald-500 px-2 py-1 text-bgBase font-bold transition"
-            : "win-btn rounded-lg px-2 py-1 text-gray-400 hover:text-white transition";
+            ? "win-btn rounded-lg bg-emerald-500 px-2 md:px-3 py-1 text-bgBase font-bold transition"
+            : "win-btn rounded-lg px-2 md:px-3 py-1 text-gray-400 hover:text-white transition";
         });
         renderHome();
         renderDetailView();
@@ -1153,8 +1180,8 @@
         document.querySelectorAll(".stat-pill").forEach(p => {
           const active = p.dataset.stat === state.homeStatFilter;
           p.className = active
-            ? "stat-pill shrink-0 rounded-full bg-white px-4 py-1.5 text-xs font-bold text-bgBase transition"
-            : "stat-pill shrink-0 rounded-full border border-borderSubtle bg-bgCard px-4 py-1.5 text-xs font-semibold text-gray-300 hover:border-gray-500 transition";
+            ? "stat-pill shrink-0 rounded-full bg-white px-4 md:px-5 py-1.5 md:py-2 text-xs font-bold text-bgBase transition"
+            : "stat-pill shrink-0 rounded-full border border-borderSubtle bg-bgCard px-4 md:px-5 py-1.5 md:py-2 text-xs font-semibold text-gray-300 hover:border-gray-500 transition";
         });
         const nextFeed = getRankedFeed();
         if (nextFeed.length) {
