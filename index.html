@@ -97,8 +97,6 @@
           <button data-stat="REB" class="stat-pill shrink-0 rounded-full border border-borderSubtle bg-bgCard px-4 md:px-5 py-1.5 md:py-2 text-xs font-semibold text-gray-300 transition">Reb</button>
           <button data-stat="AST" class="stat-pill shrink-0 rounded-full border border-borderSubtle bg-bgCard px-4 md:px-5 py-1.5 md:py-2 text-xs font-semibold text-gray-300 transition">Ast</button>
           <button data-stat="FG3M" class="stat-pill shrink-0 rounded-full border border-borderSubtle bg-bgCard px-4 md:px-5 py-1.5 md:py-2 text-xs font-semibold text-gray-300 transition">3P</button>
-          <button data-stat="FGM" class="stat-pill shrink-0 rounded-full border border-borderSubtle bg-bgCard px-4 md:px-5 py-1.5 md:py-2 text-xs font-semibold text-gray-300 transition">TCA</button>
-          <button data-stat="FGA" class="stat-pill shrink-0 rounded-full border border-borderSubtle bg-bgCard px-4 md:px-5 py-1.5 md:py-2 text-xs font-semibold text-gray-300 transition">TCI</button>
           <button data-stat="PRA" class="stat-pill shrink-0 rounded-full border border-borderSubtle bg-bgCard px-4 md:px-5 py-1.5 md:py-2 text-xs font-semibold text-gray-300 transition">P+R+A</button>
           <button data-stat="PR" class="stat-pill shrink-0 rounded-full border border-borderSubtle bg-bgCard px-4 md:px-5 py-1.5 md:py-2 text-xs font-semibold text-gray-300 transition">Pts+Reb</button>
           <button data-stat="PA" class="stat-pill shrink-0 rounded-full border border-borderSubtle bg-bgCard px-4 md:px-5 py-1.5 md:py-2 text-xs font-semibold text-gray-300 transition">Pts+Ast</button>
@@ -107,6 +105,8 @@
           <button data-stat="STL" class="stat-pill shrink-0 rounded-full border border-borderSubtle bg-bgCard px-4 md:px-5 py-1.5 md:py-2 text-xs font-semibold text-gray-300 transition">Rob</button>
           <button data-stat="BLK" class="stat-pill shrink-0 rounded-full border border-borderSubtle bg-bgCard px-4 md:px-5 py-1.5 md:py-2 text-xs font-semibold text-gray-300 transition">Bloq</button>
           <button data-stat="SB" class="stat-pill shrink-0 rounded-full border border-borderSubtle bg-bgCard px-4 md:px-5 py-1.5 md:py-2 text-xs font-semibold text-gray-300 transition">Rob+Bloq</button>
+          <button data-stat="FGM" class="stat-pill shrink-0 rounded-full border border-borderSubtle bg-bgCard px-4 md:px-5 py-1.5 md:py-2 text-xs font-semibold text-gray-300 transition">TCA</button>
+          <button data-stat="FGA" class="stat-pill shrink-0 rounded-full border border-borderSubtle bg-bgCard px-4 md:px-5 py-1.5 md:py-2 text-xs font-semibold text-gray-300 transition">TCI</button>
         </div>
 
         <button id="scrollStatsRight" type="button" aria-label="Deslizar estadísticas a la derecha"
@@ -239,8 +239,6 @@
           <button data-detail-stat="REB" class="detail-stat-btn shrink-0 rounded-lg px-2.5 md:px-3 py-1.5 text-gray-400">Reb</button>
           <button data-detail-stat="AST" class="detail-stat-btn shrink-0 rounded-lg px-2.5 md:px-3 py-1.5 text-gray-400">Ast</button>
           <button data-detail-stat="FG3M" class="detail-stat-btn shrink-0 rounded-lg px-2.5 md:px-3 py-1.5 text-gray-400">3P</button>
-          <button data-detail-stat="FGM" class="detail-stat-btn shrink-0 rounded-lg px-2.5 md:px-3 py-1.5 text-gray-400">TCA</button>
-          <button data-detail-stat="FGA" class="detail-stat-btn shrink-0 rounded-lg px-2.5 md:px-3 py-1.5 text-gray-400">TCI</button>
           <button data-detail-stat="PRA" class="detail-stat-btn shrink-0 rounded-lg px-2.5 md:px-3 py-1.5 text-gray-400">PRA</button>
           <button data-detail-stat="PR" class="detail-stat-btn shrink-0 rounded-lg px-2.5 md:px-3 py-1.5 text-gray-400">PR</button>
           <button data-detail-stat="PA" class="detail-stat-btn shrink-0 rounded-lg px-2.5 md:px-3 py-1.5 text-gray-400">PA</button>
@@ -249,6 +247,8 @@
           <button data-detail-stat="STL" class="detail-stat-btn shrink-0 rounded-lg px-2.5 md:px-3 py-1.5 text-gray-400">Rob</button>
           <button data-detail-stat="BLK" class="detail-stat-btn shrink-0 rounded-lg px-2.5 md:px-3 py-1.5 text-gray-400">Bloq</button>
           <button data-detail-stat="SB" class="detail-stat-btn shrink-0 rounded-lg px-2.5 md:px-3 py-1.5 text-gray-400">Rob+Bloq</button>
+          <button data-detail-stat="FGM" class="detail-stat-btn shrink-0 rounded-lg px-2.5 md:px-3 py-1.5 text-gray-400">TCA</button>
+          <button data-detail-stat="FGA" class="detail-stat-btn shrink-0 rounded-lg px-2.5 md:px-3 py-1.5 text-gray-400">TCI</button>
         </div>
       </div>
 
@@ -363,8 +363,6 @@
       REB: "Reb",
       AST: "Ast",
       FG3M: "3P",
-      FGM: "TCA",
-      FGA: "TCI",
       PRA: "P+R+A",
       PR: "Pts+Reb",
       PA: "Pts+Ast",
@@ -372,10 +370,17 @@
       TOV: "Pérd",
       STL: "Rob",
       BLK: "Bloq",
-      SB: "Rob+Bloq"
+      SB: "Rob+Bloq",
+      FGM: "TCA",
+      FGA: "TCI"
     };
 
-    const ALL_STAT_KEYS = ["PTS", "REB", "AST", "FG3M", "FGM", "FGA", "PRA", "PR", "PA", "RA", "TOV", "STL", "BLK", "SB"];
+    const STAT_DETAIL_DESC = {
+      FGM: "Tiros de campos (A)",
+      FGA: "Tiros de campos (I)"
+    };
+
+    const ALL_STAT_KEYS = ["PTS", "REB", "AST", "FG3M", "PRA", "PR", "PA", "RA", "TOV", "STL", "BLK", "SB", "FGM", "FGA"];
     const LOW_VOLUME_STATS = new Set(["FG3M", "TOV", "STL", "BLK", "SB"]);
 
     const TEAM_IDS = {
@@ -410,8 +415,6 @@
             REB: { label: "Reb", line: 8.5, values: [9, 7, 10, 8, 9, 11, 6, 8, 9, 8], odds: [{ book: "Bet365", over: "-110", under: "-110" }] },
             AST: { label: "Ast", line: 5.5, values: [6, 5, 7, 4, 6, 5, 7, 5, 6, 6], odds: [{ book: "Bet365", over: "-105", under: "-115" }] },
             FG3M: { label: "3P", line: 3.5, values: [4, 2, 5, 3, 4, 4, 2, 3, 4, 3], odds: [{ book: "Bet365", over: "+102", under: "-122" }] },
-            FGM: { label: "TCA", line: 9.5, values: [10, 8, 11, 8, 10, 12, 9, 10, 11, 9], odds: [{ book: "Bet365", over: "-110", under: "-110" }] },
-            FGA: { label: "TCI", line: 19.5, values: [21, 18, 22, 17, 20, 24, 19, 20, 22, 19], odds: [{ book: "Bet365", over: "-110", under: "-110" }] },
             PRA: { label: "P+R+A", line: 40.5, values: [44, 36, 48, 34, 43, 49, 38, 40, 45, 40], odds: [{ book: "Bet365", over: "-114", under: "-106" }] },
             PR: { label: "Pts+Reb", line: 35.5, values: [38, 31, 41, 30, 37, 44, 31, 35, 39, 34], odds: [{ book: "Bet365", over: "-110", under: "-110" }] },
             PA: { label: "Pts+Ast", line: 32.5, values: [35, 29, 38, 26, 34, 38, 32, 32, 36, 32], odds: [{ book: "Bet365", over: "-110", under: "-110" }] },
@@ -419,7 +422,9 @@
             TOV: { label: "Pérd", line: 2.5, values: [3, 2, 4, 3, 1, 3, 2, 4, 2, 3], odds: [{ book: "Bet365", over: "-110", under: "-110" }] },
             STL: { label: "Rob", line: 0.5, values: [1, 2, 0, 1, 1, 2, 1, 0, 1, 2], odds: [{ book: "Bet365", over: "-115", under: "-105" }] },
             BLK: { label: "Bloq", line: 0.5, values: [1, 0, 1, 1, 0, 2, 1, 1, 0, 1], odds: [{ book: "Bet365", over: "+105", under: "-125" }] },
-            SB: { label: "Rob+Bloq", line: 1.5, values: [2, 2, 1, 2, 1, 4, 2, 1, 1, 3], odds: [{ book: "Bet365", over: "-110", under: "-110" }] }
+            SB: { label: "Rob+Bloq", line: 1.5, values: [2, 2, 1, 2, 1, 4, 2, 1, 1, 3], odds: [{ book: "Bet365", over: "-110", under: "-110" }] },
+            FGM: { label: "TCA", line: 9.5, values: [10, 8, 11, 8, 10, 12, 9, 10, 11, 9], odds: [{ book: "Bet365", over: "-110", under: "-110" }] },
+            FGA: { label: "TCI", line: 19.5, values: [21, 18, 22, 17, 20, 24, 19, 20, 22, 19], odds: [{ book: "Bet365", over: "-110", under: "-110" }] }
           }
         }
       ],
@@ -812,6 +817,7 @@
       const isUnder = state.ouMode === "UNDER";
       const etiquetaModo = isUnder ? "Under" : "Over";
       const prefijoLinea = isUnder ? "Menos de" : "Más de";
+      const statTitulo = STAT_DETAIL_DESC[statKey] || STAT_SHORT[statKey] || statKey;
 
       const detailImg = document.getElementById("detailPlayerImg");
       detailImg.dataset.fallback = "";
@@ -832,7 +838,7 @@
 
       document.getElementById("playerName").textContent = player.name;
       document.getElementById("playerMeta").textContent = `${player.team || ""} · ${player.pos || "NBA"}`;
-      document.getElementById("playerMatchup").textContent = `${player.opponent || "Próximo juego"} · ${statObj.label || STAT_SHORT[statKey] || statKey} (${etiquetaModo})`;
+      document.getElementById("playerMatchup").textContent = `${player.opponent || "Próximo juego"} · ${statTitulo} (${etiquetaModo})`;
       document.getElementById("playerContext").textContent = `${prefijoLinea} ${activeLine} ${STAT_SHORT[statKey] || statKey} · Ventana U${state.windowSize}`;
       document.getElementById("lineInput").value = activeLine;
       document.getElementById("chartWindowBadge").textContent = `U${state.windowSize} · ${etiquetaModo.toUpperCase()}`;
