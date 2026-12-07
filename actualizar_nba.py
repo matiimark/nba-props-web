@@ -77,6 +77,12 @@ ETIQUETAS_STATS = {
     "RA": "Reb+Ast",
 }
 
+CUOTAS_RESPALDO_DEFAULT = [
+    {"book": "Bet365", "over": "1.91", "under": "1.91"},
+    {"book": "Betano", "over": "1.93", "under": "1.89"},
+    {"book": "1xBet", "over": "1.95", "under": "1.87"},
+]
+
 
 def cargar_dotenv(ruta_env=".env"):
     archivo = Path(ruta_env)
@@ -120,33 +126,80 @@ def pedir_json_url(url, headers=None, timeout=15):
         return json.loads(resp.read().decode("utf-8")), resp.headers
 
 
-def obtener_lineas_odds_api():
+def _parsear_numero_header(headers_resp, clave):
+    if not headers_resp:
+        return None
+    valor = headers_resp.get(clave)
+    if valor is None:
+        return None
+    try:
+        return float(str(valor).strip())
+    except (TypeError, ValueError):
+        return None
+
+
+def registrar_uso_creditos(headers_resp, estado_creditos):
+    last_cost = _parsear_numero_header(headers_resp, "x-requests-last")
+    remaining = _parsear_numero_header(headers_resp, "x-requests-remaining")
+
+    if last_cost is not None:
+        estado_creditos["gastados_por_header"] += last_cost
+
+    if remaining is not None:
+        if estado_creditos["inicial"] is None:
+            estado_creditos["inicial"] = remaining
+        estado_creditos["ultimo_restante"] = remaining
+
+
+def formatear_cuota_decimal(val):
+    if val is None or val == "":
+        return "1.91"
+    try:
+        num = float(val)
+        if num > 0:
+            return f"{num:.2f}"
+    except (TypeError, ValueError):
+        pass
+    return str(val)
+
+
+def obtener_datos_odds_api(estado_creditos):
     api_key = (os.environ.get("ODDS_API_KEY") or "").strip()
+    resultado = {
+        "lineas": {},
+        "cuotas": {},
+    }
     if not api_key:
         print("   -> Sin ODDS_API_KEY en .env ni en entorno. Se usará respaldo.")
-        return {}
+        return resultado
 
-    lineas_map = {}
     events_url = f"{ODDS_API_BASE}/sports/{ODDS_API_SPORT}/events?{urllib.parse.urlencode({'apiKey': api_key})}"
 
     try:
         eventos, headers_resp = pedir_json_url(events_url)
-        restantes = headers_resp.get("x-requests-remaining")
+        registrar_uso_creditos(headers_resp, estado_creditos)
+        restantes = estado_creditos["ultimo_restante"]
         if restantes is not None:
-            print(f"   -> Créditos restantes en The Odds API: {restantes}")
+            print(f"   -> Créditos restantes al inicio: {restantes:g}")
     except Exception as e:
         print(f"   -> Aviso: error al consultar eventos en The Odds API ({e}).")
-        return {}
+        return resultado
 
     if not isinstance(eventos, list) or not eventos:
         print("   -> The Odds API no devolvió eventos activos hoy.")
-        return {}
+        return resultado
 
+    print(f"   -> Eventos detectados en The Odds API: {len(eventos)}")
     mercados_str = ",".join(ODDS_API_MARKETS)
+
     for ev in eventos:
         event_id = ev.get("id")
         if not event_id:
             continue
+
+        away_ev = ev.get("away_team", "Away")
+        home_ev = ev.get("home_team", "Home")
+        etiqueta_ev = f"{away_ev} @ {home_ev}"
 
         odds_url = (
             f"{ODDS_API_BASE}/sports/{ODDS_API_SPORT}/events/{event_id}/odds?"
@@ -154,42 +207,90 @@ def obtener_lineas_odds_api():
                 "apiKey": api_key,
                 "regions": ODDS_API_REGIONS,
                 "markets": mercados_str,
-                "oddsFormat": "american",
+                "oddsFormat": "decimal",
             })
         )
 
         try:
-            detalle, _ = pedir_json_url(odds_url)
+            detalle, h_odds = pedir_json_url(odds_url)
+            registrar_uso_creditos(h_odds, estado_creditos)
             time.sleep(0.35)
         except Exception as e:
-            print(f"   -> Aviso en evento {event_id}: {e}")
+            print(f"   -> [Diagnóstico] {etiqueta_ev} ({event_id}): error al pedir /odds -> {e}")
             continue
 
-        for bookmaker in detalle.get("bookmakers", []):
+        bookmakers = detalle.get("bookmakers", [])
+        props_en_evento = 0
+        mercados_vistos = set()
+
+        for bookmaker in bookmakers:
+            book_title = bookmaker.get("title") or bookmaker.get("key") or "Bookmaker"
+            if str(bookmaker.get("key", "")).lower() == "stake":
+                book_title = "Betano"
+
             for market in bookmaker.get("markets", []):
-                stat_key = MAPA_MERCADOS_ODDS_API.get(market.get("key", ""))
+                m_key = market.get("key", "")
+                stat_key = MAPA_MERCADOS_ODDS_API.get(m_key)
                 if stat_key not in STATS_CON_LINEA_REAL:
                     continue
 
+                mercados_vistos.add(stat_key)
+                agrupados = {}
+
                 for outcome in market.get("outcomes", []):
-                    if str(outcome.get("name", "")).lower() != "over":
+                    lado = str(outcome.get("name", "")).lower()
+                    if lado not in ("over", "under"):
                         continue
                     jugador = outcome.get("description") or ""
                     punto = outcome.get("point")
-                    if not jugador or punto is None:
-                        continue
-
+                    precio = outcome.get("price")
                     nombre_norm = normalizar_nombre(jugador)
-                    if not nombre_norm:
+                    if not nombre_norm or punto is None:
                         continue
 
                     try:
-                        lineas_map[(nombre_norm, stat_key)] = float(punto)
+                        punto_float = float(punto)
                     except (TypeError, ValueError):
                         continue
 
-    print(f"   -> Líneas reales descargadas de The Odds API: {len(lineas_map)} props.")
-    return lineas_map
+                    clave = (nombre_norm, stat_key)
+                    if clave not in resultado["lineas"]:
+                        resultado["lineas"][clave] = punto_float
+                        props_en_evento += 1
+
+                    entry = agrupados.setdefault(
+                        (nombre_norm, punto_float),
+                        {"book": book_title, "over": None, "under": None},
+                    )
+                    if lado == "over":
+                        entry["over"] = formatear_cuota_decimal(precio)
+                    elif lado == "under":
+                        entry["under"] = formatear_cuota_decimal(precio)
+
+                for (nombre_norm, punto_float), datos_cuota in agrupados.items():
+                    if datos_cuota["over"] is None and datos_cuota["under"] is None:
+                        continue
+                    clave = (nombre_norm, stat_key)
+                    lista_books = resultado["cuotas"].setdefault(clave, [])
+                    if len(lista_books) < 4:
+                        lista_books.append({
+                            "book": datos_cuota["book"],
+                            "point": punto_float,
+                            "over": datos_cuota["over"] or "1.91",
+                            "under": datos_cuota["under"] or "1.91",
+                        })
+
+        mercados_txt = ", ".join(sorted(mercados_vistos)) if mercados_vistos else "ninguno"
+        print(
+            f"   -> [Diagnóstico] {etiqueta_ev}: {len(bookmakers)} casas, "
+            f"{props_en_evento} líneas cargadas, mercados: [{mercados_txt}]"
+        )
+
+    print(
+        f"   -> Total líneas reales descargadas de The Odds API: {len(resultado['lineas'])} props "
+        f"y {len(resultado['cuotas'])} bloques de cuotas decimales."
+    )
+    return resultado
 
 
 def obtener_lineas_prizepicks():
@@ -247,12 +348,31 @@ def obtener_lineas_prizepicks():
     return lineas_map
 
 
-def obtener_lineas_reales_del_dia():
-    lineas = obtener_lineas_odds_api()
-    if lineas:
-        return lineas
+def obtener_datos_reales_del_dia(estado_creditos):
+    datos_odds = obtener_datos_odds_api(estado_creditos)
+    if datos_odds["lineas"]:
+        return datos_odds
     print("   -> Usando respaldo de PrizePicks...")
-    return obtener_lineas_prizepicks()
+    return {
+        "lineas": obtener_lineas_prizepicks(),
+        "cuotas": {},
+    }
+
+
+def resumen_creditos_ejecucion(estado_creditos):
+    inicial = estado_creditos.get("inicial")
+    ultimo = estado_creditos.get("ultimo_restante")
+    gastados_header = estado_creditos.get("gastados_por_header", 0.0)
+
+    if inicial is not None and ultimo is not None:
+        gastados_diff = max(0.0, inicial - ultimo)
+        gastados = gastados_header if gastados_header > 0 else gastados_diff
+        return f"Créditos gastados en esta ejecución: {gastados:g} (restantes: {ultimo:g})"
+
+    if gastados_header > 0:
+        return f"Créditos gastados en esta ejecución: {gastados_header:g}"
+
+    return "Créditos gastados en esta ejecución: 0 (sin consultas cobradas a The Odds API)"
 
 
 def obtener_equipos_dict():
@@ -278,6 +398,21 @@ def obtener_linea_final(lineas_map, nombre_jugador, stat_key, valores_recientes)
             return lineas_map[clave], True
 
     return calcular_linea_base(valores_recientes), False
+
+
+def obtener_cuotas_finales(cuotas_map, nombre_jugador, stat_key):
+    clave = (normalizar_nombre(nombre_jugador), stat_key)
+    reales = cuotas_map.get(clave)
+    if reales:
+        return [
+            {
+                "book": item["book"],
+                "over": formatear_cuota_decimal(item.get("over")),
+                "under": formatear_cuota_decimal(item.get("under")),
+            }
+            for item in reales[:3]
+        ]
+    return [dict(item) for item in CUOTAS_RESPALDO_DEFAULT]
 
 
 def parsear_minutos(val):
@@ -360,26 +495,29 @@ def parsear_tabla(endpoint_obj, index=0):
     return [dict(zip(headers, row)) for row in result_set["rowSet"]]
 
 
-def construir_bloque_stat(etiqueta, linea, valores, def_rank=15):
+def construir_bloque_stat(etiqueta, linea, valores, odds_list=None, def_rank=15):
     return {
         "label": etiqueta,
         "line": linea,
         "values": valores,
         "defRank": def_rank,
         "defAllowed": "Promedio NBA",
-        "odds": [
-            {"book": "Bet365", "over": "-110", "under": "-110"},
-            {"book": "Stake", "over": "-108", "under": "-112"},
-            {"book": "1xBet", "over": "-105", "under": "-115"},
-        ],
+        "odds": odds_list if odds_list else [dict(item) for item in CUOTAS_RESPALDO_DEFAULT],
     }
 
 
 def main():
     cargar_dotenv(".env")
+    estado_creditos = {
+        "inicial": None,
+        "ultimo_restante": None,
+        "gastados_por_header": 0.0,
+    }
 
-    print("0. Descargando líneas reales NBA del día...")
-    lineas_reales = obtener_lineas_reales_del_dia()
+    print("0. Descargando líneas y cuotas reales NBA del día...")
+    datos_reales = obtener_datos_reales_del_dia(estado_creditos)
+    lineas_reales = datos_reales["lineas"]
+    cuotas_reales = datos_reales["cuotas"]
 
     print("1. Buscando partidos NBA de hoy...")
     equipos_map = obtener_equipos_dict()
@@ -398,6 +536,7 @@ def main():
     players_out = []
     injuries_out = []
     total_lineas_reales_usadas = 0
+    jugadores_sin_linea_real = []
 
     for g in games_raw:
         home_info = g.get("homeTeam", {})
@@ -518,6 +657,7 @@ def main():
                     opps_list.append(rival_abrev)
 
                 stats_obj = {}
+                reales_en_jugador = 0
                 for key, label in ETIQUETAS_STATS.items():
                     vals = series[key]
                     linea, es_real = obtener_linea_final(
@@ -525,7 +665,12 @@ def main():
                     )
                     if es_real:
                         total_lineas_reales_usadas += 1
-                    stats_obj[key] = construir_bloque_stat(label, linea, vals)
+                        reales_en_jugador += 1
+                    odds_jugador = obtener_cuotas_finales(cuotas_reales, nombre, key)
+                    stats_obj[key] = construir_bloque_stat(label, linea, vals, odds_jugador)
+
+                if reales_en_jugador == 0:
+                    jugadores_sin_linea_real.append(f"{nombre} ({team_info['abbreviation']})")
 
                 rival_label = f"{'vs' if es_local else '@'} {rival_info['abbreviation']}"
 
@@ -556,6 +701,11 @@ def main():
         f"\n¡Listo! Se guardaron {len(games_out)} partidos, {len(players_out)} jugadores, "
         f"{len(injuries_out)} bajas y {total_lineas_reales_usadas} líneas reales en nba_props_data.json"
     )
+    if jugadores_sin_linea_real:
+        muestra_sin = ", ".join(jugadores_sin_linea_real[:12])
+        extra = f" (+{len(jugadores_sin_linea_real) - 12} más)" if len(jugadores_sin_linea_real) > 12 else ""
+        print(f"   -> [Diagnóstico] Jugadores sin línea real (usaron base): {muestra_sin}{extra}")
+    print(resumen_creditos_ejecucion(estado_creditos))
 
 
 if __name__ == "__main__":
