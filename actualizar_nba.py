@@ -1,8 +1,11 @@
 ﻿import json
+import os
 import time
 import unicodedata
+import urllib.parse
 import urllib.request
 from datetime import datetime
+from pathlib import Path
 from nba_api.stats.endpoints import scoreboardv3, playergamelog, commonteamroster
 from nba_api.stats.static import teams
 
@@ -18,20 +21,43 @@ MAX_DIAS_SIN_JUGAR = 6
 MIN_MINUTOS_ULTIMOS_3 = 10.0
 MIN_MINUTOS_ULTIMO_JUEGO = 5.0
 
+# Solo estas estadísticas consultan líneas reales
+STATS_CON_LINEA_REAL = {"PTS", "REB", "AST", "FG3M", "PA", "PRA", "RA", "TOV"}
+
+ODDS_API_BASE = "https://api.the-odds-api.com/v4"
+ODDS_API_SPORT = "basketball_nba"
+ODDS_API_REGIONS = "us"
+ODDS_API_MARKETS = [
+    "player_points",
+    "player_rebounds",
+    "player_assists",
+    "player_threes",
+    "player_points_assists",
+    "player_points_rebounds_assists",
+    "player_rebounds_assists",
+    "player_turnovers",
+]
+
+MAPA_MERCADOS_ODDS_API = {
+    "player_points": "PTS",
+    "player_rebounds": "REB",
+    "player_assists": "AST",
+    "player_threes": "FG3M",
+    "player_points_assists": "PA",
+    "player_points_rebounds_assists": "PRA",
+    "player_rebounds_assists": "RA",
+    "player_turnovers": "TOV",
+}
+
 MAPA_STATS_PP = {
     "Points": "PTS",
     "Rebounds": "REB",
     "Assists": "AST",
     "3-PT Made": "FG3M",
-    "Field Goals Made": "FGM",
-    "Field Goals Attempted": "FGA",
-    "Turnovers": "TOV",
-    "Steals": "STL",
-    "Blocked Shots": "BLK",
-    "Pts+Rebs+Asts": "PRA",
-    "Pts+Rebs": "PR",
     "Pts+Asts": "PA",
+    "Pts+Rebs+Asts": "PRA",
     "Rebs+Asts": "RA",
+    "Turnovers": "TOV",
 }
 
 ETIQUETAS_STATS = {
@@ -52,6 +78,24 @@ ETIQUETAS_STATS = {
 }
 
 
+def cargar_dotenv(ruta_env=".env"):
+    archivo = Path(ruta_env)
+    if not archivo.exists():
+        return
+    try:
+        for linea in archivo.read_text(encoding="utf-8").splitlines():
+            limpia = linea.strip()
+            if not limpia or limpia.startswith("#") or "=" not in limpia:
+                continue
+            clave, valor = limpia.split("=", 1)
+            clave = clave.strip()
+            valor = valor.strip().strip('"').strip("'")
+            if clave and clave not in os.environ:
+                os.environ[clave] = valor
+    except Exception as e:
+        print(f"   -> Aviso al leer {ruta_env}: {e}")
+
+
 def normalizar_nombre(nombre):
     if not nombre:
         return ""
@@ -64,20 +108,100 @@ def normalizar_nombre(nombre):
     return " ".join(texto.split())
 
 
+def pedir_json_url(url, headers=None, timeout=15):
+    req_headers = {
+        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+        "Accept": "application/json",
+    }
+    if headers:
+        req_headers.update(headers)
+    req = urllib.request.Request(url, headers=req_headers)
+    with urllib.request.urlopen(req, timeout=timeout) as resp:
+        return json.loads(resp.read().decode("utf-8")), resp.headers
+
+
+def obtener_lineas_odds_api():
+    api_key = (os.environ.get("ODDS_API_KEY") or "").strip()
+    if not api_key:
+        print("   -> Sin ODDS_API_KEY en .env ni en entorno. Se usará respaldo.")
+        return {}
+
+    lineas_map = {}
+    events_url = f"{ODDS_API_BASE}/sports/{ODDS_API_SPORT}/events?{urllib.parse.urlencode({'apiKey': api_key})}"
+
+    try:
+        eventos, headers_resp = pedir_json_url(events_url)
+        restantes = headers_resp.get("x-requests-remaining")
+        if restantes is not None:
+            print(f"   -> Créditos restantes en The Odds API: {restantes}")
+    except Exception as e:
+        print(f"   -> Aviso: error al consultar eventos en The Odds API ({e}).")
+        return {}
+
+    if not isinstance(eventos, list) or not eventos:
+        print("   -> The Odds API no devolvió eventos activos hoy.")
+        return {}
+
+    mercados_str = ",".join(ODDS_API_MARKETS)
+    for ev in eventos:
+        event_id = ev.get("id")
+        if not event_id:
+            continue
+
+        odds_url = (
+            f"{ODDS_API_BASE}/sports/{ODDS_API_SPORT}/events/{event_id}/odds?"
+            + urllib.parse.urlencode({
+                "apiKey": api_key,
+                "regions": ODDS_API_REGIONS,
+                "markets": mercados_str,
+                "oddsFormat": "american",
+            })
+        )
+
+        try:
+            detalle, _ = pedir_json_url(odds_url)
+            time.sleep(0.35)
+        except Exception as e:
+            print(f"   -> Aviso en evento {event_id}: {e}")
+            continue
+
+        for bookmaker in detalle.get("bookmakers", []):
+            for market in bookmaker.get("markets", []):
+                stat_key = MAPA_MERCADOS_ODDS_API.get(market.get("key", ""))
+                if stat_key not in STATS_CON_LINEA_REAL:
+                    continue
+
+                for outcome in market.get("outcomes", []):
+                    if str(outcome.get("name", "")).lower() != "over":
+                        continue
+                    jugador = outcome.get("description") or ""
+                    punto = outcome.get("point")
+                    if not jugador or punto is None:
+                        continue
+
+                    nombre_norm = normalizar_nombre(jugador)
+                    if not nombre_norm:
+                        continue
+
+                    try:
+                        lineas_map[(nombre_norm, stat_key)] = float(punto)
+                    except (TypeError, ValueError):
+                        continue
+
+    print(f"   -> Líneas reales descargadas de The Odds API: {len(lineas_map)} props.")
+    return lineas_map
+
+
 def obtener_lineas_prizepicks():
     url = "https://api.prizepicks.com/projections?league_id=7&per_page=1000&single_stat=true"
     headers = {
-        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
-        "Accept": "application/json",
         "Referer": "https://app.prizepicks.com/",
         "Origin": "https://app.prizepicks.com",
     }
     lineas_map = {}
 
     try:
-        req = urllib.request.Request(url, headers=headers)
-        with urllib.request.urlopen(req, timeout=15) as resp:
-            payload = json.loads(resp.read().decode("utf-8"))
+        payload, _ = pedir_json_url(url, headers=headers)
 
         jugadores_id = {}
         for item in payload.get("included", []):
@@ -94,7 +218,7 @@ def obtener_lineas_prizepicks():
 
             stat_raw = attrs.get("stat_type", "")
             stat_key = MAPA_STATS_PP.get(stat_raw)
-            if not stat_key:
+            if stat_key not in STATS_CON_LINEA_REAL:
                 continue
 
             line_score = attrs.get("line_score")
@@ -116,11 +240,19 @@ def obtener_lineas_prizepicks():
             except (TypeError, ValueError):
                 continue
 
-        print(f"   -> Líneas reales descargadas: {len(lineas_map)} props activos de NBA.")
+        print(f"   -> Líneas de respaldo (PrizePicks): {len(lineas_map)} props.")
     except Exception as e:
-        print(f"   -> Aviso: no se pudieron descargar líneas externas ({e}). Se usará cálculo base.")
+        print(f"   -> Aviso: no se pudieron descargar líneas de PrizePicks ({e}).")
 
     return lineas_map
+
+
+def obtener_lineas_reales_del_dia():
+    lineas = obtener_lineas_odds_api()
+    if lineas:
+        return lineas
+    print("   -> Usando respaldo de PrizePicks...")
+    return obtener_lineas_prizepicks()
 
 
 def obtener_equipos_dict():
@@ -139,16 +271,11 @@ def calcular_linea_base(valores):
     return max(0.5, float(linea))
 
 
-def obtener_linea_final(lineas_map, nombre_jugador, stat_key, valores_recientes, series=None):
-    clave = (normalizar_nombre(nombre_jugador), stat_key)
-    if clave in lineas_map:
-        return lineas_map[clave], True
-
-    if stat_key == "SB" and series:
-        clave_stl = (normalizar_nombre(nombre_jugador), "STL")
-        clave_blk = (normalizar_nombre(nombre_jugador), "BLK")
-        if clave_stl in lineas_map and clave_blk in lineas_map:
-            return round(lineas_map[clave_stl] + lineas_map[clave_blk], 1), True
+def obtener_linea_final(lineas_map, nombre_jugador, stat_key, valores_recientes):
+    if stat_key in STATS_CON_LINEA_REAL:
+        clave = (normalizar_nombre(nombre_jugador), stat_key)
+        if clave in lineas_map:
+            return lineas_map[clave], True
 
     return calcular_linea_base(valores_recientes), False
 
@@ -249,8 +376,10 @@ def construir_bloque_stat(etiqueta, linea, valores, def_rank=15):
 
 
 def main():
+    cargar_dotenv(".env")
+
     print("0. Descargando líneas reales NBA del día...")
-    lineas_reales = obtener_lineas_prizepicks()
+    lineas_reales = obtener_lineas_reales_del_dia()
 
     print("1. Buscando partidos NBA de hoy...")
     equipos_map = obtener_equipos_dict()
@@ -392,7 +521,7 @@ def main():
                 for key, label in ETIQUETAS_STATS.items():
                     vals = series[key]
                     linea, es_real = obtener_linea_final(
-                        lineas_reales, nombre, key, list(reversed(vals)), series
+                        lineas_reales, nombre, key, list(reversed(vals))
                     )
                     if es_real:
                         total_lineas_reales_usadas += 1

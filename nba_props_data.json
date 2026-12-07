@@ -1,5 +1,5 @@
 {
-  "updatedAt": "07/12/2026 10:59",
+  "updatedAt": "07/12/2026 11:48",
   "games": [
     {
       "id": "MIA-IND",
@@ -98,7 +98,7 @@
       "stats": {
         "PTS": {
           "label": "Pts",
-          "line": 16.5,
+          "line": 17.5,
           "values": [
             18,
             22,
@@ -143,7 +143,7 @@
         },
         "REB": {
           "label": "Reb",
-          "line": 2.5,
+          "line": 3.5,
           "values": [
             2,
             1,
@@ -548,7 +548,7 @@
         },
         "PRA": {
           "label": "P+R+A",
-          "line": 28.5,
+          "line": 27.5,
           "values": [
             25,
             33,
@@ -638,7 +638,7 @@
         },
         "PA": {
           "label": "Pts+Ast",
-          "line": 26.5,
+          "line": 23.5,
           "values": [
             23,
             32,
@@ -683,7 +683,7 @@
         },
         "RA": {
           "label": "Reb+Ast",
-          "line": 11.5,
+          "line": 12.5,
           "values": [
             7,
             11,
@@ -2009,7 +2009,7 @@
       "stats": {
         "PTS": {
           "label": "Pts",
-          "line": 29.5,
+          "line": 32.5,
           "values": [
             35,
             36,
@@ -2054,7 +2054,7 @@
         },
         "REB": {
           "label": "Reb",
-          "line": 12.5,
+          "line": 14.5,
           "values": [
             6,
             12,
@@ -2099,7 +2099,7 @@
         },
         "AST": {
           "label": "Ast",
-          "line": 4.5,
+          "line": 6.5,
           "values": [
             1,
             5,
@@ -2459,7 +2459,7 @@
         },
         "PRA": {
           "label": "P+R+A",
-          "line": 46.5,
+          "line": 48.5,
           "values": [
             42,
             53,
@@ -2549,7 +2549,7 @@
         },
         "PA": {
           "label": "Pts+Ast",
-          "line": 33.5,
+          "line": 35.5,
           "values": [
             36,
             41,
@@ -2594,7 +2594,7 @@
         },
         "RA": {
           "label": "Reb+Ast",
-          "line": 17.5,
+          "line": 19.5,
           "values": [
             7,
             17,
@@ -2690,7 +2690,7 @@
       "stats": {
         "PTS": {
           "label": "Pts",
-          "line": 10.5,
+          "line": 12.5,
           "values": [
             2,
             7,
@@ -2733,7 +2733,7 @@
         },
         "REB": {
           "label": "Reb",
-          "line": 2.5,
+          "line": 3.5,
           "values": [
             3,
             2,
@@ -2776,7 +2776,7 @@
         },
         "AST": {
           "label": "Ast",
-          "line": 2.5,
+          "line": 3.5,
           "values": [
             4,
             1,
@@ -3120,7 +3120,7 @@
         },
         "PRA": {
           "label": "P+R+A",
-          "line": 16.5,
+          "line": 17.5,
           "values": [
             9,
             10,
@@ -3249,7 +3249,7 @@
         },
         "RA": {
           "label": "Reb+Ast",
-          "line": 5.5,
+          "line": 6.5,
           "values": [
             7,
             3,
@@ -3347,7 +3347,7 @@
       "stats": {
         "PTS": {
           "label": "Pts",
-          "line": 14.5,
+          "line": 19.5,
           "values": [
             10,
             6,
@@ -3392,7 +3392,7 @@
         },
         "REB": {
           "label": "Reb",
-          "line": 1.5,
+          "line": 2.5,
           "values": [
             1,
             2,
@@ -3437,7 +3437,7 @@
         },
         "AST": {
           "label": "Ast",
-          "line": 2.5,
+          "line": 1.5,
           "values": [
             0,
             2,
@@ -3482,7 +3482,7 @@
         },
         "FG3M": {
           "label": "3P",
-          "line": 3.5,
+          "line": 4.5,
           "values": [
             3,
             2,
@@ -3797,7 +3797,7 @@
         },
         "PRA": {
           "label": "P+R+A",
-          "line": 19.5,
+          "line": 21.5,
           "values": [
             11,
             10,
@@ -3887,7 +3887,7 @@
         },
         "PA": {
           "label": "Pts+Ast",
-          "line": 17.5,
+          "line": 18.5,
           "values": [
             10,
             8,
@@ -3932,7 +3932,7 @@
         },
         "RA": {
           "label": "Reb+Ast",
-          "line": 4.5,
+          "line": 5.5,
           "values": [
             1,
             4,
@@ -4032,7 +4032,7 @@
       "stats": {
         "PTS": {
           "label": "Pts",
-          "line": 20.5,
+          "line": 24.5,
           "values": [
             4,
             20,
@@ -4077,7 +4077,7 @@
         },
         "REB": {
           "label": "Reb",
-          "line": 8.5,
+          "line": 11.5,
           "values": [
             6,
             8,
@@ -4167,7 +4167,7 @@
         },
         "FG3M": {
           "label": "3P",
-          "line": 0.5,
+          "line": 1.5,
           "values": [
             0,
             2,
@@ -4482,7 +4482,7 @@
         },
         "PRA": {
           "label": "P+R+A",
-          "line": 33.5,
+          "line": 35.5,
           "values": [
             13,
             32,
@@ -4617,7 +4617,7 @@
         },
         "RA": {
           "label": "Reb+Ast",
-          "line": 12.5,
+          "line": 14.5,
           "values": [
             9,
             12,
@@ -6057,7 +6057,7 @@
       "stats": {
         "PTS": {
           "label": "Pts",
-          "line": 19.5,
+          "line": 17.5,
           "values": [
             23,
             18,
@@ -6357,7 +6357,7 @@
         },
         "PRA": {
           "label": "P+R+A",
-          "line": 32.5,
+          "line": 26.5,
           "values": [
             37,
             31,
@@ -6417,7 +6417,7 @@
         },
         "PA": {
           "label": "Pts+Ast",
-          "line": 28.5,
+          "line": 21.5,
           "values": [
             35,
             25,
@@ -6447,7 +6447,7 @@
         },
         "RA": {
           "label": "Reb+Ast",
-          "line": 12.5,
+          "line": 10.5,
           "values": [
             14,
             13,
@@ -6530,7 +6530,7 @@
       "stats": {
         "PTS": {
           "label": "Pts",
-          "line": 9.5,
+          "line": 11.5,
           "values": [
             20,
             13,
@@ -6574,7 +6574,7 @@
         },
         "REB": {
           "label": "Reb",
-          "line": 2.5,
+          "line": 4.5,
           "values": [
             3,
             5,
@@ -6662,7 +6662,7 @@
         },
         "FG3M": {
           "label": "3P",
-          "line": 0.5,
+          "line": 1.5,
           "values": [
             4,
             0,
@@ -7197,7 +7197,7 @@
       "stats": {
         "PTS": {
           "label": "Pts",
-          "line": 11.5,
+          "line": 18.5,
           "values": [
             18,
             16,
@@ -7240,7 +7240,7 @@
         },
         "REB": {
           "label": "Reb",
-          "line": 2.5,
+          "line": 3.5,
           "values": [
             2,
             2,
@@ -7326,7 +7326,7 @@
         },
         "FG3M": {
           "label": "3P",
-          "line": 1.5,
+          "line": 2.5,
           "values": [
             0,
             1,
@@ -7627,7 +7627,7 @@
         },
         "PRA": {
           "label": "P+R+A",
-          "line": 22.5,
+          "line": 26.5,
           "values": [
             29,
             23,
@@ -7713,7 +7713,7 @@
         },
         "PA": {
           "label": "Pts+Ast",
-          "line": 19.5,
+          "line": 22.5,
           "values": [
             27,
             21,
@@ -7756,7 +7756,7 @@
         },
         "RA": {
           "label": "Reb+Ast",
-          "line": 10.5,
+          "line": 9.5,
           "values": [
             11,
             7,
@@ -8997,7 +8997,7 @@
         },
         "REB": {
           "label": "Reb",
-          "line": 3.5,
+          "line": 4.5,
           "values": [
             2,
             2,
@@ -9042,7 +9042,7 @@
         },
         "AST": {
           "label": "Ast",
-          "line": 0.5,
+          "line": 1.5,
           "values": [
             3,
             2,
@@ -9402,7 +9402,7 @@
         },
         "PRA": {
           "label": "P+R+A",
-          "line": 20.5,
+          "line": 19.5,
           "values": [
             9,
             7,
@@ -9492,7 +9492,7 @@
         },
         "PA": {
           "label": "Pts+Ast",
-          "line": 16.5,
+          "line": 13.5,
           "values": [
             7,
             5,
@@ -9537,7 +9537,7 @@
         },
         "RA": {
           "label": "Reb+Ast",
-          "line": 4.5,
+          "line": 6.5,
           "values": [
             5,
             4,
@@ -10989,7 +10989,7 @@
       "stats": {
         "PTS": {
           "label": "Pts",
-          "line": 8.5,
+          "line": 15.5,
           "values": [
             9,
             13,
@@ -11033,7 +11033,7 @@
         },
         "REB": {
           "label": "Reb",
-          "line": 4.5,
+          "line": 5.5,
           "values": [
             4,
             1,
@@ -11077,7 +11077,7 @@
         },
         "AST": {
           "label": "Ast",
-          "line": 2.5,
+          "line": 1.5,
           "values": [
             1,
             2,
@@ -11121,7 +11121,7 @@
         },
         "FG3M": {
           "label": "3P",
-          "line": 0.5,
+          "line": 2.5,
           "values": [
             1,
             2,
@@ -11429,7 +11429,7 @@
         },
         "PRA": {
           "label": "P+R+A",
-          "line": 16.5,
+          "line": 20.5,
           "values": [
             14,
             16,
@@ -11517,7 +11517,7 @@
         },
         "PA": {
           "label": "Pts+Ast",
-          "line": 11.5,
+          "line": 15.5,
           "values": [
             10,
             15,
@@ -11561,7 +11561,7 @@
         },
         "RA": {
           "label": "Reb+Ast",
-          "line": 6.5,
+          "line": 7.5,
           "values": [
             5,
             3,
@@ -12976,7 +12976,7 @@
       "stats": {
         "PTS": {
           "label": "Pts",
-          "line": 10.5,
+          "line": 15.5,
           "values": [
             16,
             9,
@@ -13018,7 +13018,7 @@
         },
         "REB": {
           "label": "Reb",
-          "line": 10.5,
+          "line": 12.5,
           "values": [
             15,
             11,
@@ -13396,7 +13396,7 @@
         },
         "PRA": {
           "label": "P+R+A",
-          "line": 22.5,
+          "line": 27.5,
           "values": [
             31,
             22,
@@ -13480,7 +13480,7 @@
         },
         "PA": {
           "label": "Pts+Ast",
-          "line": 12.5,
+          "line": 14.5,
           "values": [
             16,
             11,
@@ -13522,7 +13522,7 @@
         },
         "RA": {
           "label": "Reb+Ast",
-          "line": 12.5,
+          "line": 13.5,
           "values": [
             15,
             13,
@@ -13619,7 +13619,7 @@
       "stats": {
         "PTS": {
           "label": "Pts",
-          "line": 22.5,
+          "line": 27.5,
           "values": [
             23,
             21,
@@ -13664,7 +13664,7 @@
         },
         "REB": {
           "label": "Reb",
-          "line": 4.5,
+          "line": 7.5,
           "values": [
             3,
             7,
@@ -13709,7 +13709,7 @@
         },
         "AST": {
           "label": "Ast",
-          "line": 2.5,
+          "line": 3.5,
           "values": [
             3,
             6,
@@ -13754,7 +13754,7 @@
         },
         "FG3M": {
           "label": "3P",
-          "line": 1.5,
+          "line": 2.5,
           "values": [
             3,
             3,
@@ -14069,7 +14069,7 @@
         },
         "PRA": {
           "label": "P+R+A",
-          "line": 29.5,
+          "line": 35.5,
           "values": [
             29,
             34,
@@ -14159,7 +14159,7 @@
         },
         "PA": {
           "label": "Pts+Ast",
-          "line": 25.5,
+          "line": 27.5,
           "values": [
             26,
             27,
@@ -14204,7 +14204,7 @@
         },
         "RA": {
           "label": "Reb+Ast",
-          "line": 7.5,
+          "line": 10.5,
           "values": [
             6,
             13,
@@ -14304,7 +14304,7 @@
       "stats": {
         "PTS": {
           "label": "Pts",
-          "line": 18.5,
+          "line": 19.5,
           "values": [
             20,
             17,
@@ -14349,7 +14349,7 @@
         },
         "REB": {
           "label": "Reb",
-          "line": 7.5,
+          "line": 8.5,
           "values": [
             11,
             6,
@@ -14754,7 +14754,7 @@
         },
         "PRA": {
           "label": "P+R+A",
-          "line": 29.5,
+          "line": 28.5,
           "values": [
             38,
             25,
@@ -14844,7 +14844,7 @@
         },
         "PA": {
           "label": "Pts+Ast",
-          "line": 21.5,
+          "line": 19.5,
           "values": [
             27,
             19,
@@ -14963,7 +14963,7 @@
       "stats": {
         "PTS": {
           "label": "Pts",
-          "line": 8.5,
+          "line": 6.5,
           "values": [
             11,
             11,
@@ -14995,7 +14995,7 @@
         },
         "REB": {
           "label": "Reb",
-          "line": 2.5,
+          "line": 3.5,
           "values": [
             2,
             2,
@@ -15283,7 +15283,7 @@
         },
         "PRA": {
           "label": "P+R+A",
-          "line": 12.5,
+          "line": 11.5,
           "values": [
             14,
             14,
@@ -15452,7 +15452,7 @@
       "stats": {
         "PTS": {
           "label": "Pts",
-          "line": 20.5,
+          "line": 21.5,
           "values": [
             7,
             4,
@@ -15490,7 +15490,7 @@
         },
         "REB": {
           "label": "Reb",
-          "line": 2.5,
+          "line": 3.5,
           "values": [
             0,
             5,
@@ -15832,7 +15832,7 @@
         },
         "PRA": {
           "label": "P+R+A",
-          "line": 27.5,
+          "line": 26.5,
           "values": [
             10,
             11,
@@ -15908,7 +15908,7 @@
         },
         "PA": {
           "label": "Pts+Ast",
-          "line": 24.5,
+          "line": 22.5,
           "values": [
             10,
             6,
@@ -15946,7 +15946,7 @@
         },
         "RA": {
           "label": "Reb+Ast",
-          "line": 6.5,
+          "line": 7.5,
           "values": [
             3,
             7,
@@ -17385,7 +17385,7 @@
       "stats": {
         "PTS": {
           "label": "Pts",
-          "line": 14.5,
+          "line": 15.5,
           "values": [
             21,
             11,
@@ -17508,7 +17508,7 @@
         },
         "FG3M": {
           "label": "3P",
-          "line": 3.5,
+          "line": 2.5,
           "values": [
             5,
             3,
@@ -17795,7 +17795,7 @@
         },
         "PRA": {
           "label": "P+R+A",
-          "line": 21.5,
+          "line": 20.5,
           "values": [
             28,
             16,
@@ -17877,7 +17877,7 @@
         },
         "PA": {
           "label": "Pts+Ast",
-          "line": 18.5,
+          "line": 16.5,
           "values": [
             25,
             14,
@@ -18012,7 +18012,7 @@
       "stats": {
         "PTS": {
           "label": "Pts",
-          "line": 4.5,
+          "line": 5.5,
           "values": [
             4,
             6,
@@ -18056,7 +18056,7 @@
         },
         "REB": {
           "label": "Reb",
-          "line": 5.5,
+          "line": 3.5,
           "values": [
             5,
             7,
@@ -18677,7 +18677,7 @@
       "stats": {
         "PTS": {
           "label": "Pts",
-          "line": 9.5,
+          "line": 11.5,
           "values": [
             17,
             5,
@@ -18761,7 +18761,7 @@
         },
         "AST": {
           "label": "Ast",
-          "line": 2.5,
+          "line": 1.5,
           "values": [
             3,
             1,
@@ -19097,7 +19097,7 @@
         },
         "PRA": {
           "label": "P+R+A",
-          "line": 23.5,
+          "line": 20.5,
           "values": [
             28,
             14,
@@ -19181,7 +19181,7 @@
         },
         "PA": {
           "label": "Pts+Ast",
-          "line": 12.5,
+          "line": 10.5,
           "values": [
             20,
             6,
@@ -19223,7 +19223,7 @@
         },
         "RA": {
           "label": "Reb+Ast",
-          "line": 13.5,
+          "line": 11.5,
           "values": [
             11,
             9,
@@ -19316,7 +19316,7 @@
       "stats": {
         "PTS": {
           "label": "Pts",
-          "line": 16.5,
+          "line": 23.5,
           "values": [
             18,
             6,
@@ -19359,7 +19359,7 @@
         },
         "REB": {
           "label": "Reb",
-          "line": 2.5,
+          "line": 4.5,
           "values": [
             3,
             2,
@@ -19402,7 +19402,7 @@
         },
         "AST": {
           "label": "Ast",
-          "line": 2.5,
+          "line": 3.5,
           "values": [
             1,
             0,
@@ -19445,7 +19445,7 @@
         },
         "FG3M": {
           "label": "3P",
-          "line": 2.5,
+          "line": 3.5,
           "values": [
             3,
             1,
@@ -19746,7 +19746,7 @@
         },
         "PRA": {
           "label": "P+R+A",
-          "line": 22.5,
+          "line": 29.5,
           "values": [
             22,
             8,
@@ -19832,7 +19832,7 @@
         },
         "PA": {
           "label": "Pts+Ast",
-          "line": 19.5,
+          "line": 23.5,
           "values": [
             19,
             6,
@@ -19875,7 +19875,7 @@
         },
         "RA": {
           "label": "Reb+Ast",
-          "line": 5.5,
+          "line": 7.5,
           "values": [
             4,
             2,
@@ -20626,7 +20626,7 @@
       "stats": {
         "PTS": {
           "label": "Pts",
-          "line": 9.5,
+          "line": 6.5,
           "values": [
             5,
             4,
@@ -20716,7 +20716,7 @@
         },
         "AST": {
           "label": "Ast",
-          "line": 5.5,
+          "line": 4.5,
           "values": [
             5,
             0,
@@ -20761,7 +20761,7 @@
         },
         "FG3M": {
           "label": "3P",
-          "line": 1.5,
+          "line": 0.5,
           "values": [
             0,
             0,
@@ -21076,7 +21076,7 @@
         },
         "PRA": {
           "label": "P+R+A",
-          "line": 16.5,
+          "line": 14.5,
           "values": [
             12,
             5,
@@ -21166,7 +21166,7 @@
         },
         "PA": {
           "label": "Pts+Ast",
-          "line": 15.5,
+          "line": 12.5,
           "values": [
             10,
             4,
@@ -21301,7 +21301,7 @@
       "stats": {
         "PTS": {
           "label": "Pts",
-          "line": 28.5,
+          "line": 29.5,
           "values": [
             23,
             28,
@@ -21341,7 +21341,7 @@
         },
         "REB": {
           "label": "Reb",
-          "line": 6.5,
+          "line": 7.5,
           "values": [
             6,
             14,
@@ -21421,7 +21421,7 @@
         },
         "FG3M": {
           "label": "3P",
-          "line": 1.5,
+          "line": 0.5,
           "values": [
             1,
             1,
@@ -21701,7 +21701,7 @@
         },
         "PRA": {
           "label": "P+R+A",
-          "line": 41.5,
+          "line": 38.5,
           "values": [
             34,
             47,
@@ -21781,7 +21781,7 @@
         },
         "PA": {
           "label": "Pts+Ast",
-          "line": 34.5,
+          "line": 30.5,
           "values": [
             28,
             33,
@@ -21821,7 +21821,7 @@
         },
         "RA": {
           "label": "Reb+Ast",
-          "line": 11.5,
+          "line": 12.5,
           "values": [
             11,
             19,
@@ -21912,7 +21912,7 @@
       "stats": {
         "PTS": {
           "label": "Pts",
-          "line": 17.5,
+          "line": 20.5,
           "values": [
             23,
             12,
@@ -21955,7 +21955,7 @@
         },
         "REB": {
           "label": "Reb",
-          "line": 3.5,
+          "line": 4.5,
           "values": [
             4,
             1,
@@ -22342,7 +22342,7 @@
         },
         "PRA": {
           "label": "P+R+A",
-          "line": 29.5,
+          "line": 28.5,
           "values": [
             34,
             19,
@@ -22428,7 +22428,7 @@
         },
         "PA": {
           "label": "Pts+Ast",
-          "line": 25.5,
+          "line": 24.5,
           "values": [
             30,
             18,
@@ -22471,7 +22471,7 @@
         },
         "RA": {
           "label": "Reb+Ast",
-          "line": 11.5,
+          "line": 10.5,
           "values": [
             11,
             7,
@@ -22569,7 +22569,7 @@
       "stats": {
         "PTS": {
           "label": "Pts",
-          "line": 11.5,
+          "line": 13.5,
           "values": [
             7,
             22,
@@ -22614,7 +22614,7 @@
         },
         "REB": {
           "label": "Reb",
-          "line": 3.5,
+          "line": 4.5,
           "values": [
             4,
             4,
@@ -22704,7 +22704,7 @@
         },
         "FG3M": {
           "label": "3P",
-          "line": 1.5,
+          "line": 2.5,
           "values": [
             2,
             5,
@@ -23019,7 +23019,7 @@
         },
         "PRA": {
           "label": "P+R+A",
-          "line": 16.5,
+          "line": 18.5,
           "values": [
             13,
             28,
@@ -23154,7 +23154,7 @@
         },
         "RA": {
           "label": "Reb+Ast",
-          "line": 5.5,
+          "line": 6.5,
           "values": [
             6,
             6,
@@ -23252,7 +23252,7 @@
       "stats": {
         "PTS": {
           "label": "Pts",
-          "line": 10.5,
+          "line": 12.5,
           "values": [
             3,
             6,
@@ -23296,7 +23296,7 @@
         },
         "REB": {
           "label": "Reb",
-          "line": 7.5,
+          "line": 8.5,
           "values": [
             6,
             9,
@@ -23780,7 +23780,7 @@
         },
         "PA": {
           "label": "Pts+Ast",
-          "line": 13.5,
+          "line": 11.5,
           "values": [
             3,
             8,
@@ -23824,7 +23824,7 @@
         },
         "RA": {
           "label": "Reb+Ast",
-          "line": 10.5,
+          "line": 9.5,
           "values": [
             6,
             11,
@@ -24604,7 +24604,7 @@
       "stats": {
         "PTS": {
           "label": "Pts",
-          "line": 9.5,
+          "line": 11.5,
           "values": [
             6,
             8,
@@ -25034,7 +25034,7 @@
         },
         "PRA": {
           "label": "P+R+A",
-          "line": 17.5,
+          "line": 15.5,
           "values": [
             17,
             11,
@@ -26609,7 +26609,7 @@
       "stats": {
         "PTS": {
           "label": "Pts",
-          "line": 12.5,
+          "line": 20.5,
           "values": [
             6,
             8,
@@ -26651,7 +26651,7 @@
         },
         "REB": {
           "label": "Reb",
-          "line": 1.5,
+          "line": 3.5,
           "values": [
             3,
             2,
@@ -26693,7 +26693,7 @@
         },
         "AST": {
           "label": "Ast",
-          "line": 3.5,
+          "line": 5.5,
           "values": [
             3,
             5,
@@ -27029,7 +27029,7 @@
         },
         "PRA": {
           "label": "P+R+A",
-          "line": 18.5,
+          "line": 25.5,
           "values": [
             12,
             15,
@@ -27113,7 +27113,7 @@
         },
         "PA": {
           "label": "Pts+Ast",
-          "line": 16.5,
+          "line": 21.5,
           "values": [
             9,
             13,
@@ -27155,7 +27155,7 @@
         },
         "RA": {
           "label": "Reb+Ast",
-          "line": 5.5,
+          "line": 7.5,
           "values": [
             6,
             7,
@@ -27929,7 +27929,7 @@
       "stats": {
         "PTS": {
           "label": "Pts",
-          "line": 7.5,
+          "line": 11.5,
           "values": [
             6,
             9,
@@ -27970,7 +27970,7 @@
         },
         "REB": {
           "label": "Reb",
-          "line": 4.5,
+          "line": 6.5,
           "values": [
             2,
             6,
@@ -28339,7 +28339,7 @@
         },
         "PRA": {
           "label": "P+R+A",
-          "line": 14.5,
+          "line": 17.5,
           "values": [
             9,
             17,
@@ -28548,7 +28548,7 @@
       "stats": {
         "PTS": {
           "label": "Pts",
-          "line": 10.5,
+          "line": 12.5,
           "values": [
             4,
             22,
@@ -28628,7 +28628,7 @@
         },
         "AST": {
           "label": "Ast",
-          "line": 3.5,
+          "line": 2.5,
           "values": [
             2,
             6,
@@ -28668,7 +28668,7 @@
         },
         "FG3M": {
           "label": "3P",
-          "line": 1.5,
+          "line": 2.5,
           "values": [
             0,
             5,
@@ -29028,7 +29028,7 @@
         },
         "PA": {
           "label": "Pts+Ast",
-          "line": 13.5,
+          "line": 12.5,
           "values": [
             6,
             28,
@@ -29624,7 +29624,7 @@
       "stats": {
         "PTS": {
           "label": "Pts",
-          "line": 18.5,
+          "line": 24.5,
           "values": [
             26,
             28,
@@ -29669,7 +29669,7 @@
         },
         "REB": {
           "label": "Reb",
-          "line": 5.5,
+          "line": 8.5,
           "values": [
             7,
             9,
@@ -29714,7 +29714,7 @@
         },
         "AST": {
           "label": "Ast",
-          "line": 2.5,
+          "line": 3.5,
           "values": [
             1,
             1,
@@ -29759,7 +29759,7 @@
         },
         "FG3M": {
           "label": "3P",
-          "line": 2.5,
+          "line": 3.5,
           "values": [
             5,
             4,
@@ -30074,7 +30074,7 @@
         },
         "PRA": {
           "label": "P+R+A",
-          "line": 27.5,
+          "line": 32.5,
           "values": [
             34,
             38,
@@ -30164,7 +30164,7 @@
         },
         "PA": {
           "label": "Pts+Ast",
-          "line": 21.5,
+          "line": 23.5,
           "values": [
             27,
             29,
@@ -30209,7 +30209,7 @@
         },
         "RA": {
           "label": "Reb+Ast",
-          "line": 8.5,
+          "line": 10.5,
           "values": [
             8,
             10,
@@ -30309,7 +30309,7 @@
       "stats": {
         "PTS": {
           "label": "Pts",
-          "line": 10.5,
+          "line": 14.5,
           "values": [
             7,
             11,
@@ -30354,7 +30354,7 @@
         },
         "REB": {
           "label": "Reb",
-          "line": 7.5,
+          "line": 9.5,
           "values": [
             8,
             4,
@@ -30399,7 +30399,7 @@
         },
         "AST": {
           "label": "Ast",
-          "line": 3.5,
+          "line": 5.5,
           "values": [
             1,
             1,
@@ -30759,7 +30759,7 @@
         },
         "PRA": {
           "label": "P+R+A",
-          "line": 22.5,
+          "line": 26.5,
           "values": [
             16,
             16,
@@ -30849,7 +30849,7 @@
         },
         "PA": {
           "label": "Pts+Ast",
-          "line": 14.5,
+          "line": 16.5,
           "values": [
             8,
             12,
@@ -30894,7 +30894,7 @@
         },
         "RA": {
           "label": "Reb+Ast",
-          "line": 11.5,
+          "line": 13.5,
           "values": [
             9,
             5,
@@ -30994,7 +30994,7 @@
       "stats": {
         "PTS": {
           "label": "Pts",
-          "line": 9.5,
+          "line": 10.5,
           "values": [
             4,
             9,
@@ -31039,7 +31039,7 @@
         },
         "REB": {
           "label": "Reb",
-          "line": 3.5,
+          "line": 4.5,
           "values": [
             4,
             5,
@@ -31534,7 +31534,7 @@
         },
         "PA": {
           "label": "Pts+Ast",
-          "line": 11.5,
+          "line": 10.5,
           "values": [
             4,
             10,
@@ -31579,7 +31579,7 @@
         },
         "RA": {
           "label": "Reb+Ast",
-          "line": 5.5,
+          "line": 6.5,
           "values": [
             4,
             6,
@@ -31679,7 +31679,7 @@
       "stats": {
         "PTS": {
           "label": "Pts",
-          "line": 24.5,
+          "line": 27.5,
           "values": [
             23,
             10,
@@ -31724,7 +31724,7 @@
         },
         "REB": {
           "label": "Reb",
-          "line": 5.5,
+          "line": 6.5,
           "values": [
             6,
             7,
@@ -31769,7 +31769,7 @@
         },
         "AST": {
           "label": "Ast",
-          "line": 3.5,
+          "line": 5.5,
           "values": [
             5,
             7,
@@ -32129,7 +32129,7 @@
         },
         "PRA": {
           "label": "P+R+A",
-          "line": 33.5,
+          "line": 35.5,
           "values": [
             34,
             24,
@@ -32264,7 +32264,7 @@
         },
         "RA": {
           "label": "Reb+Ast",
-          "line": 9.5,
+          "line": 11.5,
           "values": [
             11,
             14,
@@ -33049,7 +33049,7 @@
       "stats": {
         "PTS": {
           "label": "Pts",
-          "line": 10.5,
+          "line": 16.5,
           "values": [
             2,
             6,
@@ -33139,7 +33139,7 @@
         },
         "AST": {
           "label": "Ast",
-          "line": 9.5,
+          "line": 10.5,
           "values": [
             6,
             9,
@@ -33184,7 +33184,7 @@
         },
         "FG3M": {
           "label": "3P",
-          "line": 0.5,
+          "line": 1.5,
           "values": [
             0,
             0,
@@ -33499,7 +33499,7 @@
         },
         "PRA": {
           "label": "P+R+A",
-          "line": 28.5,
+          "line": 30.5,
           "values": [
             15,
             19,
@@ -33589,7 +33589,7 @@
         },
         "PA": {
           "label": "Pts+Ast",
-          "line": 20.5,
+          "line": 22.5,
           "values": [
             8,
             15,
@@ -33634,7 +33634,7 @@
         },
         "RA": {
           "label": "Reb+Ast",
-          "line": 17.5,
+          "line": 15.5,
           "values": [
             13,
             13,
@@ -33732,7 +33732,7 @@
       "stats": {
         "PTS": {
           "label": "Pts",
-          "line": 14.5,
+          "line": 18.5,
           "values": [
             0,
             13,
@@ -33820,7 +33820,7 @@
         },
         "AST": {
           "label": "Ast",
-          "line": 2.5,
+          "line": 3.5,
           "values": [
             2,
             2,
@@ -34172,7 +34172,7 @@
         },
         "PRA": {
           "label": "P+R+A",
-          "line": 21.5,
+          "line": 23.5,
           "values": [
             4,
             17,
@@ -34260,7 +34260,7 @@
         },
         "PA": {
           "label": "Pts+Ast",
-          "line": 17.5,
+          "line": 18.5,
           "values": [
             2,
             15,
@@ -34304,7 +34304,7 @@
         },
         "RA": {
           "label": "Reb+Ast",
-          "line": 6.5,
+          "line": 7.5,
           "values": [
             4,
             4,
@@ -34944,7 +34944,7 @@
       "stats": {
         "PTS": {
           "label": "Pts",
-          "line": 19.5,
+          "line": 23.5,
           "values": [
             7,
             21,
@@ -34989,7 +34989,7 @@
         },
         "REB": {
           "label": "Reb",
-          "line": 5.5,
+          "line": 6.5,
           "values": [
             5,
             5,
@@ -35394,7 +35394,7 @@
         },
         "PRA": {
           "label": "P+R+A",
-          "line": 26.5,
+          "line": 28.5,
           "values": [
             15,
             28,
@@ -35484,7 +35484,7 @@
         },
         "PA": {
           "label": "Pts+Ast",
-          "line": 21.5,
+          "line": 22.5,
           "values": [
             10,
             23,
@@ -35529,7 +35529,7 @@
         },
         "RA": {
           "label": "Reb+Ast",
-          "line": 6.5,
+          "line": 7.5,
           "values": [
             8,
             7,
@@ -36198,7 +36198,7 @@
       "stats": {
         "PTS": {
           "label": "Pts",
-          "line": 16.5,
+          "line": 19.5,
           "values": [
             15,
             14,
@@ -36241,7 +36241,7 @@
         },
         "REB": {
           "label": "Reb",
-          "line": 7.5,
+          "line": 9.5,
           "values": [
             8,
             13,
@@ -36628,7 +36628,7 @@
         },
         "PRA": {
           "label": "P+R+A",
-          "line": 27.5,
+          "line": 28.5,
           "values": [
             24,
             28,
@@ -36714,7 +36714,7 @@
         },
         "PA": {
           "label": "Pts+Ast",
-          "line": 19.5,
+          "line": 18.5,
           "values": [
             16,
             15,
@@ -36757,7 +36757,7 @@
         },
         "RA": {
           "label": "Reb+Ast",
-          "line": 10.5,
+          "line": 11.5,
           "values": [
             9,
             14,
@@ -36855,7 +36855,7 @@
       "stats": {
         "PTS": {
           "label": "Pts",
-          "line": 13.5,
+          "line": 16.5,
           "values": [
             11,
             10,
@@ -36900,7 +36900,7 @@
         },
         "REB": {
           "label": "Reb",
-          "line": 2.5,
+          "line": 3.5,
           "values": [
             3,
             2,
@@ -37305,7 +37305,7 @@
         },
         "PRA": {
           "label": "P+R+A",
-          "line": 21.5,
+          "line": 22.5,
           "values": [
             22,
             15,
@@ -37395,7 +37395,7 @@
         },
         "PA": {
           "label": "Pts+Ast",
-          "line": 19.5,
+          "line": 18.5,
           "values": [
             19,
             13,
@@ -37540,7 +37540,7 @@
       "stats": {
         "PTS": {
           "label": "Pts",
-          "line": 8.5,
+          "line": 11.5,
           "values": [
             12,
             0,
@@ -37630,7 +37630,7 @@
         },
         "AST": {
           "label": "Ast",
-          "line": 1.5,
+          "line": 2.5,
           "values": [
             1,
             0,
@@ -37990,7 +37990,7 @@
         },
         "PRA": {
           "label": "P+R+A",
-          "line": 14.5,
+          "line": 15.5,
           "values": [
             16,
             1,
@@ -38213,7 +38213,7 @@
       "stats": {
         "PTS": {
           "label": "Pts",
-          "line": 5.5,
+          "line": 7.5,
           "values": [
             4,
             7,
@@ -39483,7 +39483,7 @@
       "stats": {
         "PTS": {
           "label": "Pts",
-          "line": 17.5,
+          "line": 23.5,
           "values": [
             18,
             26,
@@ -39528,7 +39528,7 @@
         },
         "REB": {
           "label": "Reb",
-          "line": 7.5,
+          "line": 8.5,
           "values": [
             13,
             9,
@@ -39573,7 +39573,7 @@
         },
         "AST": {
           "label": "Ast",
-          "line": 2.5,
+          "line": 4.5,
           "values": [
             6,
             5,
@@ -39933,7 +39933,7 @@
         },
         "PRA": {
           "label": "P+R+A",
-          "line": 27.5,
+          "line": 32.5,
           "values": [
             37,
             40,
@@ -40023,7 +40023,7 @@
         },
         "PA": {
           "label": "Pts+Ast",
-          "line": 20.5,
+          "line": 23.5,
           "values": [
             24,
             31,
@@ -40068,7 +40068,7 @@
         },
         "RA": {
           "label": "Reb+Ast",
-          "line": 10.5,
+          "line": 11.5,
           "values": [
             19,
             14,
@@ -40166,7 +40166,7 @@
       "stats": {
         "PTS": {
           "label": "Pts",
-          "line": 15.5,
+          "line": 18.5,
           "values": [
             18,
             18,
@@ -40210,7 +40210,7 @@
         },
         "REB": {
           "label": "Reb",
-          "line": 3.5,
+          "line": 5.5,
           "values": [
             2,
             7,
@@ -40254,7 +40254,7 @@
         },
         "AST": {
           "label": "Ast",
-          "line": 2.5,
+          "line": 4.5,
           "values": [
             3,
             5,
@@ -40606,7 +40606,7 @@
         },
         "PRA": {
           "label": "P+R+A",
-          "line": 23.5,
+          "line": 26.5,
           "values": [
             23,
             30,
@@ -40738,7 +40738,7 @@
         },
         "RA": {
           "label": "Reb+Ast",
-          "line": 6.5,
+          "line": 9.5,
           "values": [
             5,
             12,
@@ -41522,7 +41522,7 @@
       "stats": {
         "PTS": {
           "label": "Pts",
-          "line": 9.5,
+          "line": 11.5,
           "values": [
             10,
             25,
@@ -41567,7 +41567,7 @@
         },
         "REB": {
           "label": "Reb",
-          "line": 3.5,
+          "line": 4.5,
           "values": [
             1,
             5,
@@ -41612,7 +41612,7 @@
         },
         "AST": {
           "label": "Ast",
-          "line": 4.5,
+          "line": 3.5,
           "values": [
             0,
             5,
@@ -41657,7 +41657,7 @@
         },
         "FG3M": {
           "label": "3P",
-          "line": 2.5,
+          "line": 1.5,
           "values": [
             2,
             4,
@@ -42062,7 +42062,7 @@
         },
         "PA": {
           "label": "Pts+Ast",
-          "line": 13.5,
+          "line": 12.5,
           "values": [
             10,
             30,
@@ -42792,7 +42792,7 @@
       "stats": {
         "PTS": {
           "label": "Pts",
-          "line": 8.5,
+          "line": 9.5,
           "values": [
             12,
             5,
@@ -43222,7 +43222,7 @@
         },
         "PRA": {
           "label": "P+R+A",
-          "line": 14.5,
+          "line": 15.5,
           "values": [
             17,
             11,
@@ -43445,7 +43445,7 @@
       "stats": {
         "PTS": {
           "label": "Pts",
-          "line": 2.5,
+          "line": 5.5,
           "values": [
             0,
             3,
@@ -43488,7 +43488,7 @@
         },
         "REB": {
           "label": "Reb",
-          "line": 3.5,
+          "line": 4.5,
           "values": [
             4,
             5,
@@ -43574,7 +43574,7 @@
         },
         "FG3M": {
           "label": "3P",
-          "line": 0.5,
+          "line": 1.5,
           "values": [
             0,
             1,
@@ -43875,7 +43875,7 @@
         },
         "PRA": {
           "label": "P+R+A",
-          "line": 9.5,
+          "line": 12.5,
           "values": [
             6,
             8,
@@ -44098,7 +44098,7 @@
       "stats": {
         "PTS": {
           "label": "Pts",
-          "line": 4.5,
+          "line": 6.5,
           "values": [
             2,
             5,
@@ -44141,7 +44141,7 @@
         },
         "REB": {
           "label": "Reb",
-          "line": 3.5,
+          "line": 5.5,
           "values": [
             4,
             5,
@@ -44184,7 +44184,7 @@
         },
         "AST": {
           "label": "Ast",
-          "line": 3.5,
+          "line": 7.5,
           "values": [
             8,
             6,
@@ -44528,7 +44528,7 @@
         },
         "PRA": {
           "label": "P+R+A",
-          "line": 12.5,
+          "line": 17.5,
           "values": [
             14,
             16,
@@ -44614,7 +44614,7 @@
         },
         "PA": {
           "label": "Pts+Ast",
-          "line": 8.5,
+          "line": 11.5,
           "values": [
             10,
             11,
@@ -44657,7 +44657,7 @@
         },
         "RA": {
           "label": "Reb+Ast",
-          "line": 7.5,
+          "line": 11.5,
           "values": [
             12,
             11,
@@ -44753,7 +44753,7 @@
       "stats": {
         "PTS": {
           "label": "Pts",
-          "line": 10.5,
+          "line": 13.5,
           "values": [
             10,
             0,
@@ -44797,7 +44797,7 @@
         },
         "REB": {
           "label": "Reb",
-          "line": 6.5,
+          "line": 9.5,
           "values": [
             7,
             1,
@@ -44841,7 +44841,7 @@
         },
         "AST": {
           "label": "Ast",
-          "line": 0.5,
+          "line": 1.5,
           "values": [
             0,
             0,
@@ -45193,7 +45193,7 @@
         },
         "PRA": {
           "label": "P+R+A",
-          "line": 18.5,
+          "line": 20.5,
           "values": [
             17,
             1,
@@ -46109,7 +46109,7 @@
       "stats": {
         "PTS": {
           "label": "Pts",
-          "line": 16.5,
+          "line": 19.5,
           "values": [
             11,
             22,
@@ -46154,7 +46154,7 @@
         },
         "REB": {
           "label": "Reb",
-          "line": 4.5,
+          "line": 5.5,
           "values": [
             4,
             8,
@@ -46244,7 +46244,7 @@
         },
         "FG3M": {
           "label": "3P",
-          "line": 0.5,
+          "line": 1.5,
           "values": [
             1,
             3,
@@ -46649,7 +46649,7 @@
         },
         "PA": {
           "label": "Pts+Ast",
-          "line": 23.5,
+          "line": 22.5,
           "values": [
             14,
             35,
@@ -46694,7 +46694,7 @@
         },
         "RA": {
           "label": "Reb+Ast",
-          "line": 11.5,
+          "line": 10.5,
           "values": [
             7,
             21,
@@ -46794,7 +46794,7 @@
       "stats": {
         "PTS": {
           "label": "Pts",
-          "line": 23.5,
+          "line": 24.5,
           "values": [
             22,
             23,
@@ -46839,7 +46839,7 @@
         },
         "REB": {
           "label": "Reb",
-          "line": 5.5,
+          "line": 6.5,
           "values": [
             3,
             5,
@@ -47244,7 +47244,7 @@
         },
         "PRA": {
           "label": "P+R+A",
-          "line": 33.5,
+          "line": 31.5,
           "values": [
             28,
             30,
@@ -47334,7 +47334,7 @@
         },
         "PA": {
           "label": "Pts+Ast",
-          "line": 26.5,
+          "line": 24.5,
           "values": [
             25,
             25,
@@ -49849,7 +49849,7 @@
       "stats": {
         "PTS": {
           "label": "Pts",
-          "line": 3.5,
+          "line": 7.5,
           "values": [
             13,
             6,
@@ -49885,7 +49885,7 @@
         },
         "REB": {
           "label": "Reb",
-          "line": 8.5,
+          "line": 7.5,
           "values": [
             14,
             1,
@@ -50453,7 +50453,7 @@
         },
         "REB": {
           "label": "Reb",
-          "line": 8.5,
+          "line": 7.5,
           "values": [
             12,
             2,
@@ -50498,7 +50498,7 @@
         },
         "AST": {
           "label": "Ast",
-          "line": 1.5,
+          "line": 2.5,
           "values": [
             1,
             3,
@@ -50858,7 +50858,7 @@
         },
         "PRA": {
           "label": "P+R+A",
-          "line": 22.5,
+          "line": 18.5,
           "values": [
             24,
             14,
@@ -50948,7 +50948,7 @@
         },
         "PA": {
           "label": "Pts+Ast",
-          "line": 13.5,
+          "line": 12.5,
           "values": [
             12,
             12,
@@ -50993,7 +50993,7 @@
         },
         "RA": {
           "label": "Reb+Ast",
-          "line": 9.5,
+          "line": 8.5,
           "values": [
             13,
             5,
@@ -51081,7 +51081,7 @@
       "stats": {
         "PTS": {
           "label": "Pts",
-          "line": 18.5,
+          "line": 20.5,
           "values": [
             11,
             9,
@@ -51120,7 +51120,7 @@
         },
         "REB": {
           "label": "Reb",
-          "line": 4.5,
+          "line": 5.5,
           "values": [
             4,
             6,
@@ -51159,7 +51159,7 @@
         },
         "AST": {
           "label": "Ast",
-          "line": 2.5,
+          "line": 3.5,
           "values": [
             1,
             3,
@@ -51198,7 +51198,7 @@
         },
         "FG3M": {
           "label": "3P",
-          "line": 2.5,
+          "line": 3.5,
           "values": [
             2,
             1,
@@ -51549,7 +51549,7 @@
         },
         "PA": {
           "label": "Pts+Ast",
-          "line": 21.5,
+          "line": 20.5,
           "values": [
             12,
             12,
@@ -51588,7 +51588,7 @@
         },
         "RA": {
           "label": "Reb+Ast",
-          "line": 7.5,
+          "line": 8.5,
           "values": [
             5,
             9,
