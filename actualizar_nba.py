@@ -23,6 +23,8 @@ MAPA_STATS_PP = {
     "Rebounds": "REB",
     "Assists": "AST",
     "3-PT Made": "FG3M",
+    "Field Goals Made": "FGM",
+    "Field Goals Attempted": "FGA",
     "Turnovers": "TOV",
     "Steals": "STL",
     "Blocked Shots": "BLK",
@@ -30,6 +32,23 @@ MAPA_STATS_PP = {
     "Pts+Rebs": "PR",
     "Pts+Asts": "PA",
     "Rebs+Asts": "RA",
+}
+
+ETIQUETAS_STATS = {
+    "PTS": "Pts",
+    "REB": "Reb",
+    "AST": "Ast",
+    "FG3M": "3P",
+    "FGM": "TCA",
+    "FGA": "TCI",
+    "TOV": "Pérd",
+    "STL": "Rob",
+    "BLK": "Bloq",
+    "SB": "Rob+Bloq",
+    "PRA": "P+R+A",
+    "PR": "Pts+Reb",
+    "PA": "Pts+Ast",
+    "RA": "Reb+Ast",
 }
 
 
@@ -120,10 +139,17 @@ def calcular_linea_base(valores):
     return max(0.5, float(linea))
 
 
-def obtener_linea_final(lineas_map, nombre_jugador, stat_key, valores_recientes):
+def obtener_linea_final(lineas_map, nombre_jugador, stat_key, valores_recientes, series=None):
     clave = (normalizar_nombre(nombre_jugador), stat_key)
     if clave in lineas_map:
         return lineas_map[clave], True
+
+    if stat_key == "SB" and series:
+        clave_stl = (normalizar_nombre(nombre_jugador), "STL")
+        clave_blk = (normalizar_nombre(nombre_jugador), "BLK")
+        if clave_stl in lineas_map and clave_blk in lineas_map:
+            return round(lineas_map[clave_stl] + lineas_map[clave_blk], 1), True
+
     return calcular_linea_base(valores_recientes), False
 
 
@@ -325,7 +351,8 @@ def main():
 
                 series = {
                     "PTS": [], "REB": [], "AST": [], "FG3M": [],
-                    "TOV": [], "STL": [], "BLK": [],
+                    "FGM": [], "FGA": [],
+                    "TOV": [], "STL": [], "BLK": [], "SB": [],
                     "PRA": [], "PR": [], "PA": [], "RA": []
                 }
                 dates_list, opps_list = [], []
@@ -335,6 +362,8 @@ def main():
                     reb = int(row.get("REB", 0) or 0)
                     ast = int(row.get("AST", 0) or 0)
                     fg3 = int(row.get("FG3M", 0) or 0)
+                    fgm = int(row.get("FGM", 0) or 0)
+                    fga = int(row.get("FGA", 0) or 0)
                     tov = int(row.get("TOV", 0) or 0)
                     stl = int(row.get("STL", 0) or 0)
                     blk = int(row.get("BLK", 0) or 0)
@@ -343,9 +372,12 @@ def main():
                     series["REB"].append(reb)
                     series["AST"].append(ast)
                     series["FG3M"].append(fg3)
+                    series["FGM"].append(fgm)
+                    series["FGA"].append(fga)
                     series["TOV"].append(tov)
                     series["STL"].append(stl)
                     series["BLK"].append(blk)
+                    series["SB"].append(stl + blk)
                     series["PRA"].append(pts + reb + ast)
                     series["PR"].append(pts + reb)
                     series["PA"].append(pts + ast)
@@ -356,25 +388,11 @@ def main():
                     rival_abrev = matchup.split(" ")[-1] if matchup else "RIV"
                     opps_list.append(rival_abrev)
 
-                etiquetas = {
-                    "PTS": "Puntos",
-                    "REB": "Rebotes",
-                    "AST": "Asistencias",
-                    "FG3M": "Triples",
-                    "TOV": "Pérdidas",
-                    "STL": "Robos",
-                    "BLK": "Bloqueos",
-                    "PRA": "Pts + Reb + Ast",
-                    "PR": "Pts + Reb",
-                    "PA": "Pts + Ast",
-                    "RA": "Reb + Ast",
-                }
-
                 stats_obj = {}
-                for key, label in etiquetas.items():
+                for key, label in ETIQUETAS_STATS.items():
                     vals = series[key]
                     linea, es_real = obtener_linea_final(
-                        lineas_reales, nombre, key, list(reversed(vals))
+                        lineas_reales, nombre, key, list(reversed(vals)), series
                     )
                     if es_real:
                         total_lineas_reales_usadas += 1
