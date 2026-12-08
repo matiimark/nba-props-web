@@ -70,6 +70,7 @@
         <nav class="hidden md:flex items-center gap-1 rounded-xl border border-borderSubtle/70 bg-bgCard/80 p-1">
           <button data-nav-desktop="home" class="desktop-nav-btn rounded-lg bg-emerald-500/15 px-3.5 py-1.5 text-xs font-bold text-emerald-400 transition">Inicio</button>
           <button data-nav-desktop="stats" class="desktop-nav-btn rounded-lg px-3.5 py-1.5 text-xs font-semibold text-gray-400 hover:text-white transition">Stats</button>
+          <button data-nav-desktop="combos" class="desktop-nav-btn rounded-lg px-3.5 py-1.5 text-xs font-semibold text-gray-400 hover:text-white transition">Combos</button>
           <button data-nav-desktop="games" class="desktop-nav-btn rounded-lg px-3.5 py-1.5 text-xs font-semibold text-gray-400 hover:text-white transition">Partidos</button>
           <button data-nav-desktop="injuries" class="desktop-nav-btn rounded-lg px-3.5 py-1.5 text-xs font-semibold text-gray-400 hover:text-white transition">Bajas</button>
         </nav>
@@ -134,7 +135,7 @@
         </button>
       </div>
 
-      <!-- TARJETA HERO: TENDENCIA DEL DÍA (COMPACTA EN MÓVIL, BANNER AMPLIO EN PC) -->
+      <!-- TARJETA HERO: TENDENCIA DEL DÍA -->
       <div id="heroCard" class="hero-gradient relative cursor-pointer overflow-hidden rounded-2xl md:rounded-3xl border border-emerald-500/25 p-4 md:p-7 shadow-lg shadow-emerald-950/30 transition active:scale-[0.99]">
         <div class="relative z-10 max-w-[64%] md:max-w-[60%]">
           <div class="flex items-center gap-2">
@@ -336,11 +337,91 @@
       </div>
       <div id="injuriesTeamsList" class="grid grid-cols-1 md:grid-cols-2 gap-3 md:gap-4 items-start"></div>
     </section>
+
+    <!-- VISTA 5: COMBOS (COMBINADA DEL DÍA DE 3 PROPS) -->
+    <section id="view-combos" class="hidden space-y-4 md:space-y-5">
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <span class="inline-block h-4 w-1 rounded-full bg-emerald-400"></span>
+          <div>
+            <h2 class="text-lg md:text-xl font-extrabold text-white">Combinadas</h2>
+            <p class="text-xs md:text-sm text-gray-400">Selección automática con las 3 props de mayor porcentaje</p>
+          </div>
+        </div>
+        <span id="comboWindowChip" class="rounded-xl border border-emerald-500/30 bg-emerald-500/10 px-3 py-1 text-xs font-extrabold text-emerald-300">
+          Ventana U10
+        </span>
+      </div>
+
+      <!-- TARJETA PRINCIPAL: COMBO DEL DÍA -->
+      <div class="relative overflow-hidden rounded-3xl border border-emerald-500/30 bg-gradient-to-b from-[#0d261c] via-bgCard to-bgCard p-4 md:p-6 shadow-xl shadow-emerald-950/25">
+        <!-- Cabecera de la combinada -->
+        <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-borderSubtle/80">
+          <div class="flex items-center gap-2.5">
+            <div class="flex h-10 w-10 items-center justify-center rounded-2xl border border-emerald-400/30 bg-emerald-500/15 text-emerald-300">
+              <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+              </svg>
+            </div>
+            <div>
+              <div class="flex items-center gap-1.5">
+                <span class="inline-block h-2 w-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-400">Combinada de 3 • Top Acierto</span>
+              </div>
+              <h3 class="text-xl md:text-2xl font-black italic tracking-tight text-white">Combo del día</h3>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-2">
+            <div class="rounded-2xl border border-emerald-400/30 bg-emerald-500/15 px-3.5 py-1.5 text-right">
+              <span class="block text-[10px] font-bold uppercase tracking-wider text-emerald-300/80">Prom. Acierto</span>
+              <span id="comboAvgHitRate" class="text-base md:text-lg font-black text-emerald-300">--%</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Lista conectada de las 3 selecciones (formato parlay / combinada) -->
+        <div id="comboLegsList" class="mt-4 space-y-2.5"></div>
+
+        <!-- Pie de la combinada: Cuota estimada + Nivel de Riesgo -->
+        <div class="mt-5 pt-4 border-t border-borderSubtle/80 space-y-3">
+          <div class="flex items-center justify-between rounded-2xl border border-borderSubtle bg-bgBase/85 px-4 py-3">
+            <div>
+              <span class="block text-[11px] font-bold uppercase tracking-wider text-gray-400">Formato</span>
+              <span class="text-xs md:text-sm font-extrabold text-white">Combinada Triple (3 Selecciones)</span>
+            </div>
+            <div class="text-right">
+              <span class="block text-[11px] font-bold uppercase tracking-wider text-gray-400">Cuota Est.</span>
+              <span id="comboTotalOdds" class="font-mono text-base md:text-lg font-black text-emerald-400">@--</span>
+            </div>
+          </div>
+
+          <!-- Indicador de Riesgo -->
+          <div id="comboRiskBox" class="rounded-2xl border border-emerald-500/30 bg-emerald-500/10 p-3.5 md:p-4">
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span id="comboRiskDot" class="inline-block h-2.5 w-2.5 rounded-full bg-emerald-400"></span>
+                <span class="text-xs font-extrabold uppercase tracking-wider text-gray-200">Nivel de riesgo</span>
+              </div>
+              <span id="comboRiskBadge" class="rounded-full border border-emerald-400/40 bg-emerald-500/20 px-3 py-0.5 text-xs font-black text-emerald-300">
+                Riesgo Bajo
+              </span>
+            </div>
+            <div class="mt-2.5 h-2 w-full overflow-hidden rounded-full bg-bgBase">
+              <div id="comboRiskBar" class="h-full rounded-full bg-emerald-400 transition-all duration-300" style="width: 30%"></div>
+            </div>
+            <p id="comboRiskDesc" class="mt-2 text-xs text-gray-300">
+              Calculando probabilidad combinada...
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
 
   <!-- BARRA DE NAVEGACIÓN INFERIOR (SOLO MÓVIL, OCULTA EN PC) -->
   <nav class="md:hidden fixed bottom-0 left-0 right-0 z-40 border-t border-borderSubtle bg-bgBase/95 backdrop-blur-md">
-    <div class="mx-auto grid max-w-2xl grid-cols-4 py-1.5">
+    <div class="mx-auto grid max-w-2xl grid-cols-5 py-1.5">
       <button data-nav="home" class="nav-btn flex flex-col items-center justify-center gap-0.5 py-1 text-emerald-400">
         <svg class="h-5 w-5" fill="currentColor" viewBox="0 0 20 20"><path d="M10.707 2.293a1 1 0 00-1.414 0l-7 7a1 1 0 001.414 1.414L4 10.414V17a1 1 0 001 1h2a1 1 0 001-1v-2a1 1 0 011-1h2a1 1 0 011 1v2a1 1 0 001 1h2a1 1 0 001-1v-6.586l.293.293a1 1 0 001.414-1.414l-7-7z"/></svg>
         <span class="text-[10px] font-bold">Inicio</span>
@@ -349,6 +430,11 @@
       <button data-nav="stats" class="nav-btn flex flex-col items-center justify-center gap-0.5 py-1 text-gray-400">
         <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
         <span class="text-[10px] font-semibold">Stats</span>
+      </button>
+
+      <button data-nav="combos" class="nav-btn flex flex-col items-center justify-center gap-0.5 py-1 text-gray-400">
+        <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/></svg>
+        <span class="text-[10px] font-semibold">Combos</span>
       </button>
 
       <button data-nav="games" class="nav-btn flex flex-col items-center justify-center gap-0.5 py-1 text-gray-400">
@@ -652,6 +738,7 @@
 
       syncOuButtons();
       renderHome();
+      renderCombosTab();
       renderGamesTab();
       renderInjuriesTab();
       renderDetailView();
@@ -1183,6 +1270,187 @@
       });
     }
 
+    function getTopComboLegs(count = 3) {
+      const candidates = [];
+      const seenPlayers = new Set();
+
+      (DATA.players || []).forEach(player => {
+        let bestForPlayer = null;
+        for (const k of ALL_STAT_KEYS) {
+          if (!getStatData(player, k)) continue;
+          for (const modo of ["OVER"]) {
+            const m = getMetricsForStat(player, k, state.windowSize, null, modo);
+            if (!m || m.total === 0 || m.hits <= 0) continue;
+            if (LOW_VOLUME_STATS.has(k) && modo === "OVER" && m.totalMade < 2) continue;
+
+            if (
+              !bestForPlayer ||
+              m.hitRate > bestForPlayer.metric.hitRate ||
+              (m.hitRate === bestForPlayer.metric.hitRate && m.hits > bestForPlayer.metric.hits)
+            ) {
+              bestForPlayer = { player, metric: m };
+            }
+          }
+        }
+        if (bestForPlayer && !seenPlayers.has(player.id)) {
+          seenPlayers.add(player.id);
+          candidates.push(bestForPlayer);
+        }
+      });
+
+      // Priorizar primero las props OVER con 100% de acierto.
+      // Si no hay tres perfectas, completar los lugares restantes
+      // con las mejores OVER disponibles, sin cambiar el resto del sistema.
+      const sortByReliability = (a, b) => {
+        if (b.metric.total !== a.metric.total) return b.metric.total - a.metric.total;
+        if (b.metric.hits !== a.metric.hits) return b.metric.hits - a.metric.hits;
+        return parseFloat(b.metric.avg) - parseFloat(a.metric.avg);
+      };
+
+      const perfectOver = candidates
+        .filter(item => item.metric.hitRate === 100)
+        .sort(sortByReliability);
+
+      const otherOver = candidates
+        .filter(item => item.metric.hitRate < 100)
+        .sort((a, b) => {
+          if (b.metric.hitRate !== a.metric.hitRate) return b.metric.hitRate - a.metric.hitRate;
+          return sortByReliability(a, b);
+        });
+
+      return [...perfectOver, ...otherOver].slice(0, count);
+    }
+
+    function renderCombosTab() {
+      const legsList = document.getElementById("comboLegsList");
+      const windowChip = document.getElementById("comboWindowChip");
+      const avgHitEl = document.getElementById("comboAvgHitRate");
+      const totalOddsEl = document.getElementById("comboTotalOdds");
+      const riskBox = document.getElementById("comboRiskBox");
+      const riskDot = document.getElementById("comboRiskDot");
+      const riskBadge = document.getElementById("comboRiskBadge");
+      const riskBar = document.getElementById("comboRiskBar");
+      const riskDesc = document.getElementById("comboRiskDesc");
+
+      if (!legsList) return;
+      windowChip.textContent = `Ventana U${state.windowSize}`;
+
+      const legs = getTopComboLegs(3);
+      legsList.innerHTML = "";
+
+      if (legs.length === 0) {
+        legsList.innerHTML = `<div class="rounded-2xl border border-borderSubtle bg-bgBase/80 p-5 text-center text-xs text-gray-400">No hay suficientes props disponibles para armar el Combo del día.</div>`;
+        avgHitEl.textContent = "--%";
+        totalOddsEl.textContent = "@--";
+        return;
+      }
+
+      let sumHitRate = 0;
+      let combinedDecimalOdd = 1;
+      let combinedProb = 1;
+
+      legs.forEach(({ player, metric }, idx) => {
+        const isUnder = metric.ouMode === "UNDER";
+        const prefijoLinea = isUnder ? "Menos de" : "Más de";
+        const etiquetaModo = isUnder ? "Under" : "Over";
+        const statObj = getStatData(player, metric.statKey);
+        const refOddObj = statObj?.odds?.[0] || { over: "1.91", under: "1.91" };
+        const legOdd = Number(isUnder ? refOddObj.under : refOddObj.over) || 1.91;
+
+        sumHitRate += metric.hitRate;
+        combinedDecimalOdd *= legOdd;
+        combinedProb *= (metric.hitRate / 100);
+
+        const badgeColor = isUnder
+          ? "border-red-500/40 bg-red-500/15 text-red-300"
+          : "border-emerald-500/40 bg-emerald-500/15 text-emerald-300";
+
+        const activeDotClass = isUnder ? "bg-red-400" : "bg-emerald-400";
+        const inactiveDotClass = isUnder ? "bg-emerald-500/70" : "bg-red-500/80";
+        const dotsHtml = metric.last5.map(ok =>
+          `<span class="inline-block h-2 w-2 rounded-full ${ok ? activeDotClass : inactiveDotClass}"></span>`
+        ).join("");
+
+        const legEl = document.createElement("div");
+        legEl.className = "relative flex cursor-pointer items-center justify-between rounded-2xl border border-borderSubtle bg-bgBase/90 p-3 md:p-4 transition hover:border-emerald-500/45 hover:bg-bgElevated/80 active:scale-[0.99]";
+        legEl.innerHTML = `
+          <div class="flex min-w-0 items-center gap-3 md:gap-3.5">
+            <div class="relative h-12 w-12 md:h-14 md:w-14 shrink-0">
+              <div class="h-full w-full overflow-hidden rounded-full border-2 ${isUnder ? "border-red-500/40" : "border-emerald-500/40"} bg-bgCard">
+                <img src="${getPlayerHeadshot(player.id)}" alt="${player.name}" class="h-full w-full object-cover object-top" onerror="this.style.display='none'" />
+              </div>
+              <span class="absolute -top-1 -left-1 flex h-5 w-5 items-center justify-center rounded-full border border-borderSubtle bg-bgCard text-[10px] font-black text-emerald-400">
+                ${idx + 1}
+              </span>
+              <img src="${getTeamLogo(player.team)}" alt="${player.team}" class="absolute -bottom-0.5 -right-0.5 h-4 w-4 rounded-full bg-bgBase p-0.5 object-contain" onerror="this.style.display='none'" />
+            </div>
+
+            <div class="min-w-0">
+              <div class="flex items-center gap-1.5">
+                <p class="truncate text-sm md:text-base font-extrabold text-white">${player.name}</p>
+                <span class="shrink-0 rounded bg-bgElevated px-1.5 py-0.5 text-[10px] font-bold text-gray-300">${player.team || ""}</span>
+              </div>
+              <p class="truncate text-xs md:text-sm text-gray-300">
+                <span class="font-bold ${isUnder ? "text-red-300" : "text-emerald-300"}">${prefijoLinea} ${metric.line} ${STAT_SHORT[metric.statKey] || metric.statKey}</span>
+                <span class="text-gray-400"> · ${player.opponent || ""} · Prom ${metric.avg}</span>
+              </p>
+              <div class="mt-1 flex items-center gap-1.5">
+                <div class="flex items-center gap-1">${dotsHtml}</div>
+                <span class="text-[10px] font-semibold text-gray-400">${metric.hits}/${metric.total} en U${state.windowSize}</span>
+                <span class="rounded bg-bgElevated px-1.5 py-0.5 font-mono text-[10px] font-bold text-gray-300">@${legOdd.toFixed(2)}</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="ml-2 flex shrink-0 items-center gap-2">
+            <div class="rounded-xl border px-2.5 md:px-3 py-1.5 text-right ${badgeColor}">
+              <span class="block text-sm md:text-base font-black leading-none">${metric.hitRate}%</span>
+              <span class="text-[9px] font-bold uppercase">${etiquetaModo}</span>
+            </div>
+            <span class="text-gray-500 text-sm">&rsaquo;</span>
+          </div>
+        `;
+
+        legEl.onclick = () => {
+          state.ouMode = metric.ouMode;
+          syncOuButtons();
+          openPlayerDetail(player.id, metric.statKey);
+        };
+        legsList.appendChild(legEl);
+      });
+
+      const avgHit = Math.round(sumHitRate / legs.length);
+      const jointHitPct = Math.round(combinedProb * 100);
+      avgHitEl.textContent = `${avgHit}%`;
+      totalOddsEl.textContent = `@${combinedDecimalOdd.toFixed(2)}`;
+
+      if (avgHit >= 85 && jointHitPct >= 60) {
+        riskBox.className = "rounded-2xl border border-emerald-500/35 bg-emerald-500/10 p-3.5 md:p-4";
+        riskDot.className = "inline-block h-2.5 w-2.5 rounded-full bg-emerald-400";
+        riskBadge.className = "rounded-full border border-emerald-400/40 bg-emerald-500/20 px-3 py-0.5 text-xs font-black text-emerald-300";
+        riskBadge.textContent = "Riesgo Bajo";
+        riskBar.className = "h-full rounded-full bg-emerald-400 transition-all duration-300";
+        riskBar.style.width = "28%";
+        riskDesc.textContent = `Tendencia muy sólida: promedio de ${avgHit}% individual y ${jointHitPct}% de probabilidad estadística conjunta en U${state.windowSize}.`;
+      } else if (avgHit >= 70) {
+        riskBox.className = "rounded-2xl border border-amber-500/35 bg-amber-500/10 p-3.5 md:p-4";
+        riskDot.className = "inline-block h-2.5 w-2.5 rounded-full bg-amber-400";
+        riskBadge.className = "rounded-full border border-amber-400/40 bg-amber-500/20 px-3 py-0.5 text-xs font-black text-amber-300";
+        riskBadge.textContent = "Riesgo Moderado";
+        riskBar.className = "h-full rounded-full bg-amber-400 transition-all duration-300";
+        riskBar.style.width = "58%";
+        riskDesc.textContent = `Combinada equilibrada (${avgHit}% promedio individual). Al unir 3 selecciones, cualquier partido atípico puede cortar la racha.`;
+      } else {
+        riskBox.className = "rounded-2xl border border-red-500/35 bg-red-500/10 p-3.5 md:p-4";
+        riskDot.className = "inline-block h-2.5 w-2.5 rounded-full bg-red-400";
+        riskBadge.className = "rounded-full border border-red-400/40 bg-red-500/20 px-3 py-0.5 text-xs font-black text-red-300";
+        riskBadge.textContent = "Riesgo Alto";
+        riskBar.className = "h-full rounded-full bg-red-500 transition-all duration-300";
+        riskBar.style.width = "85%";
+        riskDesc.textContent = `Combinada agresiva (${avgHit}% promedio). Se recomienda stake bajo al combinar 3 líneas.`;
+      }
+    }
+
     function updateSaveButtonLabel(player, statKey, line, modo = state.ouMode) {
       const btn = document.getElementById("savePropBtn");
       const exists = state.saved.some(s => s.playerId === player.id && s.stat === statKey && Number(s.line) === Number(line) && (s.ouMode || "OVER") === modo);
@@ -1191,7 +1459,7 @@
 
     function switchTab(tabName) {
       state.activeTab = tabName;
-      ["home", "stats", "games", "injuries"].forEach(t => {
+      ["home", "stats", "combos", "games", "injuries"].forEach(t => {
         document.getElementById(`view-${t}`).classList.toggle("hidden", t !== tabName);
       });
 
@@ -1240,6 +1508,7 @@
             : "win-btn rounded-lg px-2 md:px-3 py-1 text-gray-400 hover:text-white transition";
         });
         renderHome();
+        renderCombosTab();
         renderDetailView();
       });
     });
@@ -1340,5 +1609,5 @@
       });
     }
   </script>
-\n</body>
+</body>
 </html>
