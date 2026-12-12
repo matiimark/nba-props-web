@@ -341,7 +341,10 @@
             <img id="heroTeamLogo" src="" alt="" class="h-5 w-5 md:h-7 md:w-7 object-contain" onerror="this.style.display='none'" />
             <span id="heroTrendLabel" class="inline-flex items-center gap-1.5 text-xs md:text-sm font-semibold text-emerald-400">
               <span id="heroTrendDot" class="inline-block h-2 w-2 rounded-full bg-emerald-400 animate-pulse"></span>
-              Tendencia del día
+              <span>Tendencia del día</span>
+              <svg id="heroStreakFlame" class="h-3.5 w-3.5 md:h-4 md:w-4 shrink-0 text-[#22c55e] drop-shadow-[0_0_6px_rgba(34,197,94,0.6)]" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12.5 2c.2 2.4-1.2 4.3-2.8 5.8-1.4 1.3-2.2 2.8-2.2 4.7a4.5 4.5 0 009 0c0-1.2-.5-2.3-1.2-3.2 1.8.6 3.7 2.4 3.7 5.2a7 7 0 01-14 0c0-3.1 1.7-5.5 3.6-7.3C10.2 5.6 11.7 3.9 12.5 2z"/>
+              </svg>
             </span>
           </div>
           <h2 id="heroPlayerName" class="mt-1.5 md:mt-2 text-xl md:text-3xl font-extrabold leading-tight text-white">--</h2>
@@ -800,6 +803,27 @@
       UTA: 1610612762, WAS: 1610612764
     };
 
+    const TEAM_NICKNAMES = {
+      ATL: "Hawks", BOS: "Celtics", BKN: "Nets", CHA: "Hornets",
+      CHI: "Bulls", CLE: "Cavaliers", DAL: "Mavericks", DEN: "Nuggets",
+      DET: "Pistons", GSW: "Warriors", HOU: "Rockets", IND: "Pacers",
+      LAC: "Clippers", LAL: "Lakers", MEM: "Grizzlies", MIA: "Heat",
+      MIL: "Bucks", MIN: "Timberwolves", NOP: "Pelicans", NYK: "Knicks",
+      OKC: "Thunder", ORL: "Magic", PHI: "76ers", PHX: "Suns",
+      POR: "Trail Blazers", SAC: "Kings", SAS: "Spurs", TOR: "Raptors",
+      UTA: "Jazz", WAS: "Wizards"
+    };
+
+    function getTeamNickname(code, fullName = "") {
+      const cleanCode = String(code || "").toUpperCase().trim();
+      if (TEAM_NICKNAMES[cleanCode]) return TEAM_NICKNAMES[cleanCode];
+      const cleanFull = String(fullName || "").trim();
+      if (!cleanFull) return cleanCode;
+      if (cleanFull.endsWith("Trail Blazers")) return "Trail Blazers";
+      const parts = cleanFull.split(/\s+/);
+      return parts[parts.length - 1] || cleanCode;
+    }
+
     const FALLBACK_DATA = {
       updatedAt: "Modo respaldo",
       games: [
@@ -1003,6 +1027,8 @@
         heroCard.className = "hero-gradient relative cursor-pointer overflow-hidden rounded-2xl md:rounded-3xl border border-emerald-500/25 p-4 md:p-7 shadow-lg shadow-emerald-950/30 transition active:scale-[0.99]";
         heroTrendLabel.className = "inline-flex items-center gap-1.5 text-xs md:text-sm font-semibold text-emerald-400";
         heroTrendDot.className = "inline-block h-2 w-2 rounded-full bg-emerald-400 animate-pulse";
+        const heroFlameOver = document.getElementById("heroStreakFlame");
+        if (heroFlameOver) heroFlameOver.className = "h-3.5 w-3.5 md:h-4 md:w-4 shrink-0 text-[#22c55e] drop-shadow-[0_0_6px_rgba(34,197,94,0.6)]";
         heroBadgeBox.className = "mt-3 md:mt-0 inline-flex items-center gap-1.5 rounded-full border border-emerald-400/30 bg-emerald-500/20 px-3 md:px-4 py-1 md:py-1.5";
         heroHitBadge.className = "text-base md:text-xl font-black text-emerald-300";
         bestPropsAccent.className = "inline-block h-3.5 md:h-4 w-1 rounded-full bg-emerald-400";
@@ -1013,6 +1039,8 @@
         heroCard.className = "hero-gradient-under relative cursor-pointer overflow-hidden rounded-2xl md:rounded-3xl border border-red-500/30 p-4 md:p-7 shadow-lg shadow-red-950/30 transition active:scale-[0.99]";
         heroTrendLabel.className = "inline-flex items-center gap-1.5 text-xs md:text-sm font-semibold text-red-400";
         heroTrendDot.className = "inline-block h-2 w-2 rounded-full bg-red-400 animate-pulse";
+        const heroFlameUnder = document.getElementById("heroStreakFlame");
+        if (heroFlameUnder) heroFlameUnder.className = "h-3.5 w-3.5 md:h-4 md:w-4 shrink-0 text-[#22c55e] drop-shadow-[0_0_6px_rgba(34,197,94,0.55)]";
         heroBadgeBox.className = "mt-3 md:mt-0 inline-flex items-center gap-1.5 rounded-full border border-red-400/35 bg-red-500/20 px-3 md:px-4 py-1 md:py-1.5";
         heroHitBadge.className = "text-base md:text-xl font-black text-red-300";
         bestPropsAccent.className = "inline-block h-3.5 md:h-4 w-1 rounded-full bg-red-500";
@@ -1184,12 +1212,12 @@
             <span>${g.time || "NBA"}</span>
             <span>OU ${g.total || "--"}</span>
           </div>
-          <div class="mt-2 flex items-center gap-2 text-xs md:text-sm font-extrabold text-white">
-            <img src="${getTeamLogo(g.away)}" alt="${g.away}" class="h-5 w-5 object-contain" onerror="this.style.display='none'" />
-            <span>${g.away}</span>
-            <span class="text-[10px] text-gray-500">@</span>
-            <img src="${getTeamLogo(g.home)}" alt="${g.home}" class="h-5 w-5 object-contain" onerror="this.style.display='none'" />
-            <span>${g.home}</span>
+          <div class="mt-2 flex items-center gap-1.5 text-xs md:text-sm font-extrabold text-white">
+            <img src="${getTeamLogo(g.away)}" alt="${getTeamNickname(g.away, g.awayName)}" class="h-6 w-6 object-contain" onerror="this.style.display='none'" />
+            <span>${getTeamNickname(g.away, g.awayName)}</span>
+            <span class="text-[10px] font-bold text-gray-500">vs</span>
+            <span>${getTeamNickname(g.home, g.homeName)}</span>
+            <img src="${getTeamLogo(g.home)}" alt="${getTeamNickname(g.home, g.homeName)}" class="h-6 w-6 object-contain" onerror="this.style.display='none'" />
           </div>
         `;
         card.onclick = () => {
@@ -1599,20 +1627,18 @@
 
       games.forEach(g => {
         const count = DATA.players.filter(p => p.gameId === g.id).length;
+        const awayNick = getTeamNickname(g.away, g.awayName);
+        const homeNick = getTeamNickname(g.home, g.homeName);
         const card = document.createElement("div");
         card.className = "group flex cursor-pointer items-center justify-between gap-2.5 rounded-2xl border border-borderSubtle bg-bgCard p-3.5 md:p-5 transition hover:border-emerald-500/45 hover:bg-bgElevated/70 active:scale-[0.99]";
         card.innerHTML = `
           <div class="min-w-0 flex-1">
-            <div class="flex flex-wrap items-center gap-1.5 text-sm md:text-base font-extrabold text-white">
-              <div class="flex items-center gap-1.5 min-w-0">
-                <img src="${getTeamLogo(g.away)}" alt="${g.away}" class="h-5 w-5 md:h-6 md:w-6 shrink-0 object-contain" onerror="this.style.display='none'" />
-                <span class="truncate">${g.awayName || g.away}</span>
-              </div>
-              <span class="text-[11px] font-bold text-gray-500">@</span>
-              <div class="flex items-center gap-1.5 min-w-0">
-                <img src="${getTeamLogo(g.home)}" alt="${g.home}" class="h-5 w-5 md:h-6 md:w-6 shrink-0 object-contain" onerror="this.style.display='none'" />
-                <span class="truncate">${g.homeName || g.home}</span>
-              </div>
+            <div class="flex items-center gap-2 sm:gap-2.5 text-sm md:text-base font-extrabold text-white">
+              <img src="${getTeamLogo(g.away)}" alt="${awayNick}" class="h-7 w-7 md:h-8 md:w-8 shrink-0 object-contain" onerror="this.style.display='none'" />
+              <span class="truncate">${awayNick}</span>
+              <span class="text-xs font-bold text-gray-500">vs</span>
+              <span class="truncate">${homeNick}</span>
+              <img src="${getTeamLogo(g.home)}" alt="${homeNick}" class="h-7 w-7 md:h-8 md:w-8 shrink-0 object-contain" onerror="this.style.display='none'" />
             </div>
             <p class="mt-1.5 text-[11px] md:text-xs text-gray-400">${g.time || "Horario por confirmar"} · Total OU: <span class="font-bold text-gray-200">${g.total || "--"}</span></p>
           </div>
