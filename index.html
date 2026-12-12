@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="es" class="dark">
 <head>
   <meta charset="UTF-8" />
@@ -55,6 +55,18 @@
     }
     .hero-gradient-under {
       background: linear-gradient(135deg, #2d0d12 0%, #1d1116 50%, #121824 100%);
+    }
+
+    /* Banner superior estilo imagen para la sección Stats */
+    .stats-hero-banner {
+      background:
+        radial-gradient(circle at 76% 42%, rgba(16, 185, 129, 0.24) 0%, rgba(16, 185, 129, 0.06) 36%, transparent 65%),
+        linear-gradient(95deg, #07130d 0%, #091d14 48%, #050b08 100%);
+    }
+    .stats-hero-banner-under {
+      background:
+        radial-gradient(circle at 76% 42%, rgba(239, 68, 68, 0.22) 0%, rgba(239, 68, 68, 0.06) 36%, transparent 65%),
+        linear-gradient(95deg, #16070a 0%, #220b10 48%, #090506 100%);
     }
 
     /* ============================================================
@@ -194,31 +206,61 @@
     </div>
   </div>
 
-  <!-- HEADER COMPACTO EN MÓVIL / AMPLIO CON NAV EN PC -->
-  <header class="sticky top-0 z-30 border-b border-borderSubtle/80 bg-bgBase/95 backdrop-blur-md">
+  <!-- HEADER COMPACTO EN MÓVIL / AMPLIO CON NAV E ICONOS EN PC (COMO LA FOTO) -->
+  <header class="sticky top-0 z-30 border-b border-borderSubtle/80 bg-[#05080b]/95 backdrop-blur-md">
     <div class="mx-auto flex max-w-2xl md:max-w-6xl items-center justify-between px-4 md:px-6 py-2.5 md:py-3.5">
-      <div class="flex items-center gap-6">
+      <div class="flex items-center gap-6 md:gap-8">
         <button type="button" onclick="switchTab('home')" class="flex items-baseline gap-0.5 text-left">
           <span class="text-lg md:text-2xl font-black italic tracking-tight text-white">Props</span>
           <span class="text-lg md:text-2xl font-black italic tracking-tight text-emerald-400">Line</span>
         </button>
 
-        <!-- Navegación limpia exclusiva para PC -->
-        <nav class="hidden md:flex items-center gap-1 rounded-xl border border-borderSubtle/70 bg-bgCard/80 p-1">
-          <button data-nav-desktop="home" class="desktop-nav-btn rounded-lg bg-emerald-500/15 px-3.5 py-1.5 text-xs font-bold text-emerald-400 transition">Inicio</button>
-          <button data-nav-desktop="stats" class="desktop-nav-btn rounded-lg px-3.5 py-1.5 text-xs font-semibold text-gray-400 hover:text-white transition">Stats</button>
-          <button data-nav-desktop="combos" class="desktop-nav-btn rounded-lg px-3.5 py-1.5 text-xs font-semibold text-gray-400 hover:text-white transition">Combos</button>
-          <button data-nav-desktop="games" class="desktop-nav-btn rounded-lg px-3.5 py-1.5 text-xs font-semibold text-gray-400 hover:text-white transition">Partidos</button>
-          <button data-nav-desktop="injuries" class="desktop-nav-btn rounded-lg px-3.5 py-1.5 text-xs font-semibold text-gray-400 hover:text-white transition">Bajas</button>
+        <!-- Navegación con iconos igual a la foto para PC -->
+        <nav class="hidden md:flex items-center gap-2">
+          <button data-nav-desktop="home" class="desktop-nav-btn inline-flex items-center gap-2 rounded-xl border border-emerald-500/45 bg-emerald-500/15 px-3.5 py-2 text-xs font-bold text-emerald-400 transition">
+            <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 10.5L12 3l9 7.5V20a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1v-9.5z"/>
+            </svg>
+            <span>Inicio</span>
+          </button>
+
+          <button data-nav-desktop="stats" class="desktop-nav-btn inline-flex items-center gap-2 rounded-xl border border-transparent px-3.5 py-2 text-xs font-semibold text-gray-300 hover:text-white transition">
+            <svg class="h-4 w-4" fill="currentColor" viewBox="0 0 20 20">
+              <path d="M2 11a1 1 0 011-1h2a1 1 0 011 1v5a1 1 0 01-1 1H3a1 1 0 01-1-1v-5zm6-4a1 1 0 011-1h2a1 1 0 011 1v9a1 1 0 01-1 1H9a1 1 0 01-1-1V7zm6-3a1 1 0 011-1h2a1 1 0 011 1v12a1 1 0 01-1 1h-2a1 1 0 01-1-1V4z"/>
+            </svg>
+            <span>Stats</span>
+          </button>
+
+          <button data-nav-desktop="combos" class="desktop-nav-btn inline-flex items-center gap-2 rounded-xl border border-transparent px-3.5 py-2 text-xs font-semibold text-gray-300 hover:text-white transition">
+            <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 3l8 4.5-8 4.5-8-4.5L12 3zm0 9l8 4.5-8 4.5-8-4.5"/>
+            </svg>
+            <span>Combos</span>
+          </button>
+
+          <button data-nav-desktop="games" class="desktop-nav-btn inline-flex items-center gap-2 rounded-xl border border-transparent px-3.5 py-2 text-xs font-semibold text-gray-300 hover:text-white transition">
+            <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M8 21h8m-4-4v4m-5-17h10v4a5 5 0 01-10 0V4zM5 6H3a2 2 0 000 4h2m14-4h2a2 2 0 010 4h-2"/>
+            </svg>
+            <span>Partidos</span>
+          </button>
+
+          <button data-nav-desktop="injuries" class="desktop-nav-btn inline-flex items-center gap-2 rounded-xl border border-transparent px-3.5 py-2 text-xs font-semibold text-gray-300 hover:text-white transition">
+            <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 16V8a2 2 0 00-1-1.73l-7-4a2 2 0 00-2 0l-7 4A2 2 0 003 8v8a2 2 0 001 1.73l7 4a2 2 0 002 0l7-4A2 2 0 0021 16z"/>
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3.27 6.96L12 12.01l8.73-5.05M12 22.08V12"/>
+            </svg>
+            <span>Bajas</span>
+          </button>
         </nav>
       </div>
 
       <!-- Selector rápido de Ventana -->
-      <div class="flex items-center rounded-xl border border-borderSubtle bg-bgCard p-0.5 md:p-1 text-[11px] md:text-xs font-bold">
-        <button data-window="5" class="win-btn rounded-lg px-2 md:px-3 py-1 text-gray-400 transition">U5</button>
-        <button data-window="10" class="win-btn rounded-lg bg-emerald-500 px-2 md:px-3 py-1 text-bgBase transition">U10</button>
-        <button data-window="15" class="win-btn rounded-lg px-2 md:px-3 py-1 text-gray-400 transition">U15</button>
-        <button data-window="20" class="win-btn rounded-lg px-2 md:px-3 py-1 text-gray-400 transition">U20</button>
+      <div class="flex items-center rounded-full border border-borderSubtle bg-[#0d1318] p-1 text-[11px] md:text-xs font-bold">
+        <button data-window="5" class="win-btn rounded-full px-2.5 md:px-3 py-1 text-gray-400 transition">U5</button>
+        <button data-window="10" class="win-btn rounded-full bg-emerald-500 px-2.5 md:px-3 py-1 text-bgBase font-extrabold transition">U10</button>
+        <button data-window="15" class="win-btn rounded-full px-2.5 md:px-3 py-1 text-gray-400 transition">U15</button>
+        <button data-window="20" class="win-btn rounded-full px-2.5 md:px-3 py-1 text-gray-400 transition">U20</button>
       </div>
     </div>
   </header>
@@ -335,116 +377,204 @@
       </div>
     </section>
 
-    <!-- VISTA 2: STATS / DETALLE DEL JUGADOR -->
+    <!-- VISTA 2: STATS / DETALLE DEL JUGADOR (ESTILO PANEL DE LA IMAGEN) -->
     <section id="view-stats" class="hidden space-y-4 md:space-y-5">
+      <!-- Barra superior discreta para volver o guardar línea -->
       <div class="flex items-center justify-between">
-        <button onclick="switchTab('home')" class="inline-flex items-center gap-1.5 rounded-xl border border-borderSubtle bg-bgCard px-3 md:px-4 py-1.5 md:py-2 text-xs font-semibold text-gray-200 hover:bg-bgElevated">
+        <button onclick="switchTab('home')" class="inline-flex items-center gap-1.5 rounded-xl border border-borderSubtle/80 bg-[#0b1115] px-3 py-1.5 text-xs font-semibold text-gray-300 hover:border-emerald-500/40 hover:text-white transition">
           &larr; Volver
         </button>
-        <button id="savePropBtn" class="rounded-xl border border-emerald-500/40 bg-emerald-500/15 px-3.5 md:px-4 py-1.5 md:py-2 text-xs font-bold text-emerald-300 transition active:scale-95">
+        <button id="savePropBtn" class="rounded-xl border border-emerald-500/40 bg-emerald-500/15 px-3.5 py-1.5 text-xs font-bold text-emerald-300 transition active:scale-95">
           + Guardar línea
         </button>
       </div>
 
-      <div class="relative overflow-hidden rounded-2xl border border-borderSubtle bg-gradient-to-b from-bgElevated to-bgCard p-4 md:p-6">
-        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3.5 md:gap-6">
-          <div class="flex items-center gap-3.5 md:gap-4">
-            <div class="relative h-16 w-16 md:h-20 md:w-20 shrink-0">
-              <div class="h-full w-full overflow-hidden rounded-full border border-borderSubtle bg-bgBase">
+      <!-- HERO BANNER JUGADOR + LÍNEA PROP ACTIVA + BARRA DE MÉTRICAS -->
+      <div id="statsHeroBanner" class="stats-hero-banner relative overflow-hidden rounded-3xl border border-emerald-500/25 p-4 md:p-6 shadow-xl shadow-black/50">
+        <div class="relative z-10 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+          <!-- Avatar con logo de equipo + Nombre + Meta + Chip de partido -->
+          <div class="flex items-center gap-3.5 md:gap-4 min-w-0">
+            <div class="relative h-16 w-16 md:h-[74px] md:w-[74px] shrink-0">
+              <div class="h-full w-full overflow-hidden rounded-full border-2 border-white/15 bg-[#0c1411] shadow-md">
                 <img id="detailPlayerImg" src="" alt="" class="h-full w-full object-cover object-top" />
               </div>
-              <img id="detailTeamLogo" src="" alt="" class="absolute -bottom-1 -right-1 h-6 w-6 md:h-7 md:w-7 rounded-full border border-borderSubtle bg-bgBase p-0.5 object-contain" onerror="this.style.display='none'" />
+              <img id="detailTeamLogo" src="" alt="" class="absolute -bottom-1 -right-1 h-7 w-7 rounded-full border border-white/20 bg-[#080d0b] p-1 object-contain shadow" onerror="this.style.display='none'" />
             </div>
-            <div class="min-w-0 flex-1">
-              <div class="flex items-center gap-2">
-                <h2 id="playerName" class="truncate text-xl md:text-2xl font-extrabold text-white">--</h2>
-              </div>
-              <p id="playerMeta" class="text-xs md:text-sm font-semibold text-gray-400">--</p>
-              <span id="playerMatchup" class="mt-1 inline-block rounded-md bg-emerald-500/15 px-2.5 py-0.5 text-[11px] md:text-xs font-bold text-emerald-300">--</span>
+
+            <div class="min-w-0">
+              <h2 id="playerName" class="truncate text-2xl md:text-[32px] font-extrabold leading-tight tracking-tight text-white">--</h2>
+              <p id="playerMeta" class="mt-0.5 text-xs md:text-sm font-semibold text-gray-300/90">--</p>
+              <span id="playerMatchup" class="mt-2 inline-flex items-center rounded-lg border border-emerald-400/35 bg-emerald-500/15 px-2.5 py-1 text-xs font-bold text-emerald-300">
+                --
+              </span>
             </div>
           </div>
 
-          <!-- Línea Prop Activa integrada a la derecha en PC -->
-          <div class="flex items-center justify-between md:justify-end gap-4 rounded-xl border border-borderSubtle bg-bgBase/80 px-3 md:px-4 py-2 md:py-2.5">
-            <div>
-              <span class="block text-[10px] font-bold uppercase tracking-wider text-gray-400">Línea Prop Activa</span>
-              <span id="playerContext" class="text-xs md:text-sm text-gray-300">--</span>
+          <!-- Caja Línea Prop Activa (- / 44.5 / +) -->
+          <div id="statsActiveLineBox" class="flex items-center justify-between lg:justify-end gap-4 rounded-2xl border border-emerald-500/20 bg-[#06100b]/85 px-4 py-2.5 backdrop-blur-sm">
+            <div class="min-w-0">
+              <span class="block text-[10px] font-extrabold uppercase tracking-wider text-emerald-300/80">LÍNEA PROP ACTIVA</span>
+              <span id="playerContext" class="block truncate text-xs md:text-sm font-bold text-white">--</span>
             </div>
-            <div class="flex items-center gap-1.5">
-              <button id="lineMinus" class="flex h-8 w-8 items-center justify-center rounded-lg border border-borderSubtle bg-bgElevated text-base font-bold text-white active:bg-gray-700">-</button>
-              <input id="lineInput" type="number" step="0.5" class="w-16 rounded-lg border border-borderSubtle bg-bgCard py-1 text-center text-sm font-black text-emerald-400 outline-none focus:border-emerald-400" />
-              <button id="linePlus" class="flex h-8 w-8 items-center justify-center rounded-lg border border-borderSubtle bg-bgElevated text-base font-bold text-white active:bg-gray-700">+</button>
+
+            <div class="flex items-center gap-1.5 shrink-0">
+              <button id="lineMinus" type="button" aria-label="Disminuir línea"
+                class="flex h-8 w-8 items-center justify-center rounded-lg border border-white/10 bg-[#121c17] text-sm font-bold text-gray-200 hover:border-emerald-400/40 hover:text-white active:scale-95 transition">
+                -
+              </button>
+              <input id="lineInput" type="number" step="0.5"
+                class="w-16 rounded-lg border border-emerald-400/30 bg-[#10b981] py-1 text-center text-sm font-black text-[#04110a] outline-none" />
+              <button id="linePlus" type="button" aria-label="Aumentar línea"
+                class="flex h-8 w-8 items-center justify-center rounded-lg border border-white/10 bg-[#121c17] text-sm font-bold text-gray-200 hover:border-emerald-400/40 hover:text-white active:scale-95 transition">
+                +
+              </button>
             </div>
           </div>
         </div>
 
-        <div class="no-scrollbar scroll-touch mt-3.5 md:mt-4 flex items-center gap-1 md:gap-1.5 rounded-xl border border-borderSubtle bg-bgBase p-1 text-[11px] md:text-xs font-bold">
-          <button data-detail-stat="PTS" class="detail-stat-btn shrink-0 rounded-lg px-2.5 md:px-3 py-1.5 text-gray-400">Pts</button>
-          <button data-detail-stat="REB" class="detail-stat-btn shrink-0 rounded-lg px-2.5 md:px-3 py-1.5 text-gray-400">Reb</button>
-          <button data-detail-stat="AST" class="detail-stat-btn shrink-0 rounded-lg px-2.5 md:px-3 py-1.5 text-gray-400">Ast</button>
-          <button data-detail-stat="FG3M" class="detail-stat-btn shrink-0 rounded-lg px-2.5 md:px-3 py-1.5 text-gray-400">3P</button>
-          <button data-detail-stat="PRA" class="detail-stat-btn shrink-0 rounded-lg px-2.5 md:px-3 py-1.5 text-gray-400">PRA</button>
-          <button data-detail-stat="PR" class="detail-stat-btn shrink-0 rounded-lg px-2.5 md:px-3 py-1.5 text-gray-400">PR</button>
-          <button data-detail-stat="PA" class="detail-stat-btn shrink-0 rounded-lg px-2.5 md:px-3 py-1.5 text-gray-400">PA</button>
-          <button data-detail-stat="RA" class="detail-stat-btn shrink-0 rounded-lg px-2.5 md:px-3 py-1.5 text-gray-400">RA</button>
-          <button data-detail-stat="TOV" class="detail-stat-btn shrink-0 rounded-lg px-2.5 md:px-3 py-1.5 text-gray-400">Pérd</button>
-          <button data-detail-stat="STL" class="detail-stat-btn shrink-0 rounded-lg px-2.5 md:px-3 py-1.5 text-gray-400">Rob</button>
-          <button data-detail-stat="BLK" class="detail-stat-btn shrink-0 rounded-lg px-2.5 md:px-3 py-1.5 text-gray-400">Bloq</button>
-          <button data-detail-stat="SB" class="detail-stat-btn shrink-0 rounded-lg px-2.5 md:px-3 py-1.5 text-gray-400">Rob+Bloq</button>
-          <button data-detail-stat="FGM" class="detail-stat-btn shrink-0 rounded-lg px-2.5 md:px-3 py-1.5 text-gray-400">TCA</button>
-          <button data-detail-stat="FGA" class="detail-stat-btn shrink-0 rounded-lg px-2.5 md:px-3 py-1.5 text-gray-400">TCI</button>
+        <!-- Barra horizontal de stats dentro del banner -->
+        <div class="no-scrollbar scroll-touch relative z-10 mt-4 flex items-center gap-1 md:gap-1.5 rounded-2xl border border-white/10 bg-[#050c08]/90 p-1.5 text-xs font-bold">
+          <button data-detail-stat="PTS" class="detail-stat-btn shrink-0 rounded-xl px-3.5 py-1.5 text-gray-300 transition">Pts</button>
+          <button data-detail-stat="REB" class="detail-stat-btn shrink-0 rounded-xl px-3.5 py-1.5 text-gray-300 transition">Reb</button>
+          <button data-detail-stat="AST" class="detail-stat-btn shrink-0 rounded-xl px-3.5 py-1.5 text-gray-300 transition">Ast</button>
+          <button data-detail-stat="FG3M" class="detail-stat-btn shrink-0 rounded-xl px-3.5 py-1.5 text-gray-300 transition">3P</button>
+          <button data-detail-stat="PRA" class="detail-stat-btn shrink-0 rounded-xl px-3.5 py-1.5 text-gray-300 transition">PRA</button>
+          <button data-detail-stat="PR" class="detail-stat-btn shrink-0 rounded-xl px-3.5 py-1.5 text-gray-300 transition">PR</button>
+          <button data-detail-stat="PA" class="detail-stat-btn shrink-0 rounded-xl px-3.5 py-1.5 text-gray-300 transition">PA</button>
+          <button data-detail-stat="RA" class="detail-stat-btn shrink-0 rounded-xl px-3.5 py-1.5 text-gray-300 transition">RA</button>
+          <button data-detail-stat="TOV" class="detail-stat-btn shrink-0 rounded-xl px-3.5 py-1.5 text-gray-300 transition">Pérd</button>
+          <button data-detail-stat="STL" class="detail-stat-btn shrink-0 rounded-xl px-3.5 py-1.5 text-gray-300 transition">Rob</button>
+          <button data-detail-stat="BLK" class="detail-stat-btn shrink-0 rounded-xl px-3.5 py-1.5 text-gray-300 transition">Bloq</button>
+          <button data-detail-stat="SB" class="detail-stat-btn shrink-0 rounded-xl px-3.5 py-1.5 text-gray-300 transition">Rob+Bloq</button>
+          <button data-detail-stat="FGM" class="detail-stat-btn shrink-0 rounded-xl px-3.5 py-1.5 text-gray-300 transition">TCA</button>
+          <button data-detail-stat="FGA" class="detail-stat-btn shrink-0 rounded-xl px-3.5 py-1.5 text-gray-300 transition">TCI</button>
         </div>
       </div>
 
-      <div class="grid grid-cols-3 gap-2.5 md:gap-4">
-        <div class="rounded-2xl border border-borderSubtle bg-bgCard p-3 md:p-4 text-center">
-          <span class="block text-[10px] md:text-xs font-bold uppercase text-gray-400">Acierto</span>
-          <p id="hitRateValue" class="mt-0.5 text-xl md:text-2xl font-black text-emerald-400">--%</p>
-          <span id="hitRateSub" class="text-[10px] md:text-xs text-gray-400">--</span>
+      <!-- 3 TARJETAS DE RESUMEN: ACIERTO (ANILLO) | PROMEDIO (CURVA) | RACHA (LLAMA) -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-3 md:gap-4">
+        <!-- Tarjeta 1: Acierto -->
+        <div class="flex items-center justify-between rounded-2xl border border-emerald-500/15 bg-[#09120e] px-4 md:px-5 py-3.5 md:py-4">
+          <div>
+            <div class="flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-wider text-gray-400">
+              <svg id="hitCardIcon" class="h-3.5 w-3.5 text-emerald-400" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 17l6-6 4 4 8-8M17 7h4v4"/>
+              </svg>
+              <span>ACIERTO</span>
+            </div>
+            <p id="hitRateValue" class="mt-1 text-2xl md:text-3xl font-black tracking-tight text-white">--%</p>
+            <span id="hitRateSub" class="text-xs font-semibold text-gray-400">--</span>
+          </div>
+
+          <div class="relative flex h-12 w-12 shrink-0 items-center justify-center">
+            <svg class="h-12 w-12 -rotate-90" viewBox="0 0 48 48">
+              <circle cx="24" cy="24" r="18" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="5" />
+              <circle id="hitRingCircle" cx="24" cy="24" r="18" fill="none" stroke="#10b981" stroke-width="5" stroke-linecap="round"
+                stroke-dasharray="113.1" stroke-dashoffset="22.6" />
+            </svg>
+          </div>
         </div>
-        <div class="rounded-2xl border border-borderSubtle bg-bgCard p-3 md:p-4 text-center">
-          <span class="block text-[10px] md:text-xs font-bold uppercase text-gray-400">Promedio</span>
-          <p id="avgValue" class="mt-0.5 text-xl md:text-2xl font-black text-white">--</p>
-          <span id="avgSub" class="text-[10px] md:text-xs text-gray-400">--</span>
+
+        <!-- Tarjeta 2: Promedio -->
+        <div class="flex items-center justify-between rounded-2xl border border-emerald-500/15 bg-[#09120e] px-4 md:px-5 py-3.5 md:py-4">
+          <div>
+            <div class="flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-wider text-gray-400">
+              <svg id="avgCardIcon" class="h-3.5 w-3.5 text-emerald-400" fill="currentColor" viewBox="0 0 20 20">
+                <path d="M2 11a1 1 0 011-1h2a1 1 0 011 1v5a1 1 0 01-1 1H3a1 1 0 01-1-1v-5zm6-4a1 1 0 011-1h2a1 1 0 011 1v9a1 1 0 01-1 1H9a1 1 0 01-1-1V7zm6-3a1 1 0 011-1h2a1 1 0 011 1v12a1 1 0 01-1 1h-2a1 1 0 01-1-1V4z"/>
+              </svg>
+              <span>PROMEDIO</span>
+            </div>
+            <p id="avgValue" class="mt-1 text-2xl md:text-3xl font-black tracking-tight text-white">--</p>
+            <span id="avgSub" class="text-xs font-semibold text-gray-400">Línea: --</span>
+          </div>
+
+          <div class="h-11 w-24 shrink-0">
+            <svg id="avgSparklineSvg" class="h-full w-full overflow-visible" viewBox="0 0 100 44" fill="none">
+              <path id="avgSparklinePath" d="M4 34 L24 28 L44 30 L64 16 L82 18 L96 8" stroke="#10b981" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </div>
         </div>
-        <div class="rounded-2xl border border-borderSubtle bg-bgCard p-3 md:p-4 text-center">
-          <span class="block text-[10px] md:text-xs font-bold uppercase text-gray-400">Racha</span>
-          <p id="streakValue" class="mt-0.5 text-base md:text-xl font-black text-emerald-400">--</p>
-          <span class="text-[10px] md:text-xs text-gray-400">seguidos</span>
+
+        <!-- Tarjeta 3: Racha -->
+        <div class="flex items-center justify-between rounded-2xl border border-emerald-500/15 bg-[#09120e] px-4 md:px-5 py-3.5 md:py-4">
+          <div>
+            <div class="flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-wider text-gray-400">
+              <svg id="streakHeaderIcon" class="h-3.5 w-3.5 text-emerald-400" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z"/>
+              </svg>
+              <span>RACHA</span>
+            </div>
+            <p id="streakValue" class="mt-1 text-2xl md:text-[26px] font-black tracking-tight text-emerald-400">--</p>
+            <span class="text-xs font-semibold text-gray-400">seguidos</span>
+          </div>
+
+          <div id="streakFlameBadge" class="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-emerald-500/10 text-emerald-400">
+            <svg class="h-7 w-7" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M12.5 2c.2 2.4-1.2 4.3-2.8 5.8-1.4 1.3-2.2 2.8-2.2 4.7a4.5 4.5 0 009 0c0-1.2-.5-2.3-1.2-3.2 1.8.6 3.7 2.4 3.7 5.2a7 7 0 01-14 0c0-3.1 1.7-5.5 3.6-7.3C10.2 5.6 11.7 3.9 12.5 2z"/>
+            </svg>
+          </div>
         </div>
       </div>
 
-      <!-- Distribución de 2 columnas en PC para gráfico + cuotas/historial -->
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 md:gap-5">
-        <div class="lg:col-span-7 rounded-2xl border border-borderSubtle bg-bgCard p-4 md:p-5">
-          <div class="mb-2 md:mb-3 flex items-center justify-between">
-            <h3 class="text-xs md:text-sm font-extrabold uppercase tracking-wider text-gray-300">Rendimiento Reciente</h3>
-            <span id="chartWindowBadge" class="rounded bg-bgElevated px-2.5 py-0.5 text-[10px] md:text-xs font-bold text-emerald-400">U10</span>
+      <!-- ZONA INFERIOR: RENDIMIENTO RECIENTE (IZQUIERDA) + CUOTAS & HISTORIAL (DERECHA) -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 md:gap-5 items-start">
+        <!-- Gráfico Rendimiento Reciente -->
+        <div class="lg:col-span-7 rounded-2xl border border-white/10 bg-[#080e0b] p-4 md:p-5">
+          <div class="mb-3 flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <svg id="chartHeaderIcon" class="h-4 w-4 text-emerald-400" fill="currentColor" viewBox="0 0 20 20">
+                <path d="M2 11a1 1 0 011-1h2a1 1 0 011 1v5a1 1 0 01-1 1H3a1 1 0 01-1-1v-5zm6-4a1 1 0 011-1h2a1 1 0 011 1v9a1 1 0 01-1 1H9a1 1 0 01-1-1V7zm6-3a1 1 0 011-1h2a1 1 0 011 1v12a1 1 0 01-1 1h-2a1 1 0 01-1-1V4z"/>
+              </svg>
+              <h3 class="text-sm md:text-base font-extrabold text-white">Rendimiento Reciente</h3>
+            </div>
+
+            <span id="chartWindowBadge" class="rounded-md border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-1 text-[11px] font-extrabold uppercase tracking-wide text-emerald-300">U10 · OVER</span>
           </div>
-          <div class="h-56 md:h-80 w-full">
+
+          <div class="h-64 md:h-72 w-full">
             <canvas id="propChart"></canvas>
           </div>
         </div>
 
+        <!-- Columna derecha: Cuotas de Referencia + Historial de Partidos -->
         <div class="lg:col-span-5 space-y-4">
-          <div class="rounded-2xl border border-borderSubtle bg-bgCard p-4 md:p-5">
-            <h3 class="mb-2.5 text-xs md:text-sm font-extrabold uppercase tracking-wider text-gray-300">Cuotas de Referencia</h3>
-            <div id="oddsList" class="space-y-2"></div>
+          <div class="rounded-2xl border border-white/10 bg-[#080e0b] p-4 md:p-5">
+            <div class="mb-3 flex items-center gap-2">
+              <svg class="h-4 w-4 text-emerald-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <rect x="3" y="4" width="18" height="16" rx="2" />
+                <path d="M7 8h10M7 12h4m4 0h2M7 16h6" />
+              </svg>
+              <h3 class="text-sm md:text-base font-extrabold text-white">Cuotas de Referencia</h3>
+            </div>
+            <div id="oddsList" class="space-y-2.5"></div>
           </div>
 
-          <div class="rounded-2xl border border-borderSubtle bg-bgCard p-4 md:p-5">
-            <h3 class="mb-2 text-xs md:text-sm font-extrabold uppercase tracking-wider text-gray-300">Historial de Partidos</h3>
-            <div class="overflow-x-auto max-h-72 overflow-y-auto">
+          <div class="rounded-2xl border border-white/10 bg-[#080e0b] p-4 md:p-5">
+            <div class="mb-2 flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <svg class="h-4 w-4 text-emerald-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <circle cx="12" cy="12" r="9" />
+                  <path stroke-linecap="round" d="M12 7v5l3 2" />
+                </svg>
+                <h3 class="text-sm md:text-base font-extrabold text-white">Historial de Partidos</h3>
+              </div>
+              <button id="toggleAllHistoryBtn" type="button" class="inline-flex items-center gap-1 text-xs font-bold text-emerald-400 hover:text-emerald-300 transition">
+                <span>Ver todos</span>
+                <span>&rarr;</span>
+              </button>
+            </div>
+
+            <div class="overflow-x-auto max-h-60 overflow-y-auto">
               <table class="w-full text-left text-xs">
                 <thead>
-                  <tr class="border-b border-borderSubtle text-gray-400">
+                  <tr class="border-b border-white/10 text-gray-400">
                     <th class="py-2 pr-2">Fecha</th>
                     <th class="py-2 px-2">Rival</th>
                     <th class="py-2 px-2">Valor</th>
                     <th class="py-2 pl-2 text-right">Estado</th>
                   </tr>
                 </thead>
-                <tbody id="gameLogBody" class="divide-y divide-borderSubtle/50"></tbody>
+                <tbody id="gameLogBody" class="divide-y divide-white/5"></tbody>
               </table>
             </div>
           </div>
@@ -560,27 +690,38 @@
   <nav class="md:hidden fixed bottom-0 left-0 right-0 z-40 border-t border-borderSubtle bg-bgBase/95 backdrop-blur-md">
     <div class="mx-auto grid max-w-2xl grid-cols-5 py-1.5">
       <button data-nav="home" class="nav-btn flex flex-col items-center justify-center gap-0.5 py-1 text-emerald-400">
-        <svg class="h-5 w-5" fill="currentColor" viewBox="0 0 20 20"><path d="M10.707 2.293a1 1 0 00-1.414 0l-7 7a1 1 0 001.414 1.414L4 10.414V17a1 1 0 001 1h2a1 1 0 001-1v-2a1 1 0 011-1h2a1 1 0 011 1v2a1 1 0 001 1h2a1 1 0 001-1v-6.586l.293.293a1 1 0 001.414-1.414l-7-7z"/></svg>
+        <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M3 10.5L12 3l9 7.5V20a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1v-9.5z"/>
+        </svg>
         <span class="text-[10px] font-bold">Inicio</span>
       </button>
 
       <button data-nav="stats" class="nav-btn flex flex-col items-center justify-center gap-0.5 py-1 text-gray-400">
-        <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
+        <svg class="h-5 w-5" fill="currentColor" viewBox="0 0 20 20">
+          <path d="M2 11a1 1 0 011-1h2a1 1 0 011 1v5a1 1 0 01-1 1H3a1 1 0 01-1-1v-5zm6-4a1 1 0 011-1h2a1 1 0 011 1v9a1 1 0 01-1 1H9a1 1 0 01-1-1V7zm6-3a1 1 0 011-1h2a1 1 0 011 1v12a1 1 0 01-1 1h-2a1 1 0 01-1-1V4z"/>
+        </svg>
         <span class="text-[10px] font-semibold">Stats</span>
       </button>
 
       <button data-nav="combos" class="nav-btn flex flex-col items-center justify-center gap-0.5 py-1 text-gray-400">
-        <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/></svg>
+        <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 3l8 4.5-8 4.5-8-4.5L12 3zm0 9l8 4.5-8 4.5-8-4.5"/>
+        </svg>
         <span class="text-[10px] font-semibold">Combos</span>
       </button>
 
       <button data-nav="games" class="nav-btn flex flex-col items-center justify-center gap-0.5 py-1 text-gray-400">
-        <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+        <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M8 21h8m-4-4v4m-5-17h10v4a5 5 0 01-10 0V4zM5 6H3a2 2 0 000 4h2m14-4h2a2 2 0 010 4h-2"/>
+        </svg>
         <span class="text-[10px] font-semibold">Partidos</span>
       </button>
 
       <button data-nav="injuries" class="nav-btn flex flex-col items-center justify-center gap-0.5 py-1 text-gray-400">
-        <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
+        <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M21 16V8a2 2 0 00-1-1.73l-7-4a2 2 0 00-2 0l-7 4A2 2 0 003 8v8a2 2 0 001 1.73l7 4a2 2 0 002 0l7-4A2 2 0 0021 16z"/>
+          <path stroke-linecap="round" stroke-linejoin="round" d="M3.27 6.96L12 12.01l8.73-5.05M12 22.08V12"/>
+        </svg>
         <span class="text-[10px] font-semibold">Bajas</span>
       </button>
     </div>
@@ -688,6 +829,7 @@
       detailStat: "PTS",
       windowSize: 10,
       customLine: null,
+      showAllHistory: false,
       saved: JSON.parse(localStorage.getItem("nba_saved_props_v1") || "[]")
     };
 
@@ -1054,8 +1196,33 @@
         state.detailStat = firstKey;
       }
       state.customLine = null;
+      state.showAllHistory = false;
       switchTab("stats");
       renderDetailView();
+    }
+
+    function buildSparklinePath(values) {
+      if (!Array.isArray(values) || values.length === 0) {
+        return "M4 24 L96 24";
+      }
+      if (values.length === 1) {
+        return "M4 22 L96 22";
+      }
+      const nums = values.map(v => Number(v) || 0);
+      const min = Math.min(...nums);
+      const max = Math.max(...nums);
+      const span = max - min || 1;
+      const width = 92;
+      const height = 28;
+      const offsetX = 4;
+      const offsetY = 8;
+
+      return nums.map((val, idx) => {
+        const x = offsetX + (idx / (nums.length - 1)) * width;
+        const norm = (val - min) / span;
+        const y = offsetY + height - norm * height;
+        return `${idx === 0 ? "M" : "L"}${x.toFixed(1)} ${y.toFixed(1)}`;
+      }).join(" ");
     }
 
     function renderDetailView() {
@@ -1072,7 +1239,24 @@
       const isUnder = state.ouMode === "UNDER";
       const etiquetaModo = isUnder ? "Under" : "Over";
       const prefijoLinea = isUnder ? "Menos de" : "Más de";
-      const statTitulo = STAT_DETAIL_DESC[statKey] || STAT_SHORT[statKey] || statKey;
+      const statShortLabel = STAT_SHORT[statKey] || statKey;
+
+      const bannerEl = document.getElementById("statsHeroBanner");
+      const activeLineBox = document.getElementById("statsActiveLineBox");
+      const matchupBadge = document.getElementById("playerMatchup");
+      const lineInputEl = document.getElementById("lineInput");
+
+      if (isUnder) {
+        bannerEl.className = "stats-hero-banner-under relative overflow-hidden rounded-3xl border border-red-500/25 p-4 md:p-6 shadow-xl shadow-black/50";
+        activeLineBox.className = "flex items-center justify-between lg:justify-end gap-4 rounded-2xl border border-red-500/20 bg-[#120608]/85 px-4 py-2.5 backdrop-blur-sm";
+        matchupBadge.className = "mt-2 inline-flex items-center rounded-lg border border-red-400/35 bg-red-500/15 px-2.5 py-1 text-xs font-bold text-red-300";
+        lineInputEl.className = "w-16 rounded-lg border border-red-400/30 bg-[#ef4444] py-1 text-center text-sm font-black text-white outline-none";
+      } else {
+        bannerEl.className = "stats-hero-banner relative overflow-hidden rounded-3xl border border-emerald-500/25 p-4 md:p-6 shadow-xl shadow-black/50";
+        activeLineBox.className = "flex items-center justify-between lg:justify-end gap-4 rounded-2xl border border-emerald-500/20 bg-[#06100b]/85 px-4 py-2.5 backdrop-blur-sm";
+        matchupBadge.className = "mt-2 inline-flex items-center rounded-lg border border-emerald-400/35 bg-emerald-500/15 px-2.5 py-1 text-xs font-bold text-emerald-300";
+        lineInputEl.className = "w-16 rounded-lg border border-emerald-400/30 bg-[#10b981] py-1 text-center text-sm font-black text-[#04110a] outline-none";
+      }
 
       const detailImg = document.getElementById("detailPlayerImg");
       detailImg.dataset.fallback = "";
@@ -1093,31 +1277,55 @@
 
       document.getElementById("playerName").textContent = player.name;
       document.getElementById("playerMeta").textContent = `${player.team || ""} · ${player.pos || "NBA"}`;
-      document.getElementById("playerMatchup").textContent = `${player.opponent || "Próximo juego"} · ${statTitulo} (${etiquetaModo})`;
-      document.getElementById("playerContext").textContent = `${prefijoLinea} ${activeLine} ${STAT_SHORT[statKey] || statKey} · Ventana U${state.windowSize}`;
-      document.getElementById("lineInput").value = activeLine;
-      document.getElementById("chartWindowBadge").textContent = `U${state.windowSize} · ${etiquetaModo.toUpperCase()}`;
+      matchupBadge.textContent = `${player.opponent || "Próximo juego"} · ${statShortLabel} (${etiquetaModo})`;
+      document.getElementById("playerContext").textContent = `${prefijoLinea} ${activeLine} ${statShortLabel} · Ventana U${state.windowSize}`;
+      lineInputEl.value = activeLine;
+      const chartWindowBadge = document.getElementById("chartWindowBadge");
+      chartWindowBadge.textContent = `U${state.windowSize} · ${etiquetaModo.toUpperCase()}`;
+      chartWindowBadge.className = isUnder
+        ? "rounded-md border border-red-500/30 bg-red-500/15 px-2.5 py-1 text-[11px] font-extrabold uppercase tracking-wide text-red-300"
+        : "rounded-md border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-1 text-[11px] font-extrabold uppercase tracking-wide text-emerald-300";
 
       document.querySelectorAll(".detail-stat-btn").forEach(btn => {
         const active = btn.dataset.detailStat === statKey;
         btn.className = active
-          ? `detail-stat-btn shrink-0 rounded-lg ${isUnder ? "bg-red-500 text-white" : "bg-emerald-500 text-bgBase"} px-2.5 md:px-3 py-1.5 font-black`
-          : "detail-stat-btn shrink-0 rounded-lg px-2.5 md:px-3 py-1.5 text-gray-400 hover:text-white";
+          ? `detail-stat-btn shrink-0 rounded-xl ${isUnder ? "bg-[#ef4444] text-white" : "bg-[#10b981] text-[#04110a]"} px-3.5 py-1.5 font-black transition`
+          : "detail-stat-btn shrink-0 rounded-xl px-3.5 py-1.5 text-gray-300 hover:bg-white/5 hover:text-white transition";
       });
 
       const m = getMetricsForStat(player, statKey, state.windowSize, activeLine, state.ouMode);
       const hitEl = document.getElementById("hitRateValue");
       hitEl.textContent = `${m.hitRate}%`;
-      hitEl.className = `mt-0.5 text-xl md:text-2xl font-black ${
-        isUnder
-          ? (m.hitRate > 0 ? "text-red-400" : "text-gray-400")
-          : (m.hitRate >= 50 ? "text-emerald-400" : "text-gray-400")
-      }`;
+
+      const ringCircle = document.getElementById("hitRingCircle");
+      const circumference = 2 * Math.PI * 18;
+      const clampedRate = Math.max(0, Math.min(100, m.hitRate));
+      ringCircle.style.strokeDasharray = `${circumference.toFixed(1)}`;
+      ringCircle.style.strokeDashoffset = `${(circumference - (clampedRate / 100) * circumference).toFixed(1)}`;
+      ringCircle.setAttribute("stroke", isUnder ? "#ef4444" : "#10b981");
+
+      const hitCardIcon = document.getElementById("hitCardIcon");
+      const avgCardIcon = document.getElementById("avgCardIcon");
+      const chartHeaderIcon = document.getElementById("chartHeaderIcon");
+      const accentColorClass = isUnder ? "text-red-400" : "text-emerald-400";
+      hitCardIcon.className = `h-3.5 w-3.5 ${accentColorClass}`;
+      avgCardIcon.className = `h-3.5 w-3.5 ${accentColorClass}`;
+      chartHeaderIcon.className = `h-4 w-4 ${accentColorClass}`;
+
       document.getElementById("hitRateSub").textContent = `${m.hits}/${m.total} ${etiquetaModo}`;
       document.getElementById("avgValue").textContent = m.avg;
       document.getElementById("avgSub").textContent = `Línea: ${activeLine}`;
 
       const allVals = statObj.values || [];
+      const sliceStart = Math.max(0, allVals.length - state.windowSize);
+      const vals = allVals.slice(sliceStart);
+      const dates = (player.dates || []).slice(sliceStart);
+      const opps = (player.opps || []).slice(sliceStart);
+
+      const sparkPath = document.getElementById("avgSparklinePath");
+      sparkPath.setAttribute("d", buildSparklinePath(vals));
+      sparkPath.setAttribute("stroke", isUnder ? "#ef4444" : "#10b981");
+
       const outcomes = allVals.map(v => esAciertoPorModo(v, activeLine, state.ouMode));
       let streak = 0;
       for (let i = outcomes.length - 1; i >= 0; i--) {
@@ -1125,53 +1333,82 @@
         else break;
       }
       const lastOutcome = outcomes[outcomes.length - 1];
+      const streakLabelSide = lastOutcome ? etiquetaModo : (isUnder ? "Over" : "Under");
       const streakEl = document.getElementById("streakValue");
-      streakEl.textContent = `${streak} ${lastOutcome ? etiquetaModo : (isUnder ? "Over" : "Under")}`;
-      streakEl.className = `mt-0.5 text-base md:text-xl font-black ${
-        lastOutcome ? (isUnder ? "text-red-400" : "text-emerald-400") : "text-gray-400"
-      }`;
+      streakEl.textContent = `${streak} ${streakLabelSide}`;
 
-      const sliceStart = Math.max(0, allVals.length - state.windowSize);
-      const vals = allVals.slice(sliceStart);
-      const dates = (player.dates || []).slice(sliceStart);
-      const opps = (player.opps || []).slice(sliceStart);
+      const streakHeaderIcon = document.getElementById("streakHeaderIcon");
+      const streakFlameBadge = document.getElementById("streakFlameBadge");
+      if (lastOutcome) {
+        streakEl.className = `mt-1 text-2xl md:text-[26px] font-black tracking-tight ${isUnder ? "text-red-400" : "text-emerald-400"}`;
+        streakHeaderIcon.className = `h-3.5 w-3.5 ${isUnder ? "text-red-400" : "text-emerald-400"}`;
+        streakFlameBadge.className = `flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl ${isUnder ? "bg-red-500/10 text-red-400" : "bg-emerald-500/10 text-emerald-400"}`;
+      } else {
+        streakEl.className = "mt-1 text-2xl md:text-[26px] font-black tracking-tight text-gray-300";
+        streakHeaderIcon.className = "h-3.5 w-3.5 text-gray-400";
+        streakFlameBadge.className = "flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-white/5 text-gray-400";
+      }
 
       renderChart(dates, opps, vals, activeLine, state.ouMode);
 
       const oddsList = document.getElementById("oddsList");
       oddsList.innerHTML = "";
+      const defaultBooks = [
+        { book: "bet365", over: "1.90", under: "1.94" },
+        { book: "FanDuel", over: "1.90", under: "1.85" },
+        { book: "DraftKings", over: "1.85", under: "1.88" }
+      ];
       const oddsArr = statObj.odds && statObj.odds.length
-        ? statObj.odds
-        : [
-            { over: "1.91", under: "1.91" },
-            { over: "1.91", under: "1.91" },
-            { over: "1.91", under: "1.91" }
-          ];
+        ? statObj.odds.map((o, idx) => ({
+            book: o.book || defaultBooks[idx]?.book || `Casa ${idx + 1}`,
+            over: o.over,
+            under: o.under
+          }))
+        : defaultBooks;
+
       oddsArr.forEach(o => {
         const div = document.createElement("div");
-        div.className = "flex items-center justify-center rounded-xl border border-borderSubtle bg-bgBase px-3 py-2 text-xs";
-        const overHighlight = !isUnder ? "border-emerald-500/40 text-emerald-300" : "border-borderSubtle text-gray-200";
-        const underHighlight = isUnder ? "border-red-500/40 text-red-300" : "border-borderSubtle text-gray-200";
+        div.className = "flex items-center justify-between gap-2.5 rounded-xl border border-white/10 bg-[#0d1512] px-3.5 py-2.5";
+
+        const overBoxStyle = !isUnder
+          ? "border-emerald-500/45 bg-emerald-500/15 text-emerald-300"
+          : "border-white/10 bg-[#121917] text-gray-200 hover:border-white/20";
+
+        const underBoxStyle = isUnder
+          ? "border-red-500/45 bg-red-500/15 text-red-300"
+          : "border-white/10 bg-[#121917] text-gray-200 hover:border-white/20";
+
         div.innerHTML = `
-          <div class="flex w-full items-center justify-between gap-2 font-mono font-bold">
-            <span class="flex-1 rounded border bg-bgCard px-2.5 py-1 text-center ${overHighlight}">O ${formatDecimalOdd(o.over)}</span>
-            <span class="flex-1 rounded border bg-bgCard px-2.5 py-1 text-center ${underHighlight}">U ${formatDecimalOdd(o.under)}</span>
+          <span class="min-w-[78px] text-xs md:text-sm font-extrabold tracking-tight text-white">${o.book}</span>
+          <div class="grid flex-1 grid-cols-2 gap-2 font-mono text-xs font-bold">
+            <span class="rounded-lg border px-2.5 py-1.5 text-center ${overBoxStyle}">O ${formatDecimalOdd(o.over)}</span>
+            <span class="rounded-lg border px-2.5 py-1.5 text-center ${underBoxStyle}">U ${formatDecimalOdd(o.under)}</span>
           </div>
         `;
         oddsList.appendChild(div);
       });
 
       const tbody = document.getElementById("gameLogBody");
+      const toggleHistoryBtn = document.getElementById("toggleAllHistoryBtn");
       tbody.innerHTML = "";
-      for (let i = vals.length - 1; i >= 0; i--) {
+
+      const indices = [];
+      for (let i = vals.length - 1; i >= 0; i--) indices.push(i);
+      const visibleIndices = state.showAllHistory ? indices : indices.slice(0, 5);
+      toggleHistoryBtn.querySelector("span:first-child").textContent = state.showAllHistory
+        ? "Ver menos"
+        : `Ver todos (${indices.length})`;
+
+      visibleIndices.forEach(i => {
         const v = Number(vals[i]);
         const hit = esAciertoPorModo(v, activeLine, state.ouMode);
         const hitBadgeStyle = hit
           ? (isUnder ? "bg-red-500/15 text-red-300" : "bg-emerald-500/15 text-emerald-300")
-          : "bg-bgElevated text-gray-400";
+          : "bg-white/5 text-gray-400";
         const hitValueStyle = hit
           ? (isUnder ? "text-red-400" : "text-emerald-400")
           : "text-gray-400";
+
         const tr = document.createElement("tr");
         tr.innerHTML = `
           <td class="py-2 pr-2 text-gray-400">${dates[i] || `#${i + 1}`}</td>
@@ -1184,7 +1421,7 @@
           </td>
         `;
         tbody.appendChild(tr);
-      }
+      });
 
       updateSaveButtonLabel(player, statKey, activeLine, state.ouMode);
     }
@@ -1194,12 +1431,82 @@
       if (chartInstance) chartInstance.destroy();
 
       const isUnder = modo === "UNDER";
-      const labels = vals.map((_, i) => `${dates[i] || ""} ${opps[i] ? `(${opps[i]})` : ""}`.trim() || `J${i + 1}`);
-      const colors = vals.map(v => {
-        const hit = esAciertoPorModo(v, line, modo);
-        if (!hit) return "rgba(107, 114, 128, 0.45)";
-        return isUnder ? "rgba(239, 68, 68, 0.88)" : "rgba(16, 185, 129, 0.88)";
+      const isStealOrBlock = state.detailStat === "STL" || state.detailStat === "BLK";
+      const labels = vals.map((_, i) => {
+        const opp = opps[i] ? String(opps[i]).trim() : "";
+        const dt = dates[i] || `J${i + 1}`;
+        return opp ? [opp, dt] : dt;
       });
+      const numericVals = vals.map(v => Number(v) || 0);
+      const lineNum = Number(line) || 0;
+
+      // Para Robos (STL) y Bloqueos (BLK): escala asiática de 0, 0.5, 1, 1.5... hasta el máximo del jugador
+      const maxPlayerMade = numericVals.length ? Math.max(...numericVals) : 0;
+      const halfStepMax = isStealOrBlock
+        ? Math.max(0.5, Math.ceil(maxPlayerMade * 2) / 2)
+        : null;
+
+      // Dibuja siempre el valor exacto del jugador sobre cada barra sin necesidad de tocar
+      const barValuePlugin = {
+        id: "barValuePlugin",
+        afterDatasetsDraw(chart) {
+          const { ctx: c } = chart;
+          const meta = chart.getDatasetMeta(0);
+          if (!meta || !meta.data) return;
+
+          c.save();
+          c.font = "800 12px Inter, system-ui, sans-serif";
+          c.textAlign = "center";
+          c.textBaseline = "bottom";
+
+          meta.data.forEach((bar, idx) => {
+            const val = numericVals[idx];
+            const hit = esAciertoPorModo(val, lineNum, modo);
+            c.fillStyle = hit
+              ? (isUnder ? "#fca5a5" : "#ffffff")
+              : "#d1d5db";
+            c.fillText(String(val), bar.x, bar.y - 6);
+          });
+          c.restore();
+        }
+      };
+
+      const colors = numericVals.map(v => {
+        const hit = esAciertoPorModo(v, lineNum, modo);
+        if (!hit) return "rgba(239, 68, 68, 0.72)";
+        return isUnder ? "rgba(239, 68, 68, 0.9)" : "rgba(16, 185, 129, 0.88)";
+      });
+
+      const yScaleConfig = isStealOrBlock
+        ? {
+            min: 0,
+            max: halfStepMax,
+            afterBuildTicks: (axis) => {
+              const ticks = [];
+              for (let v = 0; v <= halfStepMax + 1e-9; v += 0.5) {
+                ticks.push({ value: Number(v.toFixed(1)) });
+              }
+              axis.ticks = ticks;
+            },
+            ticks: {
+              color: "#9ca3af",
+              font: { size: 11, weight: "600" },
+              callback: (value) => {
+                const n = Number(value);
+                return Number.isInteger(n) ? String(n) : n.toFixed(1);
+              }
+            },
+            grid: { color: "rgba(34,44,60,0.65)" }
+          }
+        : {
+            beginAtZero: true,
+            ticks: {
+              precision: 0,
+              color: "#9ca3af",
+              font: { size: 11, weight: "600" }
+            },
+            grid: { color: "rgba(34,44,60,0.65)" }
+          };
 
       chartInstance = new Chart(ctx, {
         type: "bar",
@@ -1207,40 +1514,56 @@
           labels,
           datasets: [{
             label: isUnder ? "Under" : "Over",
-            data: vals,
+            data: numericVals,
             backgroundColor: colors,
             borderRadius: 6,
-            maxBarThickness: 32
+            maxBarThickness: 38
           }]
         },
+        plugins: [barValuePlugin],
         options: {
           responsive: true,
           maintainAspectRatio: false,
+          layout: {
+            padding: { top: 24, right: 6, left: 0, bottom: 0 }
+          },
           plugins: {
             legend: { display: false },
+            tooltip: {
+              callbacks: {
+                title: (items) => {
+                  const idx = items[0]?.dataIndex ?? 0;
+                  const oppTxt = opps[idx] ? `vs ${opps[idx]} · ` : "";
+                  return `${oppTxt}${dates[idx] || `Juego ${idx + 1}`}`;
+                },
+                label: (item) => `${STAT_SHORT[state.detailStat] || state.detailStat}: ${item.formattedValue} (Línea ${lineNum})`
+              }
+            },
             annotation: {
               annotations: {
                 lineProp: {
                   type: "line",
-                  yMin: line,
-                  yMax: line,
-                  borderColor: isUnder ? "#f87171" : "#34d399",
+                  yMin: lineNum,
+                  yMax: lineNum,
+                  borderColor: "#f59e0b",
                   borderWidth: 2,
-                  borderDash: [5, 5]
+                  borderDash: [6, 4]
                 }
               }
             }
           },
           scales: {
             x: {
-              ticks: { color: "#9ca3af", font: { size: 10 }, maxRotation: 45, minRotation: 0 },
+              ticks: {
+                color: (ctx) => "#e5e7eb",
+                font: (ctx) => ({ size: 10, weight: "700" }),
+                maxRotation: 0,
+                minRotation: 0,
+                padding: 4
+              },
               grid: { display: false }
             },
-            y: {
-              beginAtZero: true,
-              ticks: { color: "#9ca3af", font: { size: 10 } },
-              grid: { color: "rgba(255,255,255,0.06)" }
-            }
+            y: yScaleConfig
           }
         }
       });
@@ -1618,8 +1941,8 @@
       document.querySelectorAll(".desktop-nav-btn").forEach(btn => {
         const active = btn.dataset.navDesktop === tabName;
         btn.className = active
-          ? "desktop-nav-btn rounded-lg bg-emerald-500/15 px-3.5 py-1.5 text-xs font-bold text-emerald-400 transition"
-          : "desktop-nav-btn rounded-lg px-3.5 py-1.5 text-xs font-semibold text-gray-400 hover:text-white transition";
+          ? "desktop-nav-btn inline-flex items-center gap-2 rounded-xl border border-emerald-500/45 bg-emerald-500/15 px-3.5 py-2 text-xs font-bold text-emerald-400 transition"
+          : "desktop-nav-btn inline-flex items-center gap-2 rounded-xl border border-transparent px-3.5 py-2 text-xs font-semibold text-gray-300 hover:text-white transition";
       });
 
       window.scrollTo({ top: 0, behavior: "smooth" });
@@ -1647,8 +1970,8 @@
         document.querySelectorAll(".win-btn").forEach(b => {
           const active = Number(b.dataset.window) === state.windowSize;
           b.className = active
-            ? "win-btn rounded-lg bg-emerald-500 px-2 md:px-3 py-1 text-bgBase font-bold transition"
-            : "win-btn rounded-lg px-2 md:px-3 py-1 text-gray-400 hover:text-white transition";
+            ? "win-btn rounded-full bg-emerald-500 px-2.5 md:px-3 py-1 text-bgBase font-extrabold transition"
+            : "win-btn rounded-full px-2.5 md:px-3 py-1 text-gray-400 hover:text-white transition";
         });
         renderHome();
         renderCombosTab();
@@ -1697,6 +2020,11 @@
         state.customLine = null;
         renderDetailView();
       });
+    });
+
+    document.getElementById("toggleAllHistoryBtn").addEventListener("click", () => {
+      state.showAllHistory = !state.showAllHistory;
+      renderDetailView();
     });
 
     document.getElementById("lineMinus").addEventListener("click", () => {
