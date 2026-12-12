@@ -129,7 +129,11 @@
     }
 
     .splash-logo {
-      font-size: clamp(2.9rem, 7vw, 4.4rem);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      font-size: clamp(3.2rem, 8vw, 4.8rem);
       font-weight: 900;
       font-style: italic;
       letter-spacing: -1.5px;
@@ -195,7 +199,15 @@
     </svg>
 
     <div class="splash-content">
-      <div class="splash-logo">Props<span>Line</span></div>
+      <div class="splash-logo">
+        <span class="inline-flex items-end gap-1.5 h-[0.72em] pb-[0.06em]" aria-hidden="true">
+          <span class="w-[0.13em] h-[34%] rounded-sm bg-[#19b854] opacity-75"></span>
+          <span class="w-[0.13em] h-[56%] rounded-sm bg-[#19b854] opacity-85"></span>
+          <span class="w-[0.13em] h-[78%] rounded-sm bg-[#19b854] opacity-95"></span>
+          <span class="w-[0.13em] h-full rounded-sm bg-[#19b854] shadow-[0_0_12px_rgba(25,184,84,0.45)]"></span>
+        </span>
+        <div>Props<span>Line</span></div>
+      </div>
       <div class="splash-sub">ESTADÍSTICAS NBA • ANÁLISIS • COMUNIDAD</div>
 
       <div class="splash-progress-track">
@@ -210,9 +222,17 @@
   <header class="sticky top-0 z-30 border-b border-borderSubtle/80 bg-[#05080b]/95 backdrop-blur-md">
     <div class="mx-auto flex max-w-2xl md:max-w-6xl items-center justify-between px-4 md:px-6 py-2.5 md:py-3.5">
       <div class="flex items-center gap-6 md:gap-8">
-        <button type="button" onclick="switchTab('home')" class="flex items-baseline gap-0.5 text-left">
-          <span class="text-lg md:text-2xl font-black italic tracking-tight text-white">Props</span>
-          <span class="text-lg md:text-2xl font-black italic tracking-tight text-emerald-400">Line</span>
+        <button type="button" onclick="switchTab('home')" class="group flex items-center gap-2 md:gap-2.5 text-left">
+          <span class="flex items-end gap-[2.5px] md:gap-[3px] h-4 md:h-[22px] pb-[1px]" aria-hidden="true">
+            <span class="w-[3px] md:w-[3.5px] h-[35%] rounded-[1.5px] bg-emerald-400/75 transition-transform group-hover:scale-y-110"></span>
+            <span class="w-[3px] md:w-[3.5px] h-[56%] rounded-[1.5px] bg-emerald-400/85 transition-transform group-hover:scale-y-110"></span>
+            <span class="w-[3px] md:w-[3.5px] h-[78%] rounded-[1.5px] bg-emerald-400/95 transition-transform group-hover:scale-y-110"></span>
+            <span class="w-[3px] md:w-[3.5px] h-full rounded-[1.5px] bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.45)] transition-transform group-hover:scale-y-110"></span>
+          </span>
+          <span class="flex items-baseline gap-0.5">
+            <span class="text-xl md:text-[27px] font-black italic tracking-tight leading-none text-white">Props</span>
+            <span class="text-xl md:text-[27px] font-black italic tracking-tight leading-none text-emerald-400">Line</span>
+          </span>
         </button>
 
         <!-- Navegación con iconos igual a la foto para PC -->
@@ -279,16 +299,16 @@
 
         <div id="statPillsContainer" class="no-scrollbar scroll-touch flex flex-1 items-center gap-2 md:gap-2.5 pb-1 pr-4">
           <button data-stat="ALL" class="stat-pill shrink-0 rounded-full bg-white px-4 md:px-5 py-1.5 md:py-2 text-xs font-bold text-bgBase transition">Todos</button>
-          <button data-stat="PTS" class="stat-pill shrink-0 rounded-full border border-borderSubtle bg-bgCard px-4 md:px-5 py-1.5 md:py-2 text-xs font-semibold text-gray-300 transition">Pts</button>
-          <button data-stat="REB" class="stat-pill shrink-0 rounded-full border border-borderSubtle bg-bgCard px-4 md:px-5 py-1.5 md:py-2 text-xs font-semibold text-gray-300 transition">Reb</button>
-          <button data-stat="AST" class="stat-pill shrink-0 rounded-full border border-borderSubtle bg-bgCard px-4 md:px-5 py-1.5 md:py-2 text-xs font-semibold text-gray-300 transition">Ast</button>
+          <button data-stat="PTS" class="stat-pill shrink-0 rounded-full border border-borderSubtle bg-bgCard px-4 md:px-5 py-1.5 md:py-2 text-xs font-semibold text-gray-300 transition">Puntos</button>
+          <button data-stat="REB" class="stat-pill shrink-0 rounded-full border border-borderSubtle bg-bgCard px-4 md:px-5 py-1.5 md:py-2 text-xs font-semibold text-gray-300 transition">Rebotes</button>
+          <button data-stat="AST" class="stat-pill shrink-0 rounded-full border border-borderSubtle bg-bgCard px-4 md:px-5 py-1.5 md:py-2 text-xs font-semibold text-gray-300 transition">Asistencias</button>
           <button data-stat="FG3M" class="stat-pill shrink-0 rounded-full border border-borderSubtle bg-bgCard px-4 md:px-5 py-1.5 md:py-2 text-xs font-semibold text-gray-300 transition">3P</button>
           <button data-stat="PRA" class="stat-pill shrink-0 rounded-full border border-borderSubtle bg-bgCard px-4 md:px-5 py-1.5 md:py-2 text-xs font-semibold text-gray-300 transition">P+R+A</button>
           <button data-stat="PR" class="stat-pill shrink-0 rounded-full border border-borderSubtle bg-bgCard px-4 md:px-5 py-1.5 md:py-2 text-xs font-semibold text-gray-300 transition">Pts+Reb</button>
           <button data-stat="PA" class="stat-pill shrink-0 rounded-full border border-borderSubtle bg-bgCard px-4 md:px-5 py-1.5 md:py-2 text-xs font-semibold text-gray-300 transition">Pts+Ast</button>
           <button data-stat="RA" class="stat-pill shrink-0 rounded-full border border-borderSubtle bg-bgCard px-4 md:px-5 py-1.5 md:py-2 text-xs font-semibold text-gray-300 transition">Reb+Ast</button>
           <button data-stat="TOV" class="stat-pill shrink-0 rounded-full border border-borderSubtle bg-bgCard px-4 md:px-5 py-1.5 md:py-2 text-xs font-semibold text-gray-300 transition">Pérd</button>
-          <button data-stat="STL" class="stat-pill shrink-0 rounded-full border border-borderSubtle bg-bgCard px-4 md:px-5 py-1.5 md:py-2 text-xs font-semibold text-gray-300 transition">Rob</button>
+          <button data-stat="STL" class="stat-pill shrink-0 rounded-full border border-borderSubtle bg-bgCard px-4 md:px-5 py-1.5 md:py-2 text-xs font-semibold text-gray-300 transition">Robos</button>
           <button data-stat="BLK" class="stat-pill shrink-0 rounded-full border border-borderSubtle bg-bgCard px-4 md:px-5 py-1.5 md:py-2 text-xs font-semibold text-gray-300 transition">Bloq</button>
           <button data-stat="SB" class="stat-pill shrink-0 rounded-full border border-borderSubtle bg-bgCard px-4 md:px-5 py-1.5 md:py-2 text-xs font-semibold text-gray-300 transition">Rob+Bloq</button>
           <button data-stat="FGM" class="stat-pill shrink-0 rounded-full border border-borderSubtle bg-bgCard px-4 md:px-5 py-1.5 md:py-2 text-xs font-semibold text-gray-300 transition">TCA</button>
@@ -390,42 +410,42 @@
       </div>
 
       <!-- HERO BANNER JUGADOR + LÍNEA PROP ACTIVA + BARRA DE MÉTRICAS -->
-      <div id="statsHeroBanner" class="stats-hero-banner relative overflow-hidden rounded-3xl border border-emerald-500/25 p-4 md:p-6 shadow-xl shadow-black/50">
-        <div class="relative z-10 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+      <div id="statsHeroBanner" class="stats-hero-banner relative overflow-hidden rounded-2xl md:rounded-3xl border border-emerald-500/25 p-3.5 md:p-6 shadow-xl shadow-black/50">
+        <div class="relative z-10 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3 md:gap-4">
           <!-- Avatar con logo de equipo + Nombre + Meta + Chip de partido -->
-          <div class="flex items-center gap-3.5 md:gap-4 min-w-0">
-            <div class="relative h-16 w-16 md:h-[74px] md:w-[74px] shrink-0">
+          <div class="flex items-center gap-3 md:gap-4 min-w-0">
+            <div class="relative h-14 w-14 md:h-[74px] md:w-[74px] shrink-0">
               <div class="h-full w-full overflow-hidden rounded-full border-2 border-white/15 bg-[#0c1411] shadow-md">
                 <img id="detailPlayerImg" src="" alt="" class="h-full w-full object-cover object-top" />
               </div>
-              <img id="detailTeamLogo" src="" alt="" class="absolute -bottom-1 -right-1 h-7 w-7 rounded-full border border-white/20 bg-[#080d0b] p-1 object-contain shadow" onerror="this.style.display='none'" />
+              <img id="detailTeamLogo" src="" alt="" class="absolute -bottom-1 -right-1 h-6 w-6 md:h-7 md:w-7 rounded-full border border-white/20 bg-[#080d0b] p-0.5 md:p-1 object-contain shadow" onerror="this.style.display='none'" />
             </div>
 
             <div class="min-w-0">
-              <h2 id="playerName" class="truncate text-2xl md:text-[32px] font-extrabold leading-tight tracking-tight text-white">--</h2>
-              <p id="playerMeta" class="mt-0.5 text-xs md:text-sm font-semibold text-gray-300/90">--</p>
-              <span id="playerMatchup" class="mt-2 inline-flex items-center rounded-lg border border-emerald-400/35 bg-emerald-500/15 px-2.5 py-1 text-xs font-bold text-emerald-300">
+              <h2 id="playerName" class="truncate text-lg sm:text-2xl md:text-[32px] font-extrabold leading-tight tracking-tight text-white">--</h2>
+              <p id="playerMeta" class="mt-0.5 text-[11px] md:text-sm font-semibold text-gray-300/90">--</p>
+              <span id="playerMatchup" class="mt-1.5 md:mt-2 inline-flex items-center rounded-lg border border-emerald-400/35 bg-emerald-500/15 px-2 py-0.5 md:px-2.5 md:py-1 text-[11px] md:text-xs font-bold text-emerald-300">
                 --
               </span>
             </div>
           </div>
 
           <!-- Caja Línea Prop Activa (- / 44.5 / +) -->
-          <div id="statsActiveLineBox" class="flex items-center justify-between lg:justify-end gap-4 rounded-2xl border border-emerald-500/20 bg-[#06100b]/85 px-4 py-2.5 backdrop-blur-sm">
+          <div id="statsActiveLineBox" class="flex items-center justify-between lg:justify-end gap-3 md:gap-4 rounded-xl md:rounded-2xl border border-emerald-500/20 bg-[#06100b]/85 px-3 md:px-4 py-2 md:py-2.5 backdrop-blur-sm">
             <div class="min-w-0">
-              <span class="block text-[10px] font-extrabold uppercase tracking-wider text-emerald-300/80">LÍNEA PROP ACTIVA</span>
-              <span id="playerContext" class="block truncate text-xs md:text-sm font-bold text-white">--</span>
+              <span class="block text-[9px] md:text-[10px] font-extrabold uppercase tracking-wider text-emerald-300/80">LÍNEA PROP ACTIVA</span>
+              <span id="playerContext" class="block truncate text-[11px] md:text-sm font-bold text-white">--</span>
             </div>
 
-            <div class="flex items-center gap-1.5 shrink-0">
+            <div class="flex items-center gap-1 md:gap-1.5 shrink-0">
               <button id="lineMinus" type="button" aria-label="Disminuir línea"
-                class="flex h-8 w-8 items-center justify-center rounded-lg border border-white/10 bg-[#121c17] text-sm font-bold text-gray-200 hover:border-emerald-400/40 hover:text-white active:scale-95 transition">
+                class="flex h-7 w-7 md:h-8 md:w-8 items-center justify-center rounded-lg border border-white/10 bg-[#121c17] text-xs md:text-sm font-bold text-gray-200 hover:border-emerald-400/40 hover:text-white active:scale-95 transition">
                 -
               </button>
               <input id="lineInput" type="number" step="0.5"
-                class="w-16 rounded-lg border border-emerald-400/30 bg-[#10b981] py-1 text-center text-sm font-black text-[#04110a] outline-none" />
+                class="w-14 md:w-16 rounded-lg border border-emerald-400/30 bg-[#10b981] py-1 text-center text-xs md:text-sm font-black text-[#04110a] outline-none" />
               <button id="linePlus" type="button" aria-label="Aumentar línea"
-                class="flex h-8 w-8 items-center justify-center rounded-lg border border-white/10 bg-[#121c17] text-sm font-bold text-gray-200 hover:border-emerald-400/40 hover:text-white active:scale-95 transition">
+                class="flex h-7 w-7 md:h-8 md:w-8 items-center justify-center rounded-lg border border-white/10 bg-[#121c17] text-xs md:text-sm font-bold text-gray-200 hover:border-emerald-400/40 hover:text-white active:scale-95 transition">
                 +
               </button>
             </div>
@@ -434,16 +454,16 @@
 
         <!-- Barra horizontal de stats dentro del banner -->
         <div class="no-scrollbar scroll-touch relative z-10 mt-4 flex items-center gap-1 md:gap-1.5 rounded-2xl border border-white/10 bg-[#050c08]/90 p-1.5 text-xs font-bold">
-          <button data-detail-stat="PTS" class="detail-stat-btn shrink-0 rounded-xl px-3.5 py-1.5 text-gray-300 transition">Pts</button>
-          <button data-detail-stat="REB" class="detail-stat-btn shrink-0 rounded-xl px-3.5 py-1.5 text-gray-300 transition">Reb</button>
-          <button data-detail-stat="AST" class="detail-stat-btn shrink-0 rounded-xl px-3.5 py-1.5 text-gray-300 transition">Ast</button>
+          <button data-detail-stat="PTS" class="detail-stat-btn shrink-0 rounded-xl px-3.5 py-1.5 text-gray-300 transition">Puntos</button>
+          <button data-detail-stat="REB" class="detail-stat-btn shrink-0 rounded-xl px-3.5 py-1.5 text-gray-300 transition">Rebotes</button>
+          <button data-detail-stat="AST" class="detail-stat-btn shrink-0 rounded-xl px-3.5 py-1.5 text-gray-300 transition">Asistencias</button>
           <button data-detail-stat="FG3M" class="detail-stat-btn shrink-0 rounded-xl px-3.5 py-1.5 text-gray-300 transition">3P</button>
           <button data-detail-stat="PRA" class="detail-stat-btn shrink-0 rounded-xl px-3.5 py-1.5 text-gray-300 transition">PRA</button>
           <button data-detail-stat="PR" class="detail-stat-btn shrink-0 rounded-xl px-3.5 py-1.5 text-gray-300 transition">PR</button>
           <button data-detail-stat="PA" class="detail-stat-btn shrink-0 rounded-xl px-3.5 py-1.5 text-gray-300 transition">PA</button>
           <button data-detail-stat="RA" class="detail-stat-btn shrink-0 rounded-xl px-3.5 py-1.5 text-gray-300 transition">RA</button>
           <button data-detail-stat="TOV" class="detail-stat-btn shrink-0 rounded-xl px-3.5 py-1.5 text-gray-300 transition">Pérd</button>
-          <button data-detail-stat="STL" class="detail-stat-btn shrink-0 rounded-xl px-3.5 py-1.5 text-gray-300 transition">Rob</button>
+          <button data-detail-stat="STL" class="detail-stat-btn shrink-0 rounded-xl px-3.5 py-1.5 text-gray-300 transition">Robos</button>
           <button data-detail-stat="BLK" class="detail-stat-btn shrink-0 rounded-xl px-3.5 py-1.5 text-gray-300 transition">Bloq</button>
           <button data-detail-stat="SB" class="detail-stat-btn shrink-0 rounded-xl px-3.5 py-1.5 text-gray-300 transition">Rob+Bloq</button>
           <button data-detail-stat="FGM" class="detail-stat-btn shrink-0 rounded-xl px-3.5 py-1.5 text-gray-300 transition">TCA</button>
@@ -451,23 +471,23 @@
         </div>
       </div>
 
-      <!-- 3 TARJETAS DE RESUMEN: ACIERTO (ANILLO) | PROMEDIO (CURVA) | RACHA (LLAMA) -->
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-3 md:gap-4">
+      <!-- 3 TARJETAS DE RESUMEN: ACIERTO | PROMEDIO | RACHA (EN UNA SOLA LÍNEA EN MÓVIL Y PC) -->
+      <div class="grid grid-cols-3 gap-2 md:gap-4">
         <!-- Tarjeta 1: Acierto -->
-        <div class="flex items-center justify-between rounded-2xl border border-emerald-500/15 bg-[#09120e] px-4 md:px-5 py-3.5 md:py-4">
-          <div>
-            <div class="flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-wider text-gray-400">
-              <svg id="hitCardIcon" class="h-3.5 w-3.5 text-emerald-400" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+        <div class="flex items-center justify-between rounded-xl md:rounded-2xl border border-emerald-500/15 bg-[#09120e] px-2.5 md:px-5 py-2.5 md:py-4 min-w-0">
+          <div class="min-w-0">
+            <div class="flex items-center gap-1 text-[9px] md:text-[11px] font-extrabold uppercase tracking-wider text-gray-400">
+              <svg id="hitCardIcon" class="h-3 w-3 md:h-3.5 md:w-3.5 shrink-0 text-emerald-400" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M3 17l6-6 4 4 8-8M17 7h4v4"/>
               </svg>
-              <span>ACIERTO</span>
+              <span class="truncate">ACIERTO</span>
             </div>
-            <p id="hitRateValue" class="mt-1 text-2xl md:text-3xl font-black tracking-tight text-white">--%</p>
-            <span id="hitRateSub" class="text-xs font-semibold text-gray-400">--</span>
+            <p id="hitRateValue" class="mt-0.5 md:mt-1 text-base sm:text-xl md:text-3xl font-black tracking-tight text-white leading-tight">--%</p>
+            <span id="hitRateSub" class="block truncate text-[10px] md:text-xs font-semibold text-gray-400">--</span>
           </div>
 
-          <div class="relative flex h-12 w-12 shrink-0 items-center justify-center">
-            <svg class="h-12 w-12 -rotate-90" viewBox="0 0 48 48">
+          <div class="relative hidden sm:flex h-9 w-9 md:h-12 md:w-12 shrink-0 items-center justify-center">
+            <svg class="h-9 w-9 md:h-12 md:w-12 -rotate-90" viewBox="0 0 48 48">
               <circle cx="24" cy="24" r="18" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="5" />
               <circle id="hitRingCircle" cx="24" cy="24" r="18" fill="none" stroke="#10b981" stroke-width="5" stroke-linecap="round"
                 stroke-dasharray="113.1" stroke-dashoffset="22.6" />
@@ -476,19 +496,19 @@
         </div>
 
         <!-- Tarjeta 2: Promedio -->
-        <div class="flex items-center justify-between rounded-2xl border border-emerald-500/15 bg-[#09120e] px-4 md:px-5 py-3.5 md:py-4">
-          <div>
-            <div class="flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-wider text-gray-400">
-              <svg id="avgCardIcon" class="h-3.5 w-3.5 text-emerald-400" fill="currentColor" viewBox="0 0 20 20">
+        <div class="flex items-center justify-between rounded-xl md:rounded-2xl border border-emerald-500/15 bg-[#09120e] px-2.5 md:px-5 py-2.5 md:py-4 min-w-0">
+          <div class="min-w-0">
+            <div class="flex items-center gap-1 text-[9px] md:text-[11px] font-extrabold uppercase tracking-wider text-gray-400">
+              <svg id="avgCardIcon" class="h-3 w-3 md:h-3.5 md:w-3.5 shrink-0 text-emerald-400" fill="currentColor" viewBox="0 0 20 20">
                 <path d="M2 11a1 1 0 011-1h2a1 1 0 011 1v5a1 1 0 01-1 1H3a1 1 0 01-1-1v-5zm6-4a1 1 0 011-1h2a1 1 0 011 1v9a1 1 0 01-1 1H9a1 1 0 01-1-1V7zm6-3a1 1 0 011-1h2a1 1 0 011 1v12a1 1 0 01-1 1h-2a1 1 0 01-1-1V4z"/>
               </svg>
-              <span>PROMEDIO</span>
+              <span class="truncate">PROMEDIO</span>
             </div>
-            <p id="avgValue" class="mt-1 text-2xl md:text-3xl font-black tracking-tight text-white">--</p>
-            <span id="avgSub" class="text-xs font-semibold text-gray-400">Línea: --</span>
+            <p id="avgValue" class="mt-0.5 md:mt-1 text-base sm:text-xl md:text-3xl font-black tracking-tight text-white leading-tight">--</p>
+            <span id="avgSub" class="block truncate text-[10px] md:text-xs font-semibold text-gray-400">Línea: --</span>
           </div>
 
-          <div class="h-11 w-24 shrink-0">
+          <div class="hidden sm:block h-8 w-14 md:h-11 md:w-24 shrink-0">
             <svg id="avgSparklineSvg" class="h-full w-full overflow-visible" viewBox="0 0 100 44" fill="none">
               <path id="avgSparklinePath" d="M4 34 L24 28 L44 30 L64 16 L82 18 L96 8" stroke="#10b981" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
             </svg>
@@ -496,20 +516,20 @@
         </div>
 
         <!-- Tarjeta 3: Racha -->
-        <div class="flex items-center justify-between rounded-2xl border border-emerald-500/15 bg-[#09120e] px-4 md:px-5 py-3.5 md:py-4">
-          <div>
-            <div class="flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-wider text-gray-400">
-              <svg id="streakHeaderIcon" class="h-3.5 w-3.5 text-emerald-400" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+        <div class="flex items-center justify-between rounded-xl md:rounded-2xl border border-emerald-500/15 bg-[#09120e] px-2.5 md:px-5 py-2.5 md:py-4 min-w-0">
+          <div class="min-w-0">
+            <div class="flex items-center gap-1 text-[9px] md:text-[11px] font-extrabold uppercase tracking-wider text-gray-400">
+              <svg id="streakHeaderIcon" class="h-3 w-3 md:h-3.5 md:w-3.5 shrink-0 text-emerald-400" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z"/>
               </svg>
-              <span>RACHA</span>
+              <span class="truncate">RACHA</span>
             </div>
-            <p id="streakValue" class="mt-1 text-2xl md:text-[26px] font-black tracking-tight text-emerald-400">--</p>
-            <span class="text-xs font-semibold text-gray-400">seguidos</span>
+            <p id="streakValue" class="mt-0.5 md:mt-1 text-sm sm:text-lg md:text-[26px] font-black tracking-tight text-emerald-400 leading-tight truncate">--</p>
+            <span class="block truncate text-[10px] md:text-xs font-semibold text-gray-400">seguidos</span>
           </div>
 
-          <div id="streakFlameBadge" class="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-emerald-500/10 text-emerald-400">
-            <svg class="h-7 w-7" fill="currentColor" viewBox="0 0 24 24">
+          <div id="streakFlameBadge" class="hidden sm:flex h-9 w-9 md:h-12 md:w-12 shrink-0 items-center justify-center rounded-xl md:rounded-2xl bg-emerald-500/10 text-emerald-400">
+            <svg class="h-5 w-5 md:h-7 md:w-7" fill="currentColor" viewBox="0 0 24 24">
               <path d="M12.5 2c.2 2.4-1.2 4.3-2.8 5.8-1.4 1.3-2.2 2.8-2.2 4.7a4.5 4.5 0 009 0c0-1.2-.5-2.3-1.2-3.2 1.8.6 3.7 2.4 3.7 5.2a7 7 0 01-14 0c0-3.1 1.7-5.5 3.6-7.3C10.2 5.6 11.7 3.9 12.5 2z"/>
             </svg>
           </div>
@@ -1135,10 +1155,10 @@
               </div>
             </div>
 
-            <div class="ml-2 flex shrink-0 items-center gap-2">
-              <div class="rounded-xl border px-2.5 md:px-3 py-1.5 text-right ${badgeColor}">
-                <span class="block text-sm md:text-base font-black leading-none">${metric.hitRate}%</span>
-                <span class="text-[9px] font-bold uppercase">${etiquetaModo}</span>
+            <div class="ml-2 flex shrink-0 items-center gap-1.5 md:gap-2">
+              <div class="flex flex-col items-center justify-center rounded-xl border px-2.5 md:px-3 py-1.5 text-center ${badgeColor}">
+                <span class="text-sm md:text-base font-black leading-none">${metric.hitRate}%</span>
+                <span class="mt-1 text-[9px] font-extrabold uppercase leading-none tracking-wider">${etiquetaModo}</span>
               </div>
               <span class="text-gray-500 text-sm">&rsaquo;</span>
             </div>
@@ -1340,13 +1360,13 @@
       const streakHeaderIcon = document.getElementById("streakHeaderIcon");
       const streakFlameBadge = document.getElementById("streakFlameBadge");
       if (lastOutcome) {
-        streakEl.className = `mt-1 text-2xl md:text-[26px] font-black tracking-tight ${isUnder ? "text-red-400" : "text-emerald-400"}`;
-        streakHeaderIcon.className = `h-3.5 w-3.5 ${isUnder ? "text-red-400" : "text-emerald-400"}`;
-        streakFlameBadge.className = `flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl ${isUnder ? "bg-red-500/10 text-red-400" : "bg-emerald-500/10 text-emerald-400"}`;
+        streakEl.className = `mt-0.5 md:mt-1 text-sm sm:text-lg md:text-[26px] font-black tracking-tight leading-tight truncate ${isUnder ? "text-red-400" : "text-emerald-400"}`;
+        streakHeaderIcon.className = `h-3 w-3 md:h-3.5 md:w-3.5 shrink-0 ${isUnder ? "text-red-400" : "text-emerald-400"}`;
+        streakFlameBadge.className = `hidden sm:flex h-9 w-9 md:h-12 md:w-12 shrink-0 items-center justify-center rounded-xl md:rounded-2xl ${isUnder ? "bg-red-500/10 text-red-400" : "bg-emerald-500/10 text-emerald-400"}`;
       } else {
-        streakEl.className = "mt-1 text-2xl md:text-[26px] font-black tracking-tight text-gray-300";
-        streakHeaderIcon.className = "h-3.5 w-3.5 text-gray-400";
-        streakFlameBadge.className = "flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-white/5 text-gray-400";
+        streakEl.className = "mt-0.5 md:mt-1 text-sm sm:text-lg md:text-[26px] font-black tracking-tight leading-tight truncate text-gray-300";
+        streakHeaderIcon.className = "h-3 w-3 md:h-3.5 md:w-3.5 shrink-0 text-gray-400";
+        streakFlameBadge.className = "hidden sm:flex h-9 w-9 md:h-12 md:w-12 shrink-0 items-center justify-center rounded-xl md:rounded-2xl bg-white/5 text-gray-400";
       }
 
       renderChart(dates, opps, vals, activeLine, state.ouMode);
@@ -1368,7 +1388,7 @@
 
       oddsArr.forEach(o => {
         const div = document.createElement("div");
-        div.className = "flex items-center justify-between gap-2.5 rounded-xl border border-white/10 bg-[#0d1512] px-3.5 py-2.5";
+        div.className = "rounded-xl border border-white/10 bg-[#0d1512] p-2";
 
         const overBoxStyle = !isUnder
           ? "border-emerald-500/45 bg-emerald-500/15 text-emerald-300"
@@ -1379,8 +1399,7 @@
           : "border-white/10 bg-[#121917] text-gray-200 hover:border-white/20";
 
         div.innerHTML = `
-          <span class="min-w-[78px] text-xs md:text-sm font-extrabold tracking-tight text-white">${o.book}</span>
-          <div class="grid flex-1 grid-cols-2 gap-2 font-mono text-xs font-bold">
+          <div class="grid grid-cols-2 gap-2 font-mono text-xs font-bold">
             <span class="rounded-lg border px-2.5 py-1.5 text-center ${overBoxStyle}">O ${formatDecimalOdd(o.over)}</span>
             <span class="rounded-lg border px-2.5 py-1.5 text-center ${underBoxStyle}">U ${formatDecimalOdd(o.under)}</span>
           </div>
@@ -1581,22 +1600,27 @@
       games.forEach(g => {
         const count = DATA.players.filter(p => p.gameId === g.id).length;
         const card = document.createElement("div");
-        card.className = "flex cursor-pointer items-center justify-between rounded-2xl border border-borderSubtle bg-bgCard p-4 md:p-5 transition hover:border-emerald-500/40";
+        card.className = "group flex cursor-pointer items-center justify-between gap-2.5 rounded-2xl border border-borderSubtle bg-bgCard p-3.5 md:p-5 transition hover:border-emerald-500/45 hover:bg-bgElevated/70 active:scale-[0.99]";
         card.innerHTML = `
-          <div>
-            <div class="flex items-center gap-2 text-base font-extrabold text-white">
-              <img src="${getTeamLogo(g.away)}" alt="${g.away}" class="h-6 w-6 object-contain" onerror="this.style.display='none'" />
-              <span>${g.awayName || g.away}</span>
-              <span class="text-xs font-bold text-gray-500">@</span>
-              <img src="${getTeamLogo(g.home)}" alt="${g.home}" class="h-6 w-6 object-contain" onerror="this.style.display='none'" />
-              <span>${g.homeName || g.home}</span>
+          <div class="min-w-0 flex-1">
+            <div class="flex flex-wrap items-center gap-1.5 text-sm md:text-base font-extrabold text-white">
+              <div class="flex items-center gap-1.5 min-w-0">
+                <img src="${getTeamLogo(g.away)}" alt="${g.away}" class="h-5 w-5 md:h-6 md:w-6 shrink-0 object-contain" onerror="this.style.display='none'" />
+                <span class="truncate">${g.awayName || g.away}</span>
+              </div>
+              <span class="text-[11px] font-bold text-gray-500">@</span>
+              <div class="flex items-center gap-1.5 min-w-0">
+                <img src="${getTeamLogo(g.home)}" alt="${g.home}" class="h-5 w-5 md:h-6 md:w-6 shrink-0 object-contain" onerror="this.style.display='none'" />
+                <span class="truncate">${g.homeName || g.home}</span>
+              </div>
             </div>
-            <p class="mt-1 text-xs text-gray-400">${g.time || "Horario por confirmar"} · Total OU: <span class="font-bold text-gray-200">${g.total || "--"}</span></p>
+            <p class="mt-1.5 text-[11px] md:text-xs text-gray-400">${g.time || "Horario por confirmar"} · Total OU: <span class="font-bold text-gray-200">${g.total || "--"}</span></p>
           </div>
-          <div class="text-right">
-            <span class="inline-block rounded-xl bg-emerald-500/15 px-3 py-1.5 text-xs font-bold text-emerald-300">
-              ${count} jug. &rsaquo;
-            </span>
+          <div class="shrink-0">
+            <div class="flex min-w-[66px] md:min-w-[78px] flex-col items-center justify-center rounded-2xl border border-emerald-500/30 bg-gradient-to-b from-emerald-500/20 to-emerald-500/10 px-2.5 md:px-3.5 py-1.5 md:py-2 text-center shadow-sm shadow-emerald-950/30 transition group-hover:border-emerald-400/50">
+              <span class="text-sm md:text-base font-black leading-none text-emerald-300">${count}</span>
+              <span class="mt-1 text-[9px] md:text-[10px] font-extrabold uppercase tracking-wide leading-none text-emerald-200/90">Jugadores</span>
+            </div>
           </div>
         `;
         card.onclick = () => {
@@ -1838,42 +1862,42 @@
         ).join("");
 
         const legEl = document.createElement("div");
-        legEl.className = "relative flex cursor-pointer items-center justify-between rounded-2xl border border-borderSubtle bg-bgBase/90 p-3 md:p-4 transition hover:border-emerald-500/45 hover:bg-bgElevated/80 active:scale-[0.99]";
+        legEl.className = "relative flex cursor-pointer items-center justify-between gap-2 rounded-2xl border border-borderSubtle bg-bgBase/90 p-2.5 md:p-4 transition hover:border-emerald-500/45 hover:bg-bgElevated/80 active:scale-[0.99]";
         legEl.innerHTML = `
-          <div class="flex min-w-0 items-center gap-3 md:gap-3.5">
-            <div class="relative h-12 w-12 md:h-14 md:w-14 shrink-0">
+          <div class="flex min-w-0 flex-1 items-center gap-2.5 md:gap-3.5">
+            <div class="relative h-10 w-10 md:h-14 md:w-14 shrink-0">
               <div class="h-full w-full overflow-hidden rounded-full border-2 ${isUnder ? "border-red-500/40" : "border-emerald-500/40"} bg-bgCard">
                 <img src="${getPlayerHeadshot(player.id)}" alt="${player.name}" class="h-full w-full object-cover object-top" onerror="this.style.display='none'" />
               </div>
-              <span class="absolute -top-1 -left-1 flex h-5 w-5 items-center justify-center rounded-full border border-borderSubtle bg-bgCard text-[10px] font-black text-emerald-400">
+              <span class="absolute -top-1 -left-1 flex h-4 w-4 md:h-5 md:w-5 items-center justify-center rounded-full border border-borderSubtle bg-bgCard text-[9px] md:text-[10px] font-black text-emerald-400">
                 ${idx + 1}
               </span>
-              <img src="${getTeamLogo(player.team)}" alt="${player.team}" class="absolute -bottom-0.5 -right-0.5 h-4 w-4 rounded-full bg-bgBase p-0.5 object-contain" onerror="this.style.display='none'" />
+              <img src="${getTeamLogo(player.team)}" alt="${player.team}" class="absolute -bottom-0.5 -right-0.5 h-3.5 w-3.5 md:h-4 md:w-4 rounded-full bg-bgBase p-0.5 object-contain" onerror="this.style.display='none'" />
             </div>
 
-            <div class="min-w-0">
-              <div class="flex items-center gap-1.5">
-                <p class="truncate text-sm md:text-base font-extrabold text-white">${player.name}</p>
-                <span class="shrink-0 rounded bg-bgElevated px-1.5 py-0.5 text-[10px] font-bold text-gray-300">${player.team || ""}</span>
+            <div class="min-w-0 flex-1">
+              <div class="flex flex-wrap items-center gap-1">
+                <p class="text-xs md:text-base font-extrabold leading-snug text-white break-words">${player.name}</p>
+                <span class="shrink-0 rounded bg-bgElevated px-1.5 py-0.5 text-[9px] md:text-[10px] font-bold text-gray-300">${player.team || ""}</span>
               </div>
-              <p class="truncate text-xs md:text-sm text-gray-300">
+              <p class="mt-0.5 text-[11px] md:text-sm leading-snug text-gray-300 break-words">
                 <span class="font-bold ${isUnder ? "text-red-300" : "text-emerald-300"}">${prefijoLinea} ${metric.line} ${STAT_SHORT[metric.statKey] || metric.statKey}</span>
                 <span class="text-gray-400"> · ${player.opponent || ""} · Prom ${metric.avg}</span>
               </p>
-              <div class="mt-1 flex items-center gap-1.5">
+              <div class="mt-1 flex flex-wrap items-center gap-1.5">
                 <div class="flex items-center gap-1">${dotsHtml}</div>
-                <span class="text-[10px] font-semibold text-gray-400">${metric.hits}/${metric.total} en U${state.windowSize}</span>
-                <span class="rounded bg-bgElevated px-1.5 py-0.5 font-mono text-[10px] font-bold text-gray-300">@${legOdd.toFixed(2)}</span>
+                <span class="text-[9px] md:text-[10px] font-semibold text-gray-400">${metric.hits}/${metric.total} en U${state.windowSize}</span>
+                <span class="rounded bg-bgElevated px-1.5 py-0.5 font-mono text-[9px] md:text-[10px] font-bold text-gray-300">@${legOdd.toFixed(2)}</span>
               </div>
             </div>
           </div>
 
-          <div class="ml-2 flex shrink-0 items-center gap-2">
-            <div class="rounded-xl border px-2.5 md:px-3 py-1.5 text-right ${badgeColor}">
-              <span class="block text-sm md:text-base font-black leading-none">${metric.hitRate}%</span>
-              <span class="text-[9px] font-bold uppercase">${etiquetaModo}</span>
+          <div class="flex shrink-0 items-center gap-1.5 md:gap-2">
+            <div class="rounded-xl border px-2 md:px-3 py-1 md:py-1.5 text-right ${badgeColor}">
+              <span class="block text-xs md:text-base font-black leading-none">${metric.hitRate}%</span>
+              <span class="text-[8px] md:text-[9px] font-bold uppercase">${etiquetaModo}</span>
             </div>
-            <span class="text-gray-500 text-sm">&rsaquo;</span>
+            <span class="text-gray-500 text-xs md:text-sm">&rsaquo;</span>
           </div>
         `;
 
