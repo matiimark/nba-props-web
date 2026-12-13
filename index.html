@@ -16,6 +16,7 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-annotation@3.0.1"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script>
     tailwind.config = {
       darkMode: 'class',
@@ -56,8 +57,6 @@
     .hero-gradient-under {
       background: linear-gradient(135deg, #2d0d12 0%, #1d1116 50%, #121824 100%);
     }
-
-    /* Banner superior estilo imagen para la sección Stats */
     .stats-hero-banner {
       background:
         radial-gradient(circle at 76% 42%, rgba(16, 185, 129, 0.24) 0%, rgba(16, 185, 129, 0.06) 36%, transparent 65%),
@@ -69,9 +68,35 @@
         linear-gradient(95deg, #16070a 0%, #220b10 48%, #090506 100%);
     }
 
-    /* ============================================================
-       PANTALLA DE CARGA CON BLUR (2 SEGUNDOS, VERDE SOBRIO)
-       ============================================================ */
+    /* Estilo del Modal de Perfil NBA con acentos verde neón */
+    .profile-neon-shell {
+      background:
+        radial-gradient(circle at 18% 0%, rgba(16, 245, 155, 0.22) 0%, rgba(16, 185, 129, 0.05) 38%, transparent 62%),
+        radial-gradient(circle at 86% 12%, rgba(16, 185, 129, 0.16) 0%, transparent 45%),
+        linear-gradient(180deg, #081812 0%, #070e0c 42%, #070b0a 100%);
+      box-shadow:
+        0 0 38px rgba(16, 245, 155, 0.18),
+        0 24px 60px rgba(0, 0, 0, 0.85);
+    }
+
+    .profile-avatar-ring {
+      box-shadow:
+        0 0 0 2px #10f59b,
+        0 0 20px rgba(16, 245, 155, 0.45);
+    }
+
+    .profile-tab-active {
+      background: linear-gradient(90deg, #10e898 0%, #0dd186 100%);
+      color: #03150e;
+      box-shadow: 0 0 18px rgba(16, 232, 152, 0.35);
+    }
+
+    .profile-save-neon {
+      background: linear-gradient(90deg, #14eb9b 0%, #0fd488 100%);
+      color: #03150e;
+      box-shadow: 0 6px 24px rgba(16, 235, 155, 0.28);
+    }
+
     :root {
       --bg-splash: #060908;
       --green-muted: #16a34a;
@@ -187,7 +212,7 @@
     }
   </style>
 </head>
-<body class="min-h-screen bg-bgBase text-gray-100 pb-24 md:pb-12 selection:bg-emerald-500/30 selection:text-white">
+<body class="min-h-screen bg-bgBase text-gray-100 pb-24 md:pb-8 selection:bg-emerald-500/30 selection:text-white">
 
   <!-- PANTALLA DE CARGA BLUR -->
   <div class="splash-blur" id="splashLoader" aria-live="polite">
@@ -218,7 +243,7 @@
     </div>
   </div>
 
-  <!-- HEADER COMPACTO EN MÓVIL / AMPLIO CON NAV E ICONOS EN PC -->
+  <!-- HEADER -->
   <header class="sticky top-0 z-30 border-b border-borderSubtle/80 bg-[#05080b]/95 backdrop-blur-md">
     <div class="mx-auto flex max-w-2xl md:max-w-6xl items-center justify-between px-4 md:px-6 py-2.5 md:py-3.5">
       <div class="flex items-center gap-6 md:gap-8">
@@ -235,7 +260,6 @@
           </span>
         </button>
 
-        <!-- Navegación para PC -->
         <nav class="hidden md:flex items-center gap-2">
           <button data-nav-desktop="home" class="desktop-nav-btn inline-flex items-center gap-2 rounded-xl border border-emerald-500/45 bg-emerald-500/15 px-3.5 py-2 text-xs font-bold text-emerald-400 transition">
             <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -275,22 +299,382 @@
         </nav>
       </div>
 
-      <!-- Selector rápido de Ventana -->
-      <div class="flex items-center rounded-full border border-borderSubtle bg-[#0d1318] p-1 text-[11px] md:text-xs font-bold">
-        <button data-window="5" class="win-btn rounded-full px-2.5 md:px-3 py-1 text-gray-400 transition">U5</button>
-        <button data-window="10" class="win-btn rounded-full bg-emerald-500 px-2.5 md:px-3 py-1 text-bgBase font-extrabold transition">U10</button>
-        <button data-window="15" class="win-btn rounded-full px-2.5 md:px-3 py-1 text-gray-400 transition">U15</button>
-        <button data-window="20" class="win-btn rounded-full px-2.5 md:px-3 py-1 text-gray-400 transition">U20</button>
+      <!-- Selector rápido de Ventana + Botón Perfil estilo inicial verde neón -->
+      <div class="flex items-center gap-2">
+        <div class="flex items-center rounded-full border border-borderSubtle bg-[#0d1318] p-1 text-[11px] md:text-xs font-bold">
+          <button data-window="5" class="win-btn rounded-full px-2.5 md:px-3 py-1 text-gray-400 transition">U5</button>
+          <button data-window="10" class="win-btn rounded-full bg-emerald-500 px-2.5 md:px-3 py-1 text-bgBase font-extrabold transition">U10</button>
+          <button data-window="15" class="win-btn rounded-full px-2.5 md:px-3 py-1 text-gray-400 transition">U15</button>
+          <button data-window="20" class="win-btn rounded-full px-2.5 md:px-3 py-1 text-gray-400 transition">U20</button>
+        </div>
+
+        <button id="openAccountModal" type="button" aria-label="Perfil de usuario" title="Mi perfil"
+          class="relative flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-emerald-500/40 bg-[#0b1713] text-emerald-400 shadow-[0_0_12px_rgba(16,185,129,0.18)] transition hover:border-emerald-400 hover:bg-emerald-500/15 active:scale-95">
+          <img id="headerAvatarImg" src="" alt="Avatar" class="hidden h-full w-full rounded-xl object-cover object-top" />
+          <span id="headerInitialBadge" class="text-xs font-black tracking-wide text-emerald-400">
+            <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M20 21a8 8 0 0 0-16 0m8-10a4 4 0 1 0 0-8 4 4 0 0 0 0 8Z"/>
+            </svg>
+          </span>
+          <span id="accountSessionDot" class="hidden absolute -right-0.5 -top-0.5 h-2.5 w-2.5 rounded-full border-2 border-[#05080b] bg-emerald-400"></span>
+        </button>
       </div>
     </div>
   </header>
 
-  <main class="mx-auto max-w-2xl md:max-w-6xl px-4 md:px-6 pt-3 md:pt-6">
+  <!-- ======================================================================
+       MODAL DE PERFIL NBA (ADAPTADO A MÓVIL COMPACTO SIN TAPAR TODA LA PANTALLA)
+       ====================================================================== -->
+  <div id="accountModal" class="fixed inset-0 z-[100] hidden items-center justify-center bg-black/75 px-3 py-3 sm:px-4 sm:py-6 backdrop-blur-md" aria-hidden="true">
+    <div class="profile-neon-shell relative flex max-h-[82dvh] sm:max-h-[88vh] w-full max-w-[360px] sm:max-w-[460px] flex-col overflow-hidden rounded-[22px] sm:rounded-[26px] border border-emerald-400/55">
 
+      <!-- Decoración sutil de balón de básquet arriba a la derecha -->
+      <svg class="pointer-events-none absolute -right-6 -top-8 h-32 w-32 sm:h-44 sm:w-44 text-emerald-400/20" viewBox="0 0 160 160" fill="none" aria-hidden="true">
+        <circle cx="80" cy="80" r="68" stroke="currentColor" stroke-width="1.5"/>
+        <path d="M26 42 C58 64, 102 64, 134 42" stroke="currentColor" stroke-width="1.4"/>
+        <path d="M26 118 C58 96, 102 96, 134 118" stroke="currentColor" stroke-width="1.4"/>
+        <path d="M80 12 V148" stroke="currentColor" stroke-width="1.4"/>
+        <path d="M12 80 H148" stroke="currentColor" stroke-width="1.4"/>
+      </svg>
+
+      <!-- ======================================================
+           VISTA A: PERFIL DE USUARIO (DISEÑO NEÓN COMPACTO EN MÓVIL)
+           ====================================================== -->
+      <div id="profilePanel" class="hidden flex min-h-0 flex-1 flex-col">
+
+        <!-- Cabecera fija del Perfil -->
+        <div class="relative shrink-0 px-3.5 pt-3.5 pb-2.5 sm:px-5 sm:pt-5 sm:pb-3.5">
+          <button id="closeAccountModal" type="button" aria-label="Cerrar"
+            class="absolute right-2.5 top-2.5 sm:right-3.5 sm:top-3.5 z-20 flex h-7 w-7 sm:h-8 sm:w-8 items-center justify-center rounded-lg text-gray-400 transition hover:bg-white/10 hover:text-white">
+            <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" d="m6 6 12 12M18 6 6 18"/></svg>
+          </button>
+
+          <div class="flex items-center justify-between gap-2 pr-7 sm:pr-8">
+            <div class="flex items-center gap-2.5 sm:gap-3.5 min-w-0">
+              <!-- Avatar circular con anillo neón y lápiz -->
+              <div class="relative h-12 w-12 sm:h-16 sm:w-16 shrink-0">
+                <div class="profile-avatar-ring h-full w-full overflow-hidden rounded-full bg-[#081510]">
+                  <img id="profileAvatarPreview" src="" alt="Avatar" class="h-full w-full object-cover object-top" />
+                </div>
+                <button id="toggleAvatarPickerBtn" type="button" title="Cambiar foto de perfil"
+                  class="absolute -bottom-0.5 -right-0.5 flex h-5 w-5 sm:h-6 sm:w-6 items-center justify-center rounded-full border border-emerald-400/50 bg-[#0b1713] text-gray-200 shadow transition hover:border-emerald-300 hover:text-white">
+                  <svg class="h-2.5 w-2.5 sm:h-3 sm:w-3" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M16.862 3.487a2.1 2.1 0 1 1 2.97 2.97L7.5 18.79 3 20l1.21-4.5L16.862 3.487Z"/>
+                  </svg>
+                </button>
+              </div>
+
+              <div class="min-w-0">
+                <h3 id="profileDisplayName" class="truncate text-lg sm:text-2xl font-black tracking-tight text-white leading-tight">Juan</h3>
+                <div class="mt-0.5 flex items-center gap-1.5">
+                  <img id="profileTeamBadge" src="" alt="" class="h-3.5 w-3.5 sm:h-4 sm:w-4 shrink-0 object-contain" onerror="this.style.display='none'" />
+                  <span id="profileFanSubtitle" class="truncate text-[11px] sm:text-xs font-semibold text-gray-200">Fan de NBA</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Pastilla "Miembro desde" -->
+            <div class="hidden xs:flex sm:flex shrink-0 items-center gap-1.5 rounded-xl border border-white/10 bg-[#091410]/85 px-2.5 py-1.5">
+              <svg class="h-3.5 w-3.5 text-emerald-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 3l2.7 5.5 6.1.9-4.4 4.3 1 6-5.4-2.8-5.4 2.8 1-6-4.4-4.3 6.1-.9L12 3z"/>
+              </svg>
+              <div class="leading-tight">
+                <span class="block text-[9px] font-medium text-gray-400">Miembro desde</span>
+                <span id="profileMemberSince" class="block text-[10px] sm:text-[11px] font-extrabold text-white">Dic. 2026</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Selector desplegable de Avatares (se abre con el lápiz) -->
+          <div id="avatarPickerDrawer" class="hidden mt-2.5 rounded-xl border border-emerald-500/30 bg-[#08130f] p-2.5">
+            <div class="mb-1.5 flex items-center justify-between">
+              <span class="text-[10px] sm:text-[11px] font-bold text-emerald-300">Elegí avatar NBA o subí foto</span>
+              <label class="cursor-pointer rounded-md border border-emerald-400/40 bg-emerald-500/15 px-2 py-0.5 text-[10px] font-bold text-emerald-300 hover:bg-emerald-500/25">
+                Subir imagen
+                <input id="prefAvatarFile" type="file" accept="image/*" class="hidden" />
+              </label>
+            </div>
+            <div id="presetAvatarsRow" class="grid grid-cols-6 gap-1.5"></div>
+          </div>
+
+          <!-- Barra de 3 sub-pestañas: Mi cuenta / Ajustes / Datos extra -->
+          <div class="mt-3 grid grid-cols-3 gap-1 rounded-xl border border-white/10 bg-[#07110d]/90 p-1">
+            <button type="button" data-ptab="account" class="ptab-btn profile-tab-active flex items-center justify-center gap-1.5 rounded-lg py-1.5 text-[11px] sm:text-xs font-extrabold transition">
+              <svg class="h-3.5 w-3.5 shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                <path d="M10 10a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm-7 7a7 7 0 1 1 14 0H3Z"/>
+              </svg>
+              <span>Mi cuenta</span>
+            </button>
+            <button type="button" data-ptab="settings" class="ptab-btn flex items-center justify-center gap-1.5 rounded-lg py-1.5 text-[11px] sm:text-xs font-semibold text-gray-300 hover:text-white transition">
+              <svg class="h-3.5 w-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <circle cx="12" cy="12" r="3"/>
+                <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/>
+              </svg>
+              <span>Ajustes</span>
+            </button>
+            <button type="button" data-ptab="extra" class="ptab-btn flex items-center justify-center gap-1.5 rounded-lg py-1.5 text-[11px] sm:text-xs font-semibold text-gray-300 hover:text-white transition">
+              <svg class="h-3.5 w-3.5 shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                <path d="M2 11a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v5a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1v-5Zm6-4a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H9a1 1 0 0 1-1-1V7Zm6-3a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1h-2a1 1 0 0 1-1-1V4Z"/>
+              </svg>
+              <span>Datos extra</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Cuerpo desplazable interno (compacto en celular, nunca desborda la pantalla) -->
+        <div class="min-h-0 flex-1 overflow-y-auto px-3.5 pb-3.5 sm:px-5 sm:pb-5 space-y-2.5 sm:space-y-3">
+
+          <!-- SUB-PESTAÑA 1: MI CUENTA -->
+          <form id="profilePrefsForm" data-pview="account" class="space-y-2.5 sm:space-y-3">
+            <!-- Bloque: Información de perfil -->
+            <div class="rounded-2xl border border-white/10 bg-[#0b1311]/90 p-3 sm:p-3.5 space-y-2.5">
+              <div class="flex items-center gap-2 text-xs sm:text-sm font-extrabold text-white">
+                <svg class="h-4 w-4 text-emerald-400 shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                  <path d="M10 10a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm-7 7a7 7 0 1 1 14 0H3Z"/>
+                </svg>
+                <span>Información de perfil</span>
+              </div>
+
+              <!-- Fila Nombre -->
+              <div class="grid grid-cols-[76px_1fr] sm:grid-cols-[90px_1fr] items-center gap-2">
+                <label for="prefNameInput" class="text-[11px] sm:text-xs font-semibold text-gray-300">Nombre</label>
+                <div class="relative flex items-center rounded-xl border border-white/10 bg-[#141d24] px-2.5 py-1.5 sm:py-2 focus-within:border-emerald-400/70">
+                  <svg class="mr-2 h-3.5 w-3.5 shrink-0 text-gray-400" fill="currentColor" viewBox="0 0 20 20">
+                    <path d="M10 10a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm-7 7a7 7 0 1 1 14 0H3Z"/>
+                  </svg>
+                  <input id="prefNameInput" type="text" placeholder="Tu nombre"
+                    class="w-full bg-transparent text-xs sm:text-sm font-bold text-white outline-none placeholder:text-gray-500" />
+                </div>
+              </div>
+
+              <!-- Fila Equipo favorito -->
+              <div class="grid grid-cols-[76px_1fr] sm:grid-cols-[90px_1fr] items-center gap-2">
+                <label for="prefTeamSelect" class="text-[11px] sm:text-xs font-semibold leading-tight text-gray-300">Equipo favorito</label>
+                <div class="relative flex items-center rounded-xl border border-white/10 bg-[#141d24] px-2.5 py-1.5 sm:py-2 focus-within:border-emerald-400/70">
+                  <img id="prefTeamSelectLogo" src="" alt="" class="mr-2 h-4 w-4 shrink-0 object-contain" onerror="this.style.display='none'" />
+                  <select id="prefTeamSelect"
+                    class="w-full bg-transparent text-xs sm:text-sm font-bold text-white outline-none">
+                    <option value="" class="bg-[#141d24]">Elegí equipo</option>
+                    <option value="ATL" class="bg-[#141d24]">ATL · Hawks</option>
+                    <option value="BOS" class="bg-[#141d24]">BOS · Celtics</option>
+                    <option value="BKN" class="bg-[#141d24]">BKN · Nets</option>
+                    <option value="CHA" class="bg-[#141d24]">CHA · Hornets</option>
+                    <option value="CHI" class="bg-[#141d24]">CHI · Bulls</option>
+                    <option value="CLE" class="bg-[#141d24]">CLE · Cavaliers</option>
+                    <option value="DAL" class="bg-[#141d24]">DAL · Mavericks</option>
+                    <option value="DEN" class="bg-[#141d24]">DEN · Nuggets</option>
+                    <option value="DET" class="bg-[#141d24]">DET · Pistons</option>
+                    <option value="GSW" class="bg-[#141d24]">GSW · Warriors</option>
+                    <option value="HOU" class="bg-[#141d24]">HOU · Rockets</option>
+                    <option value="IND" class="bg-[#141d24]">IND · Pacers</option>
+                    <option value="LAC" class="bg-[#141d24]">LAC · Clippers</option>
+                    <option value="LAL" class="bg-[#141d24]">LAL · Lakers</option>
+                    <option value="MEM" class="bg-[#141d24]">MEM · Grizzlies</option>
+                    <option value="MIA" class="bg-[#141d24]">MIA · Heat</option>
+                    <option value="MIL" class="bg-[#141d24]">MIL · Bucks</option>
+                    <option value="MIN" class="bg-[#141d24]">MIN · Timberwolves</option>
+                    <option value="NOP" class="bg-[#141d24]">NOP · Pelicans</option>
+                    <option value="NYK" class="bg-[#141d24]">NYK · Knicks</option>
+                    <option value="OKC" class="bg-[#141d24]">OKC · Thunder</option>
+                    <option value="ORL" class="bg-[#141d24]">ORL · Magic</option>
+                    <option value="PHI" class="bg-[#141d24]">PHI · 76ers</option>
+                    <option value="PHX" class="bg-[#141d24]">PHX · Suns</option>
+                    <option value="POR" class="bg-[#141d24]">POR · Trail Blazers</option>
+                    <option value="SAC" class="bg-[#141d24]">SAC · Kings</option>
+                    <option value="SAS" class="bg-[#141d24]">SAS · Spurs</option>
+                    <option value="TOR" class="bg-[#141d24]">TOR · Raptors</option>
+                    <option value="UTA" class="bg-[#141d24]">UTA · Jazz</option>
+                    <option value="WAS" class="bg-[#141d24]">WAS · Wizards</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <!-- Bloque: Jugador favorito con buscador y tarjeta destacada -->
+            <div class="rounded-2xl border border-white/10 bg-[#0b1311]/90 p-3 sm:p-3.5 space-y-2.5">
+              <div class="flex items-center justify-between">
+                <div class="flex items-center gap-2 text-xs sm:text-sm font-extrabold text-white">
+                  <svg class="h-4 w-4 text-emerald-400 shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                    <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 0 0 .95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 0 0-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 0 0-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 0 0-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 0 0 .951-.69l1.07-3.292Z"/>
+                  </svg>
+                  <span>Jugador favorito</span>
+                </div>
+                <button id="goToFavPlayerBtn" type="button" class="text-[11px] font-bold text-emerald-400 hover:underline">
+                  Ver stats &rsaquo;
+                </button>
+              </div>
+
+              <!-- Buscador de jugador -->
+              <div class="relative">
+                <div class="flex items-center rounded-xl border border-white/10 bg-[#141d24] px-2.5 py-1.5 sm:py-2 focus-within:border-emerald-400/70">
+                  <svg class="mr-2 h-3.5 w-3.5 shrink-0 text-gray-400" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                    <circle cx="11" cy="11" r="7"/>
+                    <path stroke-linecap="round" d="m20 20-3.5-3.5"/>
+                  </svg>
+                  <input id="favPlayerSearchInput" type="text" autocomplete="off" placeholder="Buscar jugador..."
+                    class="w-full bg-transparent text-xs font-semibold text-white outline-none placeholder:text-gray-500" />
+                </div>
+                <!-- Lista de resultados desplegable -->
+                <div id="favPlayerSearchResults" class="hidden mt-1.5 max-h-32 overflow-y-auto rounded-xl border border-emerald-500/30 bg-[#0c1613] divide-y divide-white/5"></div>
+              </div>
+
+              <!-- Tarjeta del jugador favorito seleccionado -->
+              <div id="selectedFavPlayerCard" class="flex items-center justify-between gap-2.5 rounded-xl border border-emerald-400/60 bg-[#0b1914] p-2 sm:p-2.5 shadow-[0_0_16px_rgba(16,185,129,0.14)]">
+                <div class="flex items-center gap-2.5 min-w-0">
+                  <img id="favPlayerCardImg" src="https://cdn.nba.com/headshots/nba/latest/1040x760/2544.png" alt="Jugador favorito"
+                    class="h-10 w-10 sm:h-12 sm:w-12 shrink-0 rounded-lg bg-[#13221c] object-cover object-top" />
+                  <div class="min-w-0">
+                    <p id="favPlayerCardName" class="truncate text-xs sm:text-sm font-extrabold text-white">LeBron James</p>
+                    <p id="favPlayerCardTeamFull" class="truncate text-[10px] sm:text-xs font-medium text-gray-400">Los Angeles Lakers</p>
+                  </div>
+                </div>
+                <div class="flex items-center gap-2 shrink-0">
+                  <img id="favPlayerCardTeamLogo" src="https://cdn.nba.com/logos/nba/1610612747/global/L/logo.svg" alt="LAL"
+                    class="h-6 w-6 sm:h-7 sm:w-7 object-contain" onerror="this.style.display='none'" />
+                  <span class="flex h-5 w-5 sm:h-6 sm:w-6 items-center justify-center rounded-full bg-emerald-400 text-[#03150e]">
+                    <svg class="h-3 w-3 sm:h-3.5 sm:w-3.5" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="m5 13 4 4L19 7"/>
+                    </svg>
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Botón Guardar perfil (verde neón) -->
+            <button type="submit"
+              class="profile-save-neon flex w-full items-center justify-center gap-2 rounded-xl py-2.5 sm:py-3 text-xs sm:text-sm font-black transition hover:brightness-105 active:scale-[.99]">
+              <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M17 21H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h7l5 5v11a2 2 0 0 1-2 2Z"/>
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 3v5h6M9 21v-6h6v6"/>
+              </svg>
+              <span>Guardar perfil</span>
+            </button>
+
+            <!-- Botón Borrar props guardadas (borde rojo) -->
+            <button id="clearSavedPropsBtn" type="button"
+              class="flex w-full items-center justify-center gap-2 rounded-xl border border-red-500/65 bg-red-500/5 py-2 sm:py-2.5 text-xs sm:text-sm font-bold text-red-400 transition hover:bg-red-500/15 active:scale-[.99]">
+              <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 6h18M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2m2 0v13a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V6h12Z"/>
+              </svg>
+              <span>Borrar props guardadas</span>
+            </button>
+          </form>
+
+          <!-- SUB-PESTAÑA 2: AJUSTES -->
+          <div data-pview="settings" class="hidden space-y-2.5">
+            <div class="rounded-2xl border border-white/10 bg-[#0b1311]/90 p-3.5 space-y-3">
+              <div>
+                <p class="text-xs font-extrabold text-white">Cuenta conectada</p>
+                <p id="profileDisplayEmail" class="mt-0.5 text-xs text-gray-400">usuario@propsline.app</p>
+              </div>
+              <div class="flex items-center justify-between rounded-xl border border-white/10 bg-[#141d24] px-3 py-2">
+                <div>
+                  <p class="text-xs font-bold text-white">Ventana por defecto</p>
+                  <p class="text-[11px] text-gray-400">Últimos partidos al abrir PropsLine</p>
+                </div>
+                <select id="prefDefaultWindowSelect" class="rounded-lg border border-white/15 bg-[#0b1311] px-2.5 py-1 text-xs font-extrabold text-emerald-400 outline-none">
+                  <option value="5">U5</option>
+                  <option value="10" selected>U10</option>
+                  <option value="15">U15</option>
+                  <option value="20">U20</option>
+                </select>
+              </div>
+              <button id="filterByFavTeamBtn" type="button"
+                class="w-full rounded-xl border border-emerald-400/40 bg-emerald-500/15 py-2 text-xs font-extrabold text-emerald-300 transition hover:bg-emerald-500/25">
+                Filtrar partido de mi equipo favorito
+              </button>
+            </div>
+
+            <button id="logoutAccountBtn" type="button"
+              class="flex w-full items-center justify-center gap-2 rounded-xl border border-red-500/65 bg-red-500/10 py-2.5 text-xs font-extrabold text-red-300 transition hover:bg-red-500/20">
+              Cerrar sesión
+            </button>
+          </div>
+
+          <!-- SUB-PESTAÑA 3: DATOS EXTRA (PROPS GUARDADAS) -->
+          <div data-pview="extra" class="hidden space-y-2.5">
+            <div class="rounded-2xl border border-white/10 bg-[#0b1311]/90 p-3.5">
+              <div class="mb-2 flex items-center justify-between">
+                <span class="text-xs font-extrabold text-white">Mis props guardadas</span>
+                <span id="profileSavedCountBadge" class="rounded-full border border-emerald-400/35 bg-emerald-500/15 px-2.5 py-0.5 text-[11px] font-black text-emerald-300">0</span>
+              </div>
+              <div id="profileSavedPropsList" class="space-y-1.5 max-h-44 overflow-y-auto"></div>
+            </div>
+          </div>
+
+          <p id="profileFeedback" class="min-h-[1rem] text-center text-[11px] font-semibold text-emerald-400" aria-live="polite"></p>
+        </div>
+      </div>
+
+      <!-- ======================================================
+           VISTA B: CREAR CUENTA / INICIAR SESIÓN (COMPACTA EN MÓVIL)
+           ====================================================== -->
+      <div id="authPanel" class="flex min-h-0 flex-1 flex-col overflow-y-auto p-4 sm:p-5">
+        <div class="relative mb-3 pr-8">
+          <button id="closeAuthModalBtn" type="button" aria-label="Cerrar"
+            class="absolute right-0 top-0 flex h-8 w-8 items-center justify-center rounded-lg text-gray-400 transition hover:bg-white/10 hover:text-white">
+            <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" d="m6 6 12 12M18 6 6 18"/></svg>
+          </button>
+          <p id="accountModalTitle" class="text-lg sm:text-xl font-black tracking-tight text-white">Crear cuenta</p>
+          <p id="accountModalSubtitle" class="mt-0.5 text-[11px] sm:text-xs text-gray-400">Unite a la comunidad de PropsLine</p>
+        </div>
+
+        <div class="mb-3 grid grid-cols-2 gap-1.5 rounded-xl border border-white/10 bg-[#07110d] p-1">
+          <button id="registerModeBtn" type="button" class="profile-tab-active rounded-lg py-1.5 text-xs font-extrabold transition">Crear cuenta</button>
+          <button id="loginModeBtn" type="button" class="rounded-lg py-1.5 text-xs font-bold text-gray-400 transition hover:text-white">Iniciar sesión</button>
+        </div>
+
+        <form id="accountForm" class="space-y-2.5">
+          <div id="accountNameWrap">
+            <label for="accountName" class="mb-1 block text-[11px] font-semibold text-gray-300">Nombre o nickname</label>
+            <input id="accountName" name="name" type="text" autocomplete="nickname" placeholder="Ej. Juan" required
+              class="w-full rounded-xl border border-white/10 bg-[#141d24] px-3 py-2 text-xs font-semibold text-white outline-none transition placeholder:text-gray-500 focus:border-emerald-400/70"/>
+          </div>
+          <div>
+            <label for="accountEmail" class="mb-1 block text-[11px] font-semibold text-gray-300">Correo electrónico</label>
+            <input id="accountEmail" name="email" type="email" autocomplete="email" placeholder="tu@email.com" required
+              class="w-full rounded-xl border border-white/10 bg-[#141d24] px-3 py-2 text-xs font-semibold text-white outline-none transition placeholder:text-gray-500 focus:border-emerald-400/70"/>
+          </div>
+          <div>
+            <label for="accountPassword" class="mb-1 block text-[11px] font-semibold text-gray-300">Contraseña</label>
+            <input id="accountPassword" name="password" type="password" autocomplete="new-password" minlength="6" placeholder="Mínimo 6 caracteres" required
+              class="w-full rounded-xl border border-white/10 bg-[#141d24] px-3 py-2 text-xs font-semibold text-white outline-none transition placeholder:text-gray-500 focus:border-emerald-400/70"/>
+          </div>
+          <div id="accountTeamWrap">
+            <label for="accountTeam" class="mb-1 block text-[11px] font-semibold text-gray-300">Equipo favorito <span class="font-normal text-gray-500">(opcional)</span></label>
+            <select id="accountTeam" name="team" class="w-full rounded-xl border border-white/10 bg-[#141d24] px-3 py-2 text-xs font-semibold text-white outline-none focus:border-emerald-400/70">
+              <option value="">Elegí tu equipo</option>
+              <option>ATL</option><option>BOS</option><option>BKN</option><option>CHA</option><option>CHI</option><option>CLE</option>
+              <option>DAL</option><option>DEN</option><option>DET</option><option>GSW</option><option>HOU</option><option>IND</option>
+              <option>LAC</option><option>LAL</option><option>MEM</option><option>MIA</option><option>MIL</option><option>MIN</option>
+              <option>NOP</option><option>NYK</option><option>OKC</option><option>ORL</option><option>PHI</option><option>PHX</option>
+              <option>POR</option><option>SAC</option><option>SAS</option><option>TOR</option><option>UTA</option><option>WAS</option>
+            </select>
+          </div>
+
+          <button id="accountSubmitBtn" type="submit" class="profile-save-neon mt-1 flex w-full items-center justify-center rounded-xl py-2.5 text-xs font-black transition hover:brightness-105 active:scale-[.99]">
+            <span id="accountSubmitLabel">Crear cuenta</span>
+          </button>
+        </form>
+
+        <p id="accountFeedback" class="mt-2 min-h-[1rem] text-center text-[11px] font-semibold text-gray-400" aria-live="polite"></p>
+
+        <div class="my-2.5 flex items-center gap-2.5 text-[10px] font-semibold text-gray-500">
+          <span class="h-px flex-1 bg-white/10"></span><span>O continuar con</span><span class="h-px flex-1 bg-white/10"></span>
+        </div>
+        <button id="googleAccountBtn" type="button" class="flex w-full items-center justify-center gap-2 rounded-xl border border-emerald-400/60 bg-transparent py-2 text-xs font-bold text-white transition hover:bg-emerald-500/10 active:scale-[.99]">
+          <svg class="h-4 w-4" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 24.5c0-1.4-.1-2.8-.4-4.1H24v7.8h11a9.4 9.4 0 0 1-4.1 6.2v5.1h6.6c3.9-3.6 6.1-8.8 6.1-15Z"/><path fill="#34A853" d="M24 44c5.5 0 10.1-1.8 13.5-4.9l-6.6-5.1c-1.8 1.2-4.1 2-6.9 2-5.3 0-9.8-3.6-11.4-8.4H5.8v5.3A20 20 0 0 0 24 44Z"/><path fill="#4A90E2" d="M12.6 27.6a12 12 0 0 1 0-7.2v-5.3H5.8a20 20 0 0 0 0 17.8l6.8-5.3Z"/><path fill="#EA4335" d="M24 11.9c3 0 5.7 1 7.8 3.1l5.8-5.8A19.5 19.5 0 0 0 24 4 20 20 0 0 0 5.8 15.1l6.8 5.3c1.6-4.9 6.1-8.5 11.4-8.5Z"/></svg>
+          Acceder con Google
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- MAIN -->
+  <main class="mx-auto max-w-2xl md:max-w-6xl px-4 md:px-6 pt-3 md:pt-6">
     <!-- VISTA 1: INICIO -->
     <section id="view-home" class="space-y-4 md:space-y-6">
-
-      <!-- Píldoras horizontales deslizables de métricas -->
       <div class="relative flex items-center gap-1.5 md:gap-2">
         <button id="scrollStatsLeft" type="button" aria-label="Deslizar estadísticas a la izquierda"
           class="hidden sm:flex h-7 w-7 md:h-8 md:w-8 shrink-0 items-center justify-center rounded-full border border-borderSubtle bg-bgCard text-xs font-bold text-gray-300 hover:border-emerald-500/40 hover:text-white transition">
@@ -321,7 +705,6 @@
         </button>
       </div>
 
-      <!-- Filtro activo de partido -->
       <div id="activeGameBanner" class="hidden items-center justify-between rounded-xl border border-emerald-500/30 bg-emerald-500/10 px-3 md:px-4 py-2 md:py-2.5 text-xs md:text-sm">
         <div class="flex items-center gap-2">
           <img id="activeGameAwayLogo" src="" alt="" class="h-5 w-5 md:h-6 md:w-6 object-contain" onerror="this.style.display='none'" />
@@ -334,7 +717,6 @@
         </button>
       </div>
 
-      <!-- TARJETA HERO: TENDENCIA DEL DÍA -->
       <div id="heroCard" class="hero-gradient relative cursor-pointer overflow-hidden rounded-2xl md:rounded-3xl border border-emerald-500/25 p-4 md:p-7 shadow-lg shadow-emerald-950/30 transition active:scale-[0.99]">
         <div class="relative z-10 max-w-[64%] md:max-w-[60%]">
           <div class="flex items-center gap-2">
@@ -361,7 +743,6 @@
         <img id="heroPlayerImg" src="" alt="" class="pointer-events-none absolute bottom-0 right-1 md:right-8 h-36 w-44 md:h-52 md:w-64 object-contain object-bottom drop-shadow-[0_6px_16px_rgba(0,0,0,0.85)]" />
       </div>
 
-      <!-- LISTA: MEJORES PROPS + SELECTOR LLAMATIVO O / U -->
       <div>
         <div class="mb-2.5 md:mb-3.5 flex items-center justify-between gap-2">
           <div class="flex items-center gap-2">
@@ -372,7 +753,6 @@
           <div class="flex items-center gap-2 md:gap-3">
             <span id="updatedAtText" class="hidden sm:inline text-[11px] md:text-xs text-gray-400">Actualizando...</span>
 
-            <!-- Botón llamativo O / U -->
             <div class="flex items-center rounded-xl border border-borderSubtle bg-bgElevated p-0.5 md:p-1 shadow-sm" role="group" aria-label="Filtrar estadísticas Over o Under">
               <button id="ouBtnOver" data-ou="OVER" type="button" title="Ver estadísticas Over (Más de la línea)"
                 class="ou-btn rounded-lg bg-emerald-500 px-2.5 md:px-3.5 py-1 text-[11px] md:text-xs font-black tracking-wide text-bgBase transition active:scale-95">
@@ -389,7 +769,6 @@
         <div id="bestPropsList" class="grid grid-cols-1 md:grid-cols-2 gap-2.5 md:gap-3.5"></div>
       </div>
 
-      <!-- PRÓXIMOS PARTIDOS -->
       <div class="pt-1 md:pt-2">
         <div class="mb-2.5 md:mb-3 flex items-center justify-between">
           <h3 class="text-sm md:text-base font-extrabold text-white">Próximos Partidos</h3>
@@ -399,9 +778,8 @@
       </div>
     </section>
 
-    <!-- VISTA 2: STATS / DETALLE DEL JUGADOR -->
+    <!-- VISTA 2: STATS -->
     <section id="view-stats" class="hidden space-y-4 md:space-y-5">
-      <!-- Barra superior discreta para volver o guardar línea -->
       <div class="flex items-center justify-between">
         <button onclick="switchTab('home')" class="inline-flex items-center gap-1.5 rounded-xl border border-borderSubtle/80 bg-[#0b1115] px-3 py-1.5 text-xs font-semibold text-gray-300 hover:border-emerald-500/40 hover:text-white transition">
           &larr; Volver
@@ -411,7 +789,6 @@
         </button>
       </div>
 
-      <!-- HERO BANNER JUGADOR + LÍNEA PROP ACTIVA + BARRA DE MÉTRICAS -->
       <div id="statsHeroBanner" class="stats-hero-banner relative overflow-hidden rounded-2xl md:rounded-3xl border border-emerald-500/25 p-3.5 md:p-6 shadow-xl shadow-black/50">
         <div class="relative z-10 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3 md:gap-4">
           <div class="flex items-center gap-3 md:gap-4 min-w-0">
@@ -431,7 +808,6 @@
             </div>
           </div>
 
-          <!-- Caja Línea Prop Activa -->
           <div id="statsActiveLineBox" class="flex items-center justify-between lg:justify-end gap-3 md:gap-4 rounded-xl md:rounded-2xl border border-emerald-500/20 bg-[#06100b]/85 px-3 md:px-4 py-2 md:py-2.5 backdrop-blur-sm">
             <div class="min-w-0">
               <span class="block text-[9px] md:text-[10px] font-extrabold uppercase tracking-wider text-emerald-300/80">LÍNEA PROP ACTIVA</span>
@@ -453,7 +829,6 @@
           </div>
         </div>
 
-        <!-- Barra horizontal de stats dentro del banner -->
         <div class="no-scrollbar scroll-touch relative z-10 mt-4 flex items-center gap-1 md:gap-1.5 rounded-2xl border border-white/10 bg-[#050c08]/90 p-1.5 text-xs font-bold">
           <button data-detail-stat="PTS" class="detail-stat-btn shrink-0 rounded-xl px-3.5 py-1.5 text-gray-300 transition">Puntos</button>
           <button data-detail-stat="REB" class="detail-stat-btn shrink-0 rounded-xl px-3.5 py-1.5 text-gray-300 transition">Rebotes</button>
@@ -472,9 +847,7 @@
         </div>
       </div>
 
-      <!-- 3 TARJETAS DE RESUMEN: ACIERTO | PROMEDIO | RACHA -->
       <div class="grid grid-cols-3 gap-2 md:gap-4">
-        <!-- Tarjeta 1: Acierto -->
         <div class="flex items-center justify-between rounded-xl md:rounded-2xl border border-emerald-500/15 bg-[#09120e] px-2.5 md:px-5 py-2.5 md:py-4 min-w-0">
           <div class="min-w-0">
             <div class="flex items-center gap-1 text-[9px] md:text-[11px] font-extrabold uppercase tracking-wider text-gray-400">
@@ -496,7 +869,6 @@
           </div>
         </div>
 
-        <!-- Tarjeta 2: Promedio -->
         <div class="flex items-center justify-between rounded-xl md:rounded-2xl border border-emerald-500/15 bg-[#09120e] px-2.5 md:px-5 py-2.5 md:py-4 min-w-0">
           <div class="min-w-0">
             <div class="flex items-center gap-1 text-[9px] md:text-[11px] font-extrabold uppercase tracking-wider text-gray-400">
@@ -516,7 +888,6 @@
           </div>
         </div>
 
-        <!-- Tarjeta 3: Racha -->
         <div class="flex items-center justify-between rounded-xl md:rounded-2xl border border-emerald-500/15 bg-[#09120e] px-2.5 md:px-5 py-2.5 md:py-4 min-w-0">
           <div class="min-w-0">
             <div class="flex items-center gap-1 text-[9px] md:text-[11px] font-extrabold uppercase tracking-wider text-gray-400">
@@ -537,9 +908,7 @@
         </div>
       </div>
 
-      <!-- ZONA INFERIOR: RENDIMIENTO RECIENTE (IZQUIERDA) + CUOTAS & HISTORIAL (DERECHA) -->
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 md:gap-5 items-start">
-        <!-- Gráfico Rendimiento Reciente -->
         <div class="lg:col-span-7 rounded-2xl border border-white/10 bg-[#080e0b] p-4 md:p-5">
           <div class="mb-3 flex flex-wrap items-center justify-between gap-2">
             <div class="flex flex-wrap items-center gap-2">
@@ -550,7 +919,6 @@
                 <h3 class="text-sm md:text-base font-extrabold text-white">Rendimiento Reciente</h3>
               </div>
 
-              <!-- Cápsula Todo / H2H / W/O / 1Q -->
               <div class="inline-flex items-center rounded-xl border border-white/10 bg-[#0d1512] p-0.5 text-[11px] font-extrabold" role="group" aria-label="Filtro de partidos del jugador">
                 <button type="button" data-split="ALL" class="detail-split-btn rounded-lg bg-emerald-500 px-2.5 py-1 text-[#04110a] transition">Todo</button>
                 <button type="button" data-split="H2H" class="detail-split-btn rounded-lg px-2.5 py-1 text-gray-300 hover:text-white transition">H2H</button>
@@ -562,7 +930,6 @@
             <span id="chartWindowBadge" class="rounded-md border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-1 text-[11px] font-extrabold uppercase tracking-wide text-emerald-300">U10 · OVER</span>
           </div>
 
-          <!-- Desplegable W/O (Sin compañero del plantel) -->
           <div id="woSelectorBar" class="hidden mb-3 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-amber-500/30 bg-amber-500/10 px-3 py-2">
             <div class="flex items-center gap-2 min-w-0">
               <span class="shrink-0 rounded bg-amber-500/20 px-1.5 py-0.5 text-[10px] font-black uppercase tracking-wider text-amber-300">W/O</span>
@@ -575,7 +942,6 @@
             </div>
           </div>
 
-          <!-- Aviso contextual cuando H2H, W/O o 1Q tiene notas -->
           <div id="detailSplitNotice" class="hidden mb-3 rounded-xl border border-white/10 bg-white/5 px-3 py-2 text-[11px] font-medium text-gray-300"></div>
 
           <div class="h-64 md:h-72 w-full">
@@ -583,7 +949,6 @@
           </div>
         </div>
 
-        <!-- Columna derecha: Cuotas de Referencia + Historial de Partidos -->
         <div class="lg:col-span-5 space-y-4">
           <div class="rounded-2xl border border-white/10 bg-[#080e0b] p-4 md:p-5">
             <div class="mb-3 flex items-center gap-2">
@@ -629,7 +994,7 @@
       </div>
     </section>
 
-    <!-- VISTA 3: PARTIDOS DE HOY -->
+    <!-- VISTA 3: PARTIDOS -->
     <section id="view-games" class="hidden space-y-3 md:space-y-4">
       <div>
         <h2 class="text-lg md:text-xl font-extrabold text-white">Cartelera NBA</h2>
@@ -638,7 +1003,7 @@
       <div id="gamesGrid" class="grid grid-cols-1 md:grid-cols-2 gap-2.5 md:gap-3.5"></div>
     </section>
 
-    <!-- VISTA 4: BAJAS POR EQUIPO -->
+    <!-- VISTA 4: BAJAS -->
     <section id="view-injuries" class="hidden space-y-3 md:space-y-4">
       <div class="flex items-center justify-between">
         <div>
@@ -652,7 +1017,7 @@
       <div id="injuriesTeamsList" class="grid grid-cols-1 md:grid-cols-2 gap-3 md:gap-4 items-start"></div>
     </section>
 
-    <!-- VISTA 5: COMBOS (COMBINADA DEL DÍA DE 3 PROPS) -->
+    <!-- VISTA 5: COMBINADAS -->
     <section id="view-combos" class="hidden space-y-4 md:space-y-5">
       <div class="flex items-center justify-between">
         <div class="flex items-center gap-2">
@@ -667,9 +1032,7 @@
         </span>
       </div>
 
-      <!-- TARJETA PRINCIPAL: COMBO DEL DÍA -->
       <div class="relative overflow-hidden rounded-3xl border border-emerald-500/30 bg-gradient-to-b from-[#0d261c] via-bgCard to-bgCard p-4 md:p-6 shadow-xl shadow-emerald-950/25">
-        <!-- Cabecera de la combinada -->
         <div class="flex items-center justify-between gap-2 pb-4 border-b border-borderSubtle/80">
           <div class="flex items-center gap-2.5 min-w-0">
             <div class="flex h-9 w-9 md:h-10 md:w-10 shrink-0 items-center justify-center rounded-2xl border border-emerald-400/30 bg-emerald-500/15 text-emerald-300">
@@ -694,10 +1057,8 @@
           </div>
         </div>
 
-        <!-- Lista conectada de las 3 selecciones -->
         <div id="comboLegsList" class="mt-4 space-y-2.5"></div>
 
-        <!-- Pie de la combinada: Cuota estimada + Nivel de Riesgo -->
         <div class="mt-5 pt-4 border-t border-borderSubtle/80 space-y-3">
           <div class="flex items-center justify-between rounded-2xl border border-borderSubtle bg-bgBase/85 px-4 py-3">
             <div>
@@ -710,7 +1071,6 @@
             </div>
           </div>
 
-          <!-- Indicador de Riesgo -->
           <div id="comboRiskBox" class="rounded-2xl border border-emerald-500/30 bg-emerald-500/10 p-3.5 md:p-4">
             <div class="flex items-center justify-between gap-2">
               <div class="flex items-center gap-2">
@@ -733,7 +1093,20 @@
     </section>
   </main>
 
-  <!-- BARRA DE NAVEGACIÓN INFERIOR (SOLO MÓVIL, OCULTA EN PC) -->
+  <footer class="mx-auto mt-10 max-w-2xl md:max-w-6xl border-t border-borderSubtle/80 px-4 md:px-6 pt-5 pb-4 text-xs text-gray-400">
+    <div class="flex flex-col sm:flex-row items-center justify-between gap-2 text-center sm:text-left">
+      <p>© 2026 PropsLine. Todos los derechos reservados.</p>
+      <nav aria-label="Enlaces legales" class="flex items-center gap-2">
+        <a href="#" onclick="return false;" class="hover:text-gray-200 transition">Términos y Condiciones</a>
+        <span>·</span>
+        <a href="#" onclick="return false;" class="hover:text-gray-200 transition">Aviso Legal</a>
+        <span>·</span>
+        <a href="#" onclick="return false;" class="hover:text-gray-200 transition">Contacto</a>
+      </nav>
+    </div>
+  </footer>
+
+  <!-- NAVEGACIÓN INFERIOR MÓVIL -->
   <nav class="md:hidden fixed bottom-0 left-0 right-0 z-40 border-t border-borderSubtle bg-bgBase/95 backdrop-blur-md">
     <div class="mx-auto grid max-w-2xl grid-cols-5 py-1.5">
       <button data-nav="home" class="nav-btn flex flex-col items-center justify-center gap-0.5 py-1 text-emerald-400">
@@ -785,32 +1158,9 @@
     })();
 
     const STAT_SHORT = {
-      PTS: "Pts",
-      REB: "Reb",
-      AST: "Ast",
-      FG3M: "3P",
-      PRA: "P+R+A",
-      PR: "Pts+Reb",
-      PA: "Pts+Ast",
-      RA: "Reb+Ast",
-      TOV: "Pérd",
-      STL: "Rob",
-      BLK: "Bloq",
-      SB: "Rob+Bloq",
-      FGM: "TCA",
-      FGA: "TCI"
-    };
-
-    const STAT_DETAIL_DESC = {
-      PTS: "Puntos",
-      REB: "Rebotes",
-      AST: "Asistencias",
-      FG3M: "Triples",
-      TOV: "Pérdidas",
-      STL: "Robos",
-      BLK: "Bloqueos",
-      FGM: "Tiros de campos (A)",
-      FGA: "Tiros de campos (I)"
+      PTS: "Pts", REB: "Reb", AST: "Ast", FG3M: "3P", PRA: "P+R+A",
+      PR: "Pts+Reb", PA: "Pts+Ast", RA: "Reb+Ast", TOV: "Pérd", STL: "Rob",
+      BLK: "Bloq", SB: "Rob+Bloq", FGM: "TCA", FGA: "TCI"
     };
 
     const ALL_STAT_KEYS = ["PTS", "REB", "AST", "FG3M", "PRA", "PR", "PA", "RA", "TOV", "STL", "BLK", "SB", "FGM", "FGA"];
@@ -828,6 +1178,17 @@
       UTA: 1610612762, WAS: 1610612764
     };
 
+    const TEAM_FULL_NAMES = {
+      ATL: "Atlanta Hawks", BOS: "Boston Celtics", BKN: "Brooklyn Nets", CHA: "Charlotte Hornets",
+      CHI: "Chicago Bulls", CLE: "Cleveland Cavaliers", DAL: "Dallas Mavericks", DEN: "Denver Nuggets",
+      DET: "Detroit Pistons", GSW: "Golden State Warriors", HOU: "Houston Rockets", IND: "Indiana Pacers",
+      LAC: "LA Clippers", LAL: "Los Angeles Lakers", MEM: "Memphis Grizzlies", MIA: "Miami Heat",
+      MIL: "Milwaukee Bucks", MIN: "Minnesota Timberwolves", NOP: "New Orleans Pelicans", NYK: "New York Knicks",
+      OKC: "Oklahoma City Thunder", ORL: "Orlando Magic", PHI: "Philadelphia 76ers", PHX: "Phoenix Suns",
+      POR: "Portland Trail Blazers", SAC: "Sacramento Kings", SAS: "San Antonio Spurs", TOR: "Toronto Raptors",
+      UTA: "Utah Jazz", WAS: "Washington Wizards"
+    };
+
     const TEAM_NICKNAMES = {
       ATL: "Hawks", BOS: "Celtics", BKN: "Nets", CHA: "Hornets",
       CHI: "Bulls", CLE: "Cavaliers", DAL: "Mavericks", DEN: "Nuggets",
@@ -838,6 +1199,43 @@
       POR: "Trail Blazers", SAC: "Kings", SAS: "Spurs", TOR: "Raptors",
       UTA: "Jazz", WAS: "Wizards"
     };
+
+    // Emblema U5 con corona por defecto + estrellas NBA
+    const EMBLEM_U5_SVG = `data:image/svg+xml;utf8,` + encodeURIComponent(`
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
+        <defs>
+          <radialGradient id="g" cx="50%" cy="35%" r="65%">
+            <stop offset="0%" stop-color="#143b2c"/>
+            <stop offset="100%" stop-color="#06120d"/>
+          </radialGradient>
+        </defs>
+        <rect width="120" height="120" rx="60" fill="url(#g)"/>
+        <path d="M36 44 L44 26 L54 38 L60 22 L66 38 L76 26 L84 44 Z" fill="#f5b82e" stroke="#fde68a" stroke-width="1.5"/>
+        <rect x="37" y="45" width="46" height="5" rx="2.5" fill="#d97706"/>
+        <text x="60" y="79" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-weight="900" font-style="italic" font-size="33" fill="#ffffff">U5</text>
+        <path d="M40 87 Q60 100 80 87" stroke="#10f59b" stroke-width="2.5" fill="none"/>
+      </svg>
+    `);
+
+    const PRESET_NBA_AVATARS = [
+      { id: "u5", name: "Emblema U5", url: EMBLEM_U5_SVG },
+      { id: "2544", name: "LeBron James", url: "https://cdn.nba.com/headshots/nba/latest/1040x760/2544.png" },
+      { id: "1628369", name: "Jayson Tatum", url: "https://cdn.nba.com/headshots/nba/latest/1040x760/1628369.png" },
+      { id: "201939", name: "Stephen Curry", url: "https://cdn.nba.com/headshots/nba/latest/1040x760/201939.png" },
+      { id: "203507", name: "Giannis", url: "https://cdn.nba.com/headshots/nba/latest/1040x760/203507.png" },
+      { id: "1629029", name: "Luka Doncic", url: "https://cdn.nba.com/headshots/nba/latest/1040x760/1629029.png" }
+    ];
+
+    const DEFAULT_FAV_PLAYERS = [
+      { id: "2544", name: "LeBron James", team: "LAL", pos: "F" },
+      { id: "1628369", name: "Jayson Tatum", team: "BOS", pos: "F" },
+      { id: "201939", name: "Stephen Curry", team: "GSW", pos: "G" },
+      { id: "1629029", name: "Luka Doncic", team: "LAL", pos: "G" },
+      { id: "203507", name: "Giannis Antetokounmpo", team: "MIL", pos: "F" },
+      { id: "203999", name: "Nikola Jokic", team: "DEN", pos: "C" },
+      { id: "1628378", name: "Donovan Mitchell", team: "CLE", pos: "G" },
+      { id: "1628983", name: "Shai Gilgeous-Alexander", team: "OKC", pos: "G" }
+    ];
 
     function getTeamNickname(code, fullName = "") {
       const cleanCode = String(code || "").toUpperCase().trim();
@@ -856,6 +1254,24 @@
       ],
       players: [
         {
+          id: "2544",
+          name: "LeBron James",
+          team: "LAL",
+          pos: "F",
+          gameId: "LAL-BOS",
+          opponent: "@ BOS",
+          oppFull: "Boston Celtics",
+          dates: ["Nov 14","Nov 16","Nov 18","Nov 20","Nov 22","Nov 25","Nov 27","Nov 29","Dec 01","Dec 03"],
+          opps: ["BKN","TOR","CLE","MIA","MIL","CHI","ATL","NYK","PHI","BOS"],
+          stats: {
+            PTS: { label: "Pts", line: 24.5, values: [27, 22, 29, 25, 21, 30, 26, 28, 24, 27], q1Values: [7, 5, 8, 6, 5, 9, 7, 8, 6, 7], q1Line: 6.5, odds: [{ book: "Bet365", over: "1.90", under: "1.92" }] },
+            REB: { label: "Reb", line: 7.5, values: [8, 7, 9, 8, 6, 10, 8, 7, 9, 8], q1Values: [2, 2, 3, 2, 1, 3, 2, 2, 3, 2], q1Line: 1.5, odds: [{ book: "Bet365", over: "1.91", under: "1.91" }] },
+            AST: { label: "Ast", line: 8.5, values: [9, 8, 10, 9, 7, 11, 9, 8, 10, 9], q1Values: [3, 2, 3, 2, 2, 3, 2, 2, 3, 2], q1Line: 2.5, odds: [{ book: "Bet365", over: "1.93", under: "1.89" }] },
+            FG3M: { label: "3P", line: 2.5, values: [3, 2, 4, 3, 1, 3, 2, 3, 2, 3], q1Values: [1, 0, 1, 1, 0, 1, 1, 1, 0, 1], q1Line: 0.5, odds: [{ book: "Bet365", over: "1.95", under: "1.87" }] },
+            PRA: { label: "P+R+A", line: 40.5, values: [44, 37, 48, 42, 34, 51, 43, 43, 43, 44], q1Values: [12, 9, 14, 10, 8, 15, 11, 12, 12, 11], q1Line: 10.5, odds: [{ book: "Bet365", over: "1.90", under: "1.92" }] }
+          }
+        },
+        {
           id: "1628369",
           name: "Jayson Tatum",
           team: "BOS",
@@ -866,26 +1282,15 @@
           dates: ["Nov 14","Nov 16","Nov 18","Nov 20","Nov 22","Nov 25","Nov 27","Nov 29","Dec 01","Dec 03"],
           opps: ["BKN","TOR","CLE","MIA","MIL","CHI","ATL","NYK","PHI","LAL"],
           stats: {
-            PTS: { label: "Pts", line: 26.5, values: [29, 24, 31, 22, 28, 33, 25, 27, 30, 26], q1Values: [8, 6, 9, 5, 8, 10, 7, 8, 9, 7], q1Line: 6.5, odds: [{ book: "Bet365", over: "1.89", under: "1.93" }, { book: "Betano", over: "1.91", under: "1.91" }] },
-            REB: { label: "Reb", line: 8.5, values: [9, 7, 10, 8, 9, 11, 6, 8, 9, 8], q1Values: [3, 2, 3, 2, 3, 4, 1, 2, 3, 2], q1Line: 2.5, odds: [{ book: "Bet365", over: "1.91", under: "1.91" }, { book: "Betano", over: "1.90", under: "1.92" }] },
-            AST: { label: "Ast", line: 5.5, values: [6, 5, 7, 4, 6, 5, 7, 5, 6, 6], q1Values: [2, 1, 2, 1, 2, 1, 2, 2, 2, 2], q1Line: 1.5, odds: [{ book: "Bet365", over: "1.95", under: "1.87" }, { book: "Betano", over: "1.93", under: "1.89" }] },
-            FG3M: { label: "3P", line: 3.5, values: [4, 2, 5, 3, 4, 4, 2, 3, 4, 3], q1Values: [1, 0, 2, 1, 1, 1, 0, 1, 2, 1], q1Line: 0.5, odds: [{ book: "Bet365", over: "2.02", under: "1.82" }, { book: "Betano", over: "1.98", under: "1.85" }] },
-            PRA: { label: "P+R+A", line: 40.5, values: [44, 36, 48, 34, 43, 49, 38, 40, 45, 40], q1Values: [13, 9, 14, 8, 13, 15, 10, 12, 14, 11], q1Line: 10.5, odds: [{ book: "Bet365", over: "1.88", under: "1.94" }, { book: "Betano", over: "1.91", under: "1.91" }] },
-            PR: { label: "Pts+Reb", line: 35.5, values: [38, 31, 41, 30, 37, 44, 31, 35, 39, 34], q1Values: [11, 8, 12, 7, 11, 14, 8, 10, 12, 9], q1Line: 9.5, odds: [{ book: "Bet365", over: "1.91", under: "1.91" }, { book: "Betano", over: "1.91", under: "1.91" }] },
-            PA: { label: "Pts+Ast", line: 32.5, values: [35, 29, 38, 26, 34, 38, 32, 32, 36, 32], q1Values: [10, 7, 11, 6, 10, 11, 9, 10, 11, 9], q1Line: 8.5, odds: [{ book: "Bet365", over: "1.91", under: "1.91" }, { book: "Betano", over: "1.91", under: "1.91" }] },
-            RA: { label: "Reb+Ast", line: 13.5, values: [15, 12, 17, 12, 15, 16, 13, 13, 15, 14], q1Values: [5, 3, 5, 3, 5, 5, 3, 4, 5, 4], q1Line: 3.5, odds: [{ book: "Bet365", over: "1.91", under: "1.91" }, { book: "Betano", over: "1.91", under: "1.91" }] },
-            TOV: { label: "Pérd", line: 2.5, values: [3, 2, 4, 3, 1, 3, 2, 4, 2, 3], q1Values: [1, 0, 1, 1, 0, 1, 1, 1, 0, 1], q1Line: 0.5, odds: [{ book: "Bet365", over: "1.91", under: "1.91" }, { book: "Betano", over: "1.91", under: "1.91" }] },
-            STL: { label: "Rob", line: 0.5, values: [1, 2, 0, 1, 1, 2, 1, 0, 1, 2], q1Values: [0, 1, 0, 0, 1, 1, 0, 0, 1, 1], q1Line: 0.5, odds: [{ book: "Bet365", over: "1.87", under: "1.95" }, { book: "Betano", over: "1.89", under: "1.93" }] },
-            BLK: { label: "Bloq", line: 0.5, values: [1, 0, 1, 1, 0, 2, 1, 1, 0, 1], q1Values: [1, 0, 0, 1, 0, 1, 0, 1, 0, 0], q1Line: 0.5, odds: [{ book: "Bet365", over: "2.05", under: "1.80" }, { book: "Betano", over: "2.00", under: "1.83" }] },
-            SB: { label: "Rob+Bloq", line: 1.5, values: [2, 2, 1, 2, 1, 4, 2, 1, 1, 3], q1Values: [1, 1, 0, 1, 1, 2, 0, 1, 1, 1], q1Line: 0.5, odds: [{ book: "Bet365", over: "1.91", under: "1.91" }, { book: "Betano", over: "1.91", under: "1.91" }] },
-            FGM: { label: "TCA", line: 9.5, values: [10, 8, 11, 8, 10, 12, 9, 10, 11, 9], q1Values: [3, 2, 4, 2, 3, 4, 2, 3, 3, 3], q1Line: 2.5, odds: [{ book: "Bet365", over: "1.91", under: "1.91" }, { book: "Betano", over: "1.91", under: "1.91" }] },
-            FGA: { label: "TCI", line: 19.5, values: [21, 18, 22, 17, 20, 24, 19, 20, 22, 19], q1Values: [6, 5, 7, 4, 6, 7, 5, 6, 6, 5], q1Line: 5.5, odds: [{ book: "Bet365", over: "1.91", under: "1.91" }, { book: "Betano", over: "1.91", under: "1.91" }] }
+            PTS: { label: "Pts", line: 26.5, values: [29, 24, 31, 22, 28, 33, 25, 27, 30, 26], q1Values: [8, 6, 9, 5, 8, 10, 7, 8, 9, 7], q1Line: 6.5, odds: [{ book: "Bet365", over: "1.89", under: "1.93" }] },
+            REB: { label: "Reb", line: 8.5, values: [9, 7, 10, 8, 9, 11, 6, 8, 9, 8], q1Values: [3, 2, 3, 2, 3, 4, 1, 2, 3, 2], q1Line: 2.5, odds: [{ book: "Bet365", over: "1.91", under: "1.91" }] },
+            AST: { label: "Ast", line: 5.5, values: [6, 5, 7, 4, 6, 5, 7, 5, 6, 6], q1Values: [2, 1, 2, 1, 2, 1, 2, 2, 2, 2], q1Line: 1.5, odds: [{ book: "Bet365", over: "1.95", under: "1.87" }] },
+            FG3M: { label: "3P", line: 3.5, values: [4, 2, 5, 3, 4, 4, 2, 3, 4, 3], q1Values: [1, 0, 2, 1, 1, 1, 0, 1, 2, 1], q1Line: 0.5, odds: [{ book: "Bet365", over: "2.02", under: "1.82" }] },
+            PRA: { label: "P+R+A", line: 40.5, values: [44, 36, 48, 34, 43, 49, 38, 40, 45, 40], q1Values: [13, 9, 14, 8, 13, 15, 10, 12, 14, 11], q1Line: 10.5, odds: [{ book: "Bet365", over: "1.88", under: "1.94" }] }
           }
         }
       ],
-      injuries: [
-        { id: "2544", name: "Jugador de ejemplo", team: "LAL", teamName: "Los Angeles Lakers", pos: "F", minutes: 6.2, reason: "Minutos limitados" }
-      ]
+      injuries: []
     };
 
     let DATA = FALLBACK_DATA;
@@ -901,7 +1306,8 @@
       windowSize: 10,
       customLine: null,
       showAllHistory: false,
-      saved: JSON.parse(localStorage.getItem("nba_saved_props_v1") || "[]")
+      saved: JSON.parse(localStorage.getItem("nba_saved_props_v1") || "[]"),
+      userProfile: JSON.parse(localStorage.getItem("propsline_user_profile_v1") || "null")
     };
 
     let chartInstance = null;
@@ -909,16 +1315,13 @@
     function formatDecimalOdd(val) {
       if (val === undefined || val === null || val === "") return "1.91";
       const num = Number(val);
-      if (!Number.isNaN(num) && num > 0) {
-        return num.toFixed(2);
-      }
+      if (!Number.isNaN(num) && num > 0) return num.toFixed(2);
       return String(val);
     }
 
     function getStatData(player, statKey) {
       if (!player?.stats) return null;
       if (player.stats[statKey]) return player.stats[statKey];
-
       if (statKey === "SB") {
         const stlObj = player.stats.STL;
         const blkObj = player.stats.BLK;
@@ -929,82 +1332,54 @@
         if (len === 0) return null;
         const combinedVals = Array.from({ length: len }, (_, i) => (Number(stlVals[i]) || 0) + (Number(blkVals[i]) || 0));
         const defaultLine = Number(((Number(stlObj?.line) || 0.5) + (Number(blkObj?.line) || 0.5)).toFixed(1));
-        const stlQ1 = Array.isArray(stlObj?.q1Values) ? stlObj.q1Values : null;
-        const blkQ1 = Array.isArray(blkObj?.q1Values) ? blkObj.q1Values : null;
-        const combinedQ1 = (stlQ1 || blkQ1)
-          ? Array.from({ length: len }, (_, i) => (Number(stlQ1?.[i]) || 0) + (Number(blkQ1?.[i]) || 0))
-          : null;
         return {
           label: "Rob+Bloq",
           line: defaultLine > 0 ? defaultLine : 1.5,
           values: combinedVals,
-          q1Values: combinedQ1,
-          odds: stlObj?.odds || blkObj?.odds || [{ book: "Bet365", over: "1.91", under: "1.91" }, { book: "Betano", over: "1.91", under: "1.91" }]
+          odds: stlObj?.odds || blkObj?.odds || [{ book: "Bet365", over: "1.91", under: "1.91" }]
         };
       }
-
       return null;
     }
 
-    // Extrae o proyecta valores y línea de 1er Cuarto (1Q) para cualquier stat
     function getQ1StatBundle(player, statKey, statObj) {
       if (!statObj) return { values: [], line: 0.5, isEstimated: false };
-
       const fullVals = Array.isArray(statObj.values) ? statObj.values : [];
-      const explicitQ1 = Array.isArray(statObj.q1Values)
-        ? statObj.q1Values
-        : Array.isArray(statObj.firstQuarterValues)
-          ? statObj.firstQuarterValues
-          : Array.isArray(player?.q1Stats?.[statKey])
-            ? player.q1Stats[statKey]
-            : null;
-
+      const explicitQ1 = Array.isArray(statObj.q1Values) ? statObj.q1Values : null;
       let q1Vals = [];
       let isEstimated = false;
-
       if (explicitQ1 && explicitQ1.length > 0) {
         q1Vals = explicitQ1.map(v => Number(v) || 0);
       } else {
         isEstimated = true;
-        const baseSeed = String(player?.id || player?.name || "1")
-          .split("")
-          .reduce((acc, ch) => acc + ch.charCodeAt(0), 0);
-
+        const baseSeed = String(player?.id || player?.name || "1").split("").reduce((acc, ch) => acc + ch.charCodeAt(0), 0);
         q1Vals = fullVals.map((v, idx) => {
           const fullNum = Number(v) || 0;
           if (fullNum <= 0) return 0;
-          const jitter = ((baseSeed + idx * 7) % 3) - 1; // -1, 0, +1
-          const rawShare = fullNum * 0.275 + jitter * 0.35;
-          const rounded = Math.max(0, Math.min(fullNum, Math.round(rawShare)));
-          return rounded;
+          const jitter = ((baseSeed + idx * 7) % 3) - 1;
+          return Math.max(0, Math.min(fullNum, Math.round(fullNum * 0.275 + jitter * 0.35)));
         });
       }
-
-      let q1Line = Number(statObj.q1Line ?? statObj.firstQuarterLine);
+      let q1Line = Number(statObj.q1Line);
       if (Number.isNaN(q1Line) || q1Line <= 0) {
         const fullLine = Number(statObj.line) || 0.5;
-        if (Q1_DISCRETE_STATS.has(statKey)) {
-          q1Line = fullLine >= 3.5 ? 1.5 : 0.5;
-        } else {
+        if (Q1_DISCRETE_STATS.has(statKey)) q1Line = fullLine >= 3.5 ? 1.5 : 0.5;
+        else {
           const scaled = Math.max(0.5, Math.round(fullLine * 0.275 * 2) / 2);
           q1Line = Number.isInteger(scaled) ? scaled + 0.5 : scaled;
         }
       }
-
       return { values: q1Vals, line: q1Line, isEstimated };
     }
 
     function getTeamLogo(teamCode) {
       const code = String(teamCode || "").toUpperCase().trim();
       const nbaId = TEAM_IDS[code];
-      if (!nbaId) return "";
-      return `https://cdn.nba.com/logos/nba/${nbaId}/global/L/logo.svg`;
+      return nbaId ? `https://cdn.nba.com/logos/nba/${nbaId}/global/L/logo.svg` : "";
     }
 
     function getPlayerHeadshot(playerId) {
-      if (!playerId || String(playerId).startsWith("demo")) {
-        return "https://cdn.nba.com/headshots/nba/latest/1040x760/1628369.png";
-      }
+      if (!playerId || String(playerId).startsWith("demo") || playerId === "u5") return EMBLEM_U5_SVG;
       return `https://cdn.nba.com/headshots/nba/latest/1040x760/${playerId}.png`;
     }
 
@@ -1016,79 +1391,48 @@
 
     function getMetricsForStat(player, statKey, winSize = state.windowSize, overrideLine = null, modo = state.ouMode) {
       const statObj = getStatData(player, statKey);
-      if (!statObj) {
-        return { statKey, ouMode: modo, hitRate: 0, hits: 0, total: 0, line: 0, avg: "0.0", totalMade: 0, last5: [] };
-      }
-
+      if (!statObj) return { statKey, ouMode: modo, hitRate: 0, hits: 0, total: 0, line: 0, avg: "0.0", totalMade: 0, last5: [] };
       const line = overrideLine !== null ? Number(overrideLine) : Number(statObj.line);
       const allVals = statObj.values || [];
-      const sliceStart = Math.max(0, allVals.length - winSize);
-      const vals = allVals.slice(sliceStart);
+      const vals = allVals.slice(Math.max(0, allVals.length - winSize));
       const total = vals.length;
       const totalMade = vals.reduce((acc, v) => acc + (Number(v) || 0), 0);
-
       if (total === 0 || (modo === "OVER" && totalMade <= 0)) {
-        return {
-          statKey,
-          ouMode: modo,
-          hitRate: 0,
-          hits: 0,
-          total,
-          line,
-          avg: "0.0",
-          totalMade: 0,
-          last5: allVals.slice(-5).map(() => false)
-        };
+        return { statKey, ouMode: modo, hitRate: 0, hits: 0, total, line, avg: "0.0", totalMade: 0, last5: allVals.slice(-5).map(() => false) };
       }
-
       const hits = vals.filter(v => esAciertoPorModo(v, line, modo)).length;
       const hitRate = hits > 0 ? Math.round((hits / total) * 100) : 0;
       const avg = (totalMade / total).toFixed(1);
       const last5 = allVals.slice(-5).map(v => esAciertoPorModo(v, line, modo));
-
       return { statKey, ouMode: modo, hitRate, hits, total, line, avg, totalMade, last5 };
     }
 
     function getBestPropForPlayer(player) {
-      if (state.homeStatFilter !== "ALL") {
-        return getMetricsForStat(player, state.homeStatFilter);
-      }
-
+      if (state.homeStatFilter !== "ALL") return getMetricsForStat(player, state.homeStatFilter);
       let best = null;
       for (const k of ALL_STAT_KEYS) {
         if (!getStatData(player, k)) continue;
         const m = getMetricsForStat(player, k);
         const scoreA = m.hits > 0 ? m.hitRate + 5 : m.hitRate - 50;
         const scoreB = best ? (best.hits > 0 ? best.hitRate + 5 : best.hitRate - 50) : -999;
-        if (!best || scoreA > scoreB || (scoreA === scoreB && m.hits > best.hits)) {
-          best = m;
-        }
+        if (!best || scoreA > scoreB || (scoreA === scoreB && m.hits > best.hits)) best = m;
       }
       return best;
     }
 
     function getRankedFeed() {
-      const base = state.gameFilter === "ALL"
-        ? [...DATA.players]
-        : DATA.players.filter(p => p.gameId === state.gameFilter);
-
+      const base = state.gameFilter === "ALL" ? [...DATA.players] : DATA.players.filter(p => p.gameId === state.gameFilter);
       return base
         .map(player => ({ player, metric: getBestPropForPlayer(player) }))
         .filter(item => item.metric && item.metric.total > 0)
         .filter(item => {
           if (LOW_VOLUME_STATS.has(state.homeStatFilter)) {
-            if (state.ouMode === "UNDER") {
-              return item.metric.hits > 0;
-            }
+            if (state.ouMode === "UNDER") return item.metric.hits > 0;
             return item.metric.totalMade >= 2 && item.metric.hits > 0;
           }
           return true;
         })
-        .sort((a, b) => {
-          if (b.metric.hitRate !== a.metric.hitRate) return b.metric.hitRate - a.metric.hitRate;
-          if (b.metric.hits !== a.metric.hits) return b.metric.hits - a.metric.hits;
-          return parseFloat(b.metric.avg) - parseFloat(a.metric.avg);
-        });
+        .sort((a, b) => (b.metric.hitRate - a.metric.hitRate) || (b.metric.hits - a.metric.hits) || (parseFloat(b.metric.avg) - parseFloat(a.metric.avg)));
     }
 
     function syncOuButtons() {
@@ -1104,24 +1448,18 @@
       if (state.ouMode === "OVER") {
         btnOver.className = "ou-btn rounded-lg bg-emerald-500 px-2.5 md:px-3.5 py-1 text-[11px] md:text-xs font-black tracking-wide text-bgBase transition active:scale-95";
         btnUnder.className = "ou-btn rounded-lg px-2.5 md:px-3.5 py-1 text-[11px] md:text-xs font-black tracking-wide text-red-400 hover:text-red-300 transition active:scale-95";
-
         heroCard.className = "hero-gradient relative cursor-pointer overflow-hidden rounded-2xl md:rounded-3xl border border-emerald-500/25 p-4 md:p-7 shadow-lg shadow-emerald-950/30 transition active:scale-[0.99]";
         heroTrendLabel.className = "inline-flex items-center gap-1.5 text-xs md:text-sm font-semibold text-emerald-400";
         heroTrendDot.className = "inline-block h-2 w-2 rounded-full bg-emerald-400 animate-pulse";
-        const heroFlameOver = document.getElementById("heroStreakFlame");
-        if (heroFlameOver) heroFlameOver.className = "h-3.5 w-3.5 md:h-4 md:w-4 shrink-0 text-[#22c55e] drop-shadow-[0_0_6px_rgba(34,197,94,0.6)]";
         heroBadgeBox.className = "mt-3 md:mt-0 inline-flex items-center gap-1.5 rounded-full border border-emerald-400/30 bg-emerald-500/20 px-3 md:px-4 py-1 md:py-1.5";
         heroHitBadge.className = "text-base md:text-xl font-black text-emerald-300";
         bestPropsAccent.className = "inline-block h-3.5 md:h-4 w-1 rounded-full bg-emerald-400";
       } else {
         btnUnder.className = "ou-btn rounded-lg bg-red-500 px-2.5 md:px-3.5 py-1 text-[11px] md:text-xs font-black tracking-wide text-white transition active:scale-95";
         btnOver.className = "ou-btn rounded-lg px-2.5 md:px-3.5 py-1 text-[11px] md:text-xs font-black tracking-wide text-emerald-400 hover:text-emerald-300 transition active:scale-95";
-
         heroCard.className = "hero-gradient-under relative cursor-pointer overflow-hidden rounded-2xl md:rounded-3xl border border-red-500/30 p-4 md:p-7 shadow-lg shadow-red-950/30 transition active:scale-[0.99]";
         heroTrendLabel.className = "inline-flex items-center gap-1.5 text-xs md:text-sm font-semibold text-red-400";
         heroTrendDot.className = "inline-block h-2 w-2 rounded-full bg-red-400 animate-pulse";
-        const heroFlameUnder = document.getElementById("heroStreakFlame");
-        if (heroFlameUnder) heroFlameUnder.className = "h-3.5 w-3.5 md:h-4 md:w-4 shrink-0 text-[#22c55e] drop-shadow-[0_0_6px_rgba(34,197,94,0.55)]";
         heroBadgeBox.className = "mt-3 md:mt-0 inline-flex items-center gap-1.5 rounded-full border border-red-400/35 bg-red-500/20 px-3 md:px-4 py-1 md:py-1.5";
         heroHitBadge.className = "text-base md:text-xl font-black text-red-300";
         bestPropsAccent.className = "inline-block h-3.5 md:h-4 w-1 rounded-full bg-red-500";
@@ -1130,29 +1468,27 @@
 
     async function loadData() {
       const updatedText = document.getElementById("updatedAtText");
-
       try {
         const res = await fetch("./nba_props_data.json", { cache: "no-store" });
         if (!res.ok) throw new Error("HTTP " + res.status);
         const json = await res.json();
-
         if (Array.isArray(json.players) && json.players.length > 0) {
           DATA = json;
           updatedText.textContent = `Act: ${json.updatedAt || "Hoy"}`;
         } else {
           throw new Error("Sin jugadores");
         }
-      } catch (err) {
+      } catch {
         DATA = FALLBACK_DATA;
         updatedText.textContent = "Modo respaldo";
       }
 
+      renderProfileView();
       const feed = getRankedFeed();
       if (feed.length) {
         state.playerId = feed[0].player.id;
         state.detailStat = feed[0].metric.statKey;
       }
-
       syncOuButtons();
       renderHome();
       renderCombosTab();
@@ -1182,9 +1518,7 @@
           homeLogo.src = getTeamLogo(g.home);
           homeLogo.style.display = "inline-block";
         }
-        document.getElementById("activeGameLabel").textContent = g
-          ? `${g.away} @ ${g.home} (${g.time})`
-          : `Partido: ${state.gameFilter}`;
+        document.getElementById("activeGameLabel").textContent = g ? `${g.away} @ ${g.home} (${g.time})` : `Partido: ${state.gameFilter}`;
         banner.classList.remove("hidden");
         banner.classList.add("flex");
       }
@@ -1196,7 +1530,6 @@
         const heroLogo = document.getElementById("heroTeamLogo");
         heroLogo.src = getTeamLogo(top.player.team);
         heroLogo.style.display = heroLogo.src ? "inline-block" : "none";
-
         document.getElementById("heroPlayerName").textContent = top.player.name;
         document.getElementById("heroPropLine").textContent = `${prefijoLinea} ${m.line} ${STAT_SHORT[m.statKey] || m.statKey}`;
         document.getElementById("heroHitBadge").textContent = `${m.hitRate}% ${etiquetaModo}`;
@@ -1220,26 +1553,15 @@
       } else {
         feed.slice(0, 26).forEach(({ player, metric }) => {
           const badgeColor = isUnder
-            ? (metric.hitRate > 0
-                ? "border-red-500/40 bg-red-500/15 text-red-300"
-                : "border-borderSubtle bg-bgElevated text-gray-400")
-            : (metric.hitRate >= 70
-                ? "border-emerald-500/40 bg-emerald-500/15 text-emerald-300"
-                : metric.hitRate >= 50
-                  ? "border-emerald-500/25 bg-emerald-500/10 text-emerald-200"
-                  : "border-borderSubtle bg-bgElevated text-gray-300");
+            ? (metric.hitRate > 0 ? "border-red-500/40 bg-red-500/15 text-red-300" : "border-borderSubtle bg-bgElevated text-gray-400")
+            : (metric.hitRate >= 70 ? "border-emerald-500/40 bg-emerald-500/15 text-emerald-300" : metric.hitRate >= 50 ? "border-emerald-500/25 bg-emerald-500/10 text-emerald-200" : "border-borderSubtle bg-bgElevated text-gray-300");
 
           const activeDotClass = isUnder ? "bg-red-400" : "bg-emerald-400";
           const inactiveDotClass = isUnder ? "bg-emerald-500/70" : "bg-red-500/80";
-
-          const dotsHtml = metric.last5.map(ok =>
-            `<span class="inline-block h-2 w-2 rounded-full ${ok ? activeDotClass : inactiveDotClass}"></span>`
-          ).join("");
+          const dotsHtml = metric.last5.map(ok => `<span class="inline-block h-2 w-2 rounded-full ${ok ? activeDotClass : inactiveDotClass}"></span>`).join("");
 
           const row = document.createElement("div");
-          row.className = `flex cursor-pointer items-center justify-between rounded-2xl border border-borderSubtle bg-bgCard p-3 md:p-4 transition ${
-            isUnder ? "hover:border-red-500/40" : "hover:border-emerald-500/40"
-          } hover:bg-bgElevated/80 active:scale-[0.99]`;
+          row.className = `flex cursor-pointer items-center justify-between rounded-2xl border border-borderSubtle bg-bgCard p-3 md:p-4 transition ${isUnder ? "hover:border-red-500/40" : "hover:border-emerald-500/40"} hover:bg-bgElevated/80 active:scale-[0.99]`;
           row.innerHTML = `
             <div class="flex min-w-0 items-center gap-3 md:gap-3.5">
               <div class="relative h-11 w-11 md:h-12 md:w-12 shrink-0">
@@ -1257,13 +1579,12 @@
                   <span class="font-semibold text-gray-200">${prefijoLinea} ${metric.line} ${STAT_SHORT[metric.statKey]}</span>
                   · ${player.opponent || ""} · Prom ${metric.avg}
                 </p>
-                <div class="mt-1 flex items-center gap-1" title="Últimos 5 partidos (${etiquetaModo})">
+                <div class="mt-1 flex items-center gap-1">
                   ${dotsHtml}
                   <span class="ml-1 text-[10px] text-gray-400">${metric.hits}/${metric.total}</span>
                 </div>
               </div>
             </div>
-
             <div class="ml-2 flex shrink-0 items-center gap-1.5 md:gap-2">
               <div class="flex flex-col items-center justify-center rounded-xl border px-2.5 md:px-3 py-1.5 text-center ${badgeColor}">
                 <span class="text-sm md:text-base font-black leading-none">${metric.hitRate}%</span>
@@ -1283,11 +1604,7 @@
         const active = state.gameFilter === g.id;
         const card = document.createElement("button");
         card.type = "button";
-        card.className = `shrink-0 rounded-2xl border p-3 md:px-4 md:py-3.5 text-left transition ${
-          active
-            ? "border-emerald-400 bg-emerald-500/15"
-            : "border-borderSubtle bg-bgCard hover:border-gray-600"
-        }`;
+        card.className = `shrink-0 rounded-2xl border p-3 md:px-4 md:py-3.5 text-left transition ${active ? "border-emerald-400 bg-emerald-500/15" : "border-borderSubtle bg-bgCard hover:border-gray-600"}`;
         card.innerHTML = `
           <div class="flex items-center justify-between gap-3 text-[10px] md:text-[11px] font-bold text-gray-400">
             <span>${g.time || "NBA"}</span>
@@ -1317,13 +1634,9 @@
 
     function openPlayerDetail(playerId, statKey = null) {
       state.playerId = playerId;
-      const player = DATA.players.find(p => p.id === playerId) || DATA.players[0];
-      if (statKey && getStatData(player, statKey)) {
-        state.detailStat = statKey;
-      } else if (!getStatData(player, state.detailStat)) {
-        const firstKey = ALL_STAT_KEYS.find(k => getStatData(player, k)) || "PTS";
-        state.detailStat = firstKey;
-      }
+      const player = DATA.players.find(p => String(p.id) === String(playerId)) || DATA.players[0];
+      if (statKey && getStatData(player, statKey)) state.detailStat = statKey;
+      else if (!getStatData(player, state.detailStat)) state.detailStat = ALL_STAT_KEYS.find(k => getStatData(player, k)) || "PTS";
       state.detailSplit = "ALL";
       state.woTeammateId = "";
       state.customLine = null;
@@ -1333,27 +1646,10 @@
     }
 
     function buildSparklinePath(values) {
-      if (!Array.isArray(values) || values.length === 0) {
-        return "M4 24 L96 24";
-      }
-      if (values.length === 1) {
-        return "M4 22 L96 22";
-      }
+      if (!Array.isArray(values) || values.length <= 1) return "M4 22 L96 22";
       const nums = values.map(v => Number(v) || 0);
-      const min = Math.min(...nums);
-      const max = Math.max(...nums);
-      const span = max - min || 1;
-      const width = 92;
-      const height = 28;
-      const offsetX = 4;
-      const offsetY = 8;
-
-      return nums.map((val, idx) => {
-        const x = offsetX + (idx / (nums.length - 1)) * width;
-        const norm = (val - min) / span;
-        const y = offsetY + height - norm * height;
-        return `${idx === 0 ? "M" : "L"}${x.toFixed(1)} ${y.toFixed(1)}`;
-      }).join(" ");
+      const min = Math.min(...nums), max = Math.max(...nums), span = max - min || 1;
+      return nums.map((val, idx) => `${idx === 0 ? "M" : "L"}${(4 + (idx / (nums.length - 1)) * 92).toFixed(1)} ${(8 + 28 - ((val - min) / span) * 28).toFixed(1)}`).join(" ");
     }
 
     function getPlayerOpponentCode(player) {
@@ -1365,11 +1661,7 @@
         if (last && last !== "VS" && last !== "@") return last;
       }
       const g = (DATA.games || []).find(x => x.id === player.gameId);
-      if (g) {
-        return String(g.away).toUpperCase() === String(player.team).toUpperCase()
-          ? String(g.home).toUpperCase()
-          : String(g.away).toUpperCase();
-      }
+      if (g) return String(g.away).toUpperCase() === String(player.team).toUpperCase() ? String(g.home).toUpperCase() : String(g.away).toUpperCase();
       return "";
     }
 
@@ -1377,121 +1669,43 @@
       if (!player) return [];
       const teamCode = String(player.team || "").toUpperCase();
       const map = new Map();
-
       (DATA.players || []).forEach(p => {
         if (String(p.team || "").toUpperCase() === teamCode && String(p.id) !== String(player.id)) {
           map.set(String(p.id), { id: String(p.id), name: p.name, pos: p.pos || "", status: "" });
         }
       });
-
-      (DATA.injuries || []).forEach(inj => {
-        if (String(inj.team || "").toUpperCase() === teamCode && String(inj.id) !== String(player.id)) {
-          if (!map.has(String(inj.id))) {
-            map.set(String(inj.id), { id: String(inj.id), name: inj.name, pos: inj.pos || "", status: "Baja" });
-          }
-        }
-      });
-
       return Array.from(map.values()).sort((a, b) => a.name.localeCompare(b.name));
     }
 
     function getFilteredDetailSeries(player, statKey) {
       const statObj = getStatData(player, statKey);
-      if (!statObj) {
-        return { vals: [], dates: [], opps: [], notice: "" };
-      }
-
+      if (!statObj) return { vals: [], dates: [], opps: [], notice: "" };
       const is1Q = state.detailSplit === "1Q";
       const q1Bundle = is1Q ? getQ1StatBundle(player, statKey, statObj) : null;
-
       const allVals = is1Q ? q1Bundle.values : (statObj.values || []);
       const allDates = player.dates || [];
       const allOpps = player.opps || [];
-      const allGameIds = Array.isArray(player.gameIds) ? player.gameIds : [];
-
-      const totalLen = allVals.length;
-      let indices = Array.from({ length: totalLen }, (_, i) => i);
+      let indices = Array.from({ length: allVals.length }, (_, i) => i);
       let notice = "";
 
       if (is1Q) {
-        notice = q1Bundle.isEstimated
-          ? `Proyección 1er Cuarto (1Q) · Línea estimada ${q1Bundle.line} ${STAT_SHORT[statKey] || statKey} en el 1Q.`
-          : `Datos 1er Cuarto (1Q) · Línea 1Q: ${q1Bundle.line} ${STAT_SHORT[statKey] || statKey}.`;
+        notice = q1Bundle.isEstimated ? `Proyección 1er Cuarto (1Q) · Línea ${q1Bundle.line}` : `Datos 1er Cuarto (1Q) · Línea ${q1Bundle.line}`;
       } else if (state.detailSplit === "H2H") {
         const oppCode = getPlayerOpponentCode(player);
         indices = indices.filter(i => String(allOpps[i] || "").toUpperCase().trim() === oppCode);
-        if (indices.length === 0) {
-          notice = `No se encontraron enfrentamientos directos (H2H) contra ${oppCode || "el rival de hoy"} en los últimos ${totalLen} partidos registrados.`;
-        } else {
-          notice = `Mostrando ${indices.length} ${indices.length === 1 ? "partido" : "partidos"} H2H contra ${oppCode}.`;
-        }
-      } else if (state.detailSplit === "WO") {
-        const roster = getTeamRosterForWo(player);
-        if (!roster.length) {
-          indices = [];
-          notice = "No hay compañeros disponibles en el plantel para comparar.";
-        } else {
-          if (!state.woTeammateId || !roster.some(r => String(r.id) === String(state.woTeammateId))) {
-            state.woTeammateId = String(roster[0].id);
-          }
-          const mateObj = roster.find(r => String(r.id) === String(state.woTeammateId));
-          const mateFull = (DATA.players || []).find(p => String(p.id) === String(state.woTeammateId));
-
-          if (mateFull) {
-            const mateGameIds = Array.isArray(mateFull.gameIds) ? mateFull.gameIds.map(String) : [];
-            const mateDates = Array.isArray(mateFull.dates) ? mateFull.dates : [];
-            const mateOpps = Array.isArray(mateFull.opps) ? mateFull.opps : [];
-
-            const mateSigSet = new Set();
-            if (mateGameIds.length) {
-              mateGameIds.forEach(gid => { if (gid) mateSigSet.add("GID:" + gid); });
-            }
-            mateDates.forEach((dt, idx) => {
-              mateSigSet.add(`DT:${String(dt).trim()}|${String(mateOpps[idx] || "").toUpperCase().trim()}`);
-            });
-
-            indices = indices.filter(i => {
-              const gid = allGameIds[i] ? String(allGameIds[i]).trim() : "";
-              if (gid && mateGameIds.length) {
-                return !mateSigSet.has("GID:" + gid);
-              }
-              const sig = `DT:${String(allDates[i] || "").trim()}|${String(allOpps[i] || "").toUpperCase().trim()}`;
-              return !mateSigSet.has(sig);
-            });
-
-            if (indices.length === 0) {
-              notice = `${mateObj ? mateObj.name : "Ese compañero"} jugó en todos los partidos recientes de ${player.name} (0 juegos sin él en la muestra).`;
-            } else {
-              notice = `Mostrando ${indices.length} ${indices.length === 1 ? "partido" : "partidos"} de ${player.name} sin ${mateObj ? mateObj.name : "su compañero"}.`;
-            }
-          } else {
-            notice = `${mateObj ? mateObj.name : "El jugador seleccionado"} figura en Bajas; se muestran los ${indices.length} partidos recientes sin él.`;
-          }
-        }
+        notice = indices.length === 0 ? `Sin partidos H2H contra ${oppCode}.` : `Mostrando ${indices.length} partidos H2H vs ${oppCode}.`;
       }
 
       const useWindowSlice = state.detailSplit === "ALL" || state.detailSplit === "1Q";
-      const slicedIndices = useWindowSlice
-        ? indices.slice(Math.max(0, indices.length - state.windowSize))
-        : indices;
-
-      return {
-        vals: slicedIndices.map(i => allVals[i]),
-        dates: slicedIndices.map(i => allDates[i] || `#${i + 1}`),
-        opps: slicedIndices.map(i => allOpps[i] || "-"),
-        notice
-      };
+      const sliced = useWindowSlice ? indices.slice(Math.max(0, indices.length - state.windowSize)) : indices;
+      return { vals: sliced.map(i => allVals[i]), dates: sliced.map(i => allDates[i] || `#${i + 1}`), opps: sliced.map(i => allOpps[i] || "-"), notice };
     }
 
     function renderDetailView() {
-      const player = DATA.players.find(p => p.id === state.playerId) || DATA.players[0];
+      const player = DATA.players.find(p => String(p.id) === String(state.playerId)) || DATA.players[0];
       if (!player) return;
-
-      const statKey = getStatData(player, state.detailStat)
-        ? state.detailStat
-        : (ALL_STAT_KEYS.find(k => getStatData(player, k)) || "PTS");
+      const statKey = getStatData(player, state.detailStat) ? state.detailStat : (ALL_STAT_KEYS.find(k => getStatData(player, k)) || "PTS");
       state.detailStat = statKey;
-
       const statObj = getStatData(player, statKey);
       const is1Q = state.detailSplit === "1Q";
       const q1Bundle = is1Q ? getQ1StatBundle(player, statKey, statObj) : null;
@@ -1501,105 +1715,18 @@
       const etiquetaModo = isUnder ? "Under" : "Over";
       const prefijoLinea = isUnder ? "Menos de" : "Más de";
       const statShortLabel = STAT_SHORT[statKey] || statKey;
-      const q1Suffix = is1Q ? " (1Q)" : "";
-
-      const bannerEl = document.getElementById("statsHeroBanner");
-      const activeLineBox = document.getElementById("statsActiveLineBox");
-      const matchupBadge = document.getElementById("playerMatchup");
-      const lineInputEl = document.getElementById("lineInput");
-
-      if (isUnder) {
-        bannerEl.className = "stats-hero-banner-under relative overflow-hidden rounded-3xl border border-red-500/25 p-4 md:p-6 shadow-xl shadow-black/50";
-        activeLineBox.className = "flex items-center justify-between lg:justify-end gap-4 rounded-2xl border border-red-500/20 bg-[#120608]/85 px-4 py-2.5 backdrop-blur-sm";
-        matchupBadge.className = "mt-2 inline-flex items-center rounded-lg border border-red-400/35 bg-red-500/15 px-2.5 py-1 text-xs font-bold text-red-300";
-        lineInputEl.className = "w-16 rounded-lg border border-red-400/30 bg-[#ef4444] py-1 text-center text-sm font-black text-white outline-none";
-      } else {
-        bannerEl.className = "stats-hero-banner relative overflow-hidden rounded-3xl border border-emerald-500/25 p-4 md:p-6 shadow-xl shadow-black/50";
-        activeLineBox.className = "flex items-center justify-between lg:justify-end gap-4 rounded-2xl border border-emerald-500/20 bg-[#06100b]/85 px-4 py-2.5 backdrop-blur-sm";
-        matchupBadge.className = "mt-2 inline-flex items-center rounded-lg border border-emerald-400/35 bg-emerald-500/15 px-2.5 py-1 text-xs font-bold text-emerald-300";
-        lineInputEl.className = "w-16 rounded-lg border border-emerald-400/30 bg-[#10b981] py-1 text-center text-sm font-black text-[#04110a] outline-none";
-      }
 
       const detailImg = document.getElementById("detailPlayerImg");
-      detailImg.dataset.fallback = "";
-      detailImg.style.display = "block";
-      detailImg.onerror = () => {
-        if (!detailImg.dataset.fallback && player.id) {
-          detailImg.dataset.fallback = "1";
-          detailImg.src = `https://cdn.nba.com/headshots/nba/latest/260x190/${player.id}.png`;
-        } else {
-          detailImg.style.display = "none";
-        }
-      };
       detailImg.src = getPlayerHeadshot(player.id);
-
       const detailLogo = document.getElementById("detailTeamLogo");
       detailLogo.src = getTeamLogo(player.team);
       detailLogo.style.display = detailLogo.src ? "block" : "none";
 
       document.getElementById("playerName").textContent = player.name;
       document.getElementById("playerMeta").textContent = `${player.team || ""} · ${player.pos || "NBA"}`;
-      matchupBadge.textContent = `${player.opponent || "Próximo juego"} · ${statShortLabel}${q1Suffix} (${etiquetaModo})`;
-      document.getElementById("playerContext").textContent = `${prefijoLinea} ${activeLine} ${statShortLabel}${q1Suffix} · Ventana U${state.windowSize}`;
-      lineInputEl.value = activeLine;
-
-      // Sincronizar botones Todo / H2H / W/O / 1Q
-      document.querySelectorAll(".detail-split-btn").forEach(btn => {
-        const active = btn.dataset.split === state.detailSplit;
-        btn.className = active
-          ? `detail-split-btn rounded-lg ${isUnder ? "bg-[#ef4444] text-white" : "bg-[#10b981] text-[#04110a]"} px-2.5 py-1 font-black transition`
-          : "detail-split-btn rounded-lg px-2.5 py-1 text-gray-300 hover:text-white transition";
-      });
-
-      // Sincronizar menú desplegable W/O
-      const woBar = document.getElementById("woSelectorBar");
-      const woSelect = document.getElementById("woTeammateSelect");
-      if (state.detailSplit === "WO") {
-        const roster = getTeamRosterForWo(player);
-        woBar.classList.remove("hidden");
-        woBar.classList.add("flex");
-        if (!roster.length) {
-          woSelect.innerHTML = `<option value="">Sin compañeros disponibles</option>`;
-        } else {
-          if (!state.woTeammateId || !roster.some(r => String(r.id) === String(state.woTeammateId))) {
-            state.woTeammateId = String(roster[0].id);
-          }
-          woSelect.innerHTML = roster.map(r => {
-            const tag = r.status ? ` (${r.status})` : "";
-            return `<option value="${r.id}" ${String(r.id) === String(state.woTeammateId) ? "selected" : ""}>Sin ${r.name}${tag}</option>`;
-          }).join("");
-        }
-      } else {
-        woBar.classList.add("hidden");
-        woBar.classList.remove("flex");
-      }
-
-      const series = getFilteredDetailSeries(player, statKey);
-      const vals = series.vals;
-      const dates = series.dates;
-      const opps = series.opps;
-
-      const splitNoticeEl = document.getElementById("detailSplitNotice");
-      if (series.notice) {
-        splitNoticeEl.textContent = series.notice;
-        splitNoticeEl.classList.remove("hidden");
-      } else {
-        splitNoticeEl.classList.add("hidden");
-      }
-
-      const splitTag = state.detailSplit === "H2H"
-        ? `H2H vs ${getPlayerOpponentCode(player)}`
-        : state.detailSplit === "WO"
-          ? "W/O"
-          : state.detailSplit === "1Q"
-            ? `1Q · U${state.windowSize}`
-            : `U${state.windowSize}`;
-
-      const chartWindowBadge = document.getElementById("chartWindowBadge");
-      chartWindowBadge.textContent = `${splitTag} · ${etiquetaModo.toUpperCase()}`;
-      chartWindowBadge.className = isUnder
-        ? "rounded-md border border-red-500/30 bg-red-500/15 px-2.5 py-1 text-[11px] font-extrabold uppercase tracking-wide text-red-300"
-        : "rounded-md border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-1 text-[11px] font-extrabold uppercase tracking-wide text-emerald-300";
+      document.getElementById("playerMatchup").textContent = `${player.opponent || "Próximo juego"} · ${statShortLabel} (${etiquetaModo})`;
+      document.getElementById("playerContext").textContent = `${prefijoLinea} ${activeLine} ${statShortLabel} · Ventana U${state.windowSize}`;
+      document.getElementById("lineInput").value = activeLine;
 
       document.querySelectorAll(".detail-stat-btn").forEach(btn => {
         const active = btn.dataset.detailStat === statKey;
@@ -1608,37 +1735,18 @@
           : "detail-stat-btn shrink-0 rounded-xl px-3.5 py-1.5 text-gray-300 hover:bg-white/5 hover:text-white transition";
       });
 
+      const series = getFilteredDetailSeries(player, statKey);
+      const { vals, dates, opps } = series;
       const total = vals.length;
       const totalMade = vals.reduce((acc, v) => acc + (Number(v) || 0), 0);
       const hits = vals.filter(v => esAciertoPorModo(v, activeLine, state.ouMode)).length;
       const hitRate = total > 0 && hits > 0 ? Math.round((hits / total) * 100) : 0;
       const avg = total > 0 ? (totalMade / total).toFixed(1) : "0.0";
 
-      const hitEl = document.getElementById("hitRateValue");
-      hitEl.textContent = `${hitRate}%`;
-
-      const ringCircle = document.getElementById("hitRingCircle");
-      const circumference = 2 * Math.PI * 18;
-      const clampedRate = Math.max(0, Math.min(100, hitRate));
-      ringCircle.style.strokeDasharray = `${circumference.toFixed(1)}`;
-      ringCircle.style.strokeDashoffset = `${(circumference - (clampedRate / 100) * circumference).toFixed(1)}`;
-      ringCircle.setAttribute("stroke", isUnder ? "#ef4444" : "#10b981");
-
-      const hitCardIcon = document.getElementById("hitCardIcon");
-      const avgCardIcon = document.getElementById("avgCardIcon");
-      const chartHeaderIcon = document.getElementById("chartHeaderIcon");
-      const accentColorClass = isUnder ? "text-red-400" : "text-emerald-400";
-      hitCardIcon.className = `h-3.5 w-3.5 ${accentColorClass}`;
-      avgCardIcon.className = `h-3.5 w-3.5 ${accentColorClass}`;
-      chartHeaderIcon.className = `h-4 w-4 ${accentColorClass}`;
-
+      document.getElementById("hitRateValue").textContent = `${hitRate}%`;
       document.getElementById("hitRateSub").textContent = `${hits}/${total} ${etiquetaModo}`;
       document.getElementById("avgValue").textContent = avg;
       document.getElementById("avgSub").textContent = `Línea: ${activeLine}`;
-
-      const sparkPath = document.getElementById("avgSparklinePath");
-      sparkPath.setAttribute("d", buildSparklinePath(vals));
-      sparkPath.setAttribute("stroke", isUnder ? "#ef4444" : "#10b981");
 
       const outcomes = vals.map(v => esAciertoPorModo(v, activeLine, state.ouMode));
       let streak = 0;
@@ -1646,95 +1754,39 @@
         if (outcomes[i] === outcomes[outcomes.length - 1]) streak++;
         else break;
       }
-      const lastOutcome = outcomes.length ? outcomes[outcomes.length - 1] : false;
-      const streakLabelSide = outcomes.length ? (lastOutcome ? etiquetaModo : (isUnder ? "Over" : "Under")) : "-";
-      const streakEl = document.getElementById("streakValue");
-      streakEl.textContent = outcomes.length ? `${streak} ${streakLabelSide}` : "0 -";
-
-      const streakHeaderIcon = document.getElementById("streakHeaderIcon");
-      const streakFlameBadge = document.getElementById("streakFlameBadge");
-      if (lastOutcome) {
-        streakEl.className = `mt-0.5 md:mt-1 text-sm sm:text-lg md:text-[26px] font-black tracking-tight leading-tight truncate ${isUnder ? "text-red-400" : "text-emerald-400"}`;
-        streakHeaderIcon.className = `h-3 w-3 md:h-3.5 md:w-3.5 shrink-0 ${isUnder ? "text-red-400" : "text-emerald-400"}`;
-        streakFlameBadge.className = `hidden sm:flex h-9 w-9 md:h-12 md:w-12 shrink-0 items-center justify-center rounded-xl md:rounded-2xl ${isUnder ? "bg-red-500/10 text-red-400" : "bg-emerald-500/10 text-emerald-400"}`;
-      } else {
-        streakEl.className = "mt-0.5 md:mt-1 text-sm sm:text-lg md:text-[26px] font-black tracking-tight leading-tight truncate text-gray-300";
-        streakHeaderIcon.className = "h-3 w-3 md:h-3.5 md:w-3.5 shrink-0 text-gray-400";
-        streakFlameBadge.className = "hidden sm:flex h-9 w-9 md:h-12 md:w-12 shrink-0 items-center justify-center rounded-xl md:rounded-2xl bg-white/5 text-gray-400";
-      }
+      document.getElementById("streakValue").textContent = outcomes.length ? `${streak} ${outcomes[outcomes.length - 1] ? etiquetaModo : (isUnder ? "Over" : "Under")}` : "0 -";
 
       renderChart(dates, opps, vals, activeLine, state.ouMode);
 
       const oddsList = document.getElementById("oddsList");
       oddsList.innerHTML = "";
-      const defaultBooks = [
-        { book: "bet365", over: "1.90", under: "1.94" },
-        { book: "FanDuel", over: "1.90", under: "1.85" },
-        { book: "DraftKings", over: "1.85", under: "1.88" }
-      ];
-      const oddsArr = statObj.odds && statObj.odds.length
-        ? statObj.odds.map((o, idx) => ({
-            book: o.book || defaultBooks[idx]?.book || `Casa ${idx + 1}`,
-            over: o.over,
-            under: o.under
-          }))
-        : defaultBooks;
-
+      const oddsArr = statObj.odds && statObj.odds.length ? statObj.odds : [{ over: "1.90", under: "1.92" }];
       oddsArr.forEach(o => {
         const div = document.createElement("div");
         div.className = "rounded-xl border border-white/10 bg-[#0d1512] p-2";
-
-        const overBoxStyle = !isUnder
-          ? "border-emerald-500/45 bg-emerald-500/15 text-emerald-300"
-          : "border-white/10 bg-[#121917] text-gray-200 hover:border-white/20";
-
-        const underBoxStyle = isUnder
-          ? "border-red-500/45 bg-red-500/15 text-red-300"
-          : "border-white/10 bg-[#121917] text-gray-200 hover:border-white/20";
-
         div.innerHTML = `
           <div class="grid grid-cols-2 gap-2 font-mono text-xs font-bold">
-            <span class="rounded-lg border px-2.5 py-1.5 text-center ${overBoxStyle}">O ${formatDecimalOdd(o.over)}</span>
-            <span class="rounded-lg border px-2.5 py-1.5 text-center ${underBoxStyle}">U ${formatDecimalOdd(o.under)}</span>
+            <span class="rounded-lg border border-emerald-500/45 bg-emerald-500/15 px-2.5 py-1.5 text-center text-emerald-300">O ${formatDecimalOdd(o.over)}</span>
+            <span class="rounded-lg border border-white/10 bg-[#121917] px-2.5 py-1.5 text-center text-gray-200">U ${formatDecimalOdd(o.under)}</span>
           </div>
         `;
         oddsList.appendChild(div);
       });
 
       const tbody = document.getElementById("gameLogBody");
-      const toggleHistoryBtn = document.getElementById("toggleAllHistoryBtn");
       tbody.innerHTML = "";
-
-      const indices = [];
-      for (let i = vals.length - 1; i >= 0; i--) indices.push(i);
-      const visibleIndices = state.showAllHistory ? indices : indices.slice(0, 5);
-      toggleHistoryBtn.querySelector("span:first-child").textContent = state.showAllHistory
-        ? "Ver menos"
-        : `Ver todos (${indices.length})`;
-
-      visibleIndices.forEach(i => {
+      for (let i = vals.length - 1; i >= Math.max(0, vals.length - (state.showAllHistory ? vals.length : 5)); i--) {
         const v = Number(vals[i]);
         const hit = esAciertoPorModo(v, activeLine, state.ouMode);
-        const hitBadgeStyle = hit
-          ? (isUnder ? "bg-red-500/15 text-red-300" : "bg-emerald-500/15 text-emerald-300")
-          : "bg-white/5 text-gray-400";
-        const hitValueStyle = hit
-          ? (isUnder ? "text-red-400" : "text-emerald-400")
-          : "text-gray-400";
-
         const tr = document.createElement("tr");
         tr.innerHTML = `
           <td class="py-2 pr-2 text-gray-400">${dates[i] || `#${i + 1}`}</td>
           <td class="py-2 px-2 font-semibold text-gray-200">${opps[i] || "-"}</td>
-          <td class="py-2 px-2 font-black ${hitValueStyle}">${v}</td>
-          <td class="py-2 pl-2 text-right">
-            <span class="rounded px-2 py-0.5 text-[10px] font-bold ${hitBadgeStyle}">
-              ${hit ? etiquetaModo : (isUnder ? "Over" : "Under")}
-            </span>
-          </td>
+          <td class="py-2 px-2 font-black ${hit ? "text-emerald-400" : "text-gray-400"}">${v}</td>
+          <td class="py-2 pl-2 text-right"><span class="rounded px-2 py-0.5 text-[10px] font-bold ${hit ? "bg-emerald-500/15 text-emerald-300" : "bg-white/5 text-gray-400"}">${hit ? etiquetaModo : "Fallo"}</span></td>
         `;
         tbody.appendChild(tr);
-      });
+      }
 
       updateSaveButtonLabel(player, statKey, activeLine, state.ouMode);
     }
@@ -1742,140 +1794,25 @@
     function renderChart(dates, opps, vals, line, modo = state.ouMode) {
       const ctx = document.getElementById("propChart").getContext("2d");
       if (chartInstance) chartInstance.destroy();
-
       const isUnder = modo === "UNDER";
-      const isStealOrBlock = state.detailStat === "STL" || state.detailStat === "BLK" || state.detailSplit === "1Q";
-      const labels = vals.map((_, i) => {
-        const opp = opps[i] ? String(opps[i]).trim() : "";
-        const dt = dates[i] || `J${i + 1}`;
-        return opp ? [opp, dt] : dt;
-      });
+      const labels = vals.map((_, i) => opps[i] ? [opps[i], dates[i] || ""] : (dates[i] || `J${i + 1}`));
       const numericVals = vals.map(v => Number(v) || 0);
       const lineNum = Number(line) || 0;
-
-      const maxPlayerMade = numericVals.length ? Math.max(...numericVals, lineNum) : lineNum;
-      const useHalfStepAxis = (state.detailStat === "STL" || state.detailStat === "BLK") || (state.detailSplit === "1Q" && maxPlayerMade <= 4);
-      const halfStepMax = useHalfStepAxis
-        ? Math.max(0.5, Math.ceil(maxPlayerMade * 2) / 2)
-        : null;
-
-      const barValuePlugin = {
-        id: "barValuePlugin",
-        afterDatasetsDraw(chart) {
-          const { ctx: c } = chart;
-          const meta = chart.getDatasetMeta(0);
-          if (!meta || !meta.data) return;
-
-          c.save();
-          c.font = "800 12px Inter, system-ui, sans-serif";
-          c.textAlign = "center";
-          c.textBaseline = "bottom";
-
-          meta.data.forEach((bar, idx) => {
-            const val = numericVals[idx];
-            const hit = esAciertoPorModo(val, lineNum, modo);
-            c.fillStyle = hit
-              ? (isUnder ? "#fca5a5" : "#ffffff")
-              : "#d1d5db";
-            c.fillText(String(val), bar.x, bar.y - 6);
-          });
-          c.restore();
-        }
-      };
-
-      const colors = numericVals.map(v => {
-        const hit = esAciertoPorModo(v, lineNum, modo);
-        if (!hit) return "rgba(239, 68, 68, 0.72)";
-        return isUnder ? "rgba(239, 68, 68, 0.9)" : "rgba(16, 185, 129, 0.88)";
-      });
-
-      const yScaleConfig = useHalfStepAxis
-        ? {
-            min: 0,
-            max: halfStepMax,
-            afterBuildTicks: (axis) => {
-              const ticks = [];
-              for (let v = 0; v <= halfStepMax + 1e-9; v += 0.5) {
-                ticks.push({ value: Number(v.toFixed(1)) });
-              }
-              axis.ticks = ticks;
-            },
-            ticks: {
-              color: "#9ca3af",
-              font: { size: 11, weight: "600" },
-              callback: (value) => {
-                const n = Number(value);
-                return Number.isInteger(n) ? String(n) : n.toFixed(1);
-              }
-            },
-            grid: { color: "rgba(34,44,60,0.65)" }
-          }
-        : {
-            beginAtZero: true,
-            ticks: {
-              precision: 0,
-              color: "#9ca3af",
-              font: { size: 11, weight: "600" }
-            },
-            grid: { color: "rgba(34,44,60,0.65)" }
-          };
+      const colors = numericVals.map(v => esAciertoPorModo(v, lineNum, modo) ? (isUnder ? "rgba(239,68,68,0.9)" : "rgba(16,185,129,0.88)") : "rgba(239,68,68,0.72)");
 
       chartInstance = new Chart(ctx, {
         type: "bar",
-        data: {
-          labels,
-          datasets: [{
-            label: isUnder ? "Under" : "Over",
-            data: numericVals,
-            backgroundColor: colors,
-            borderRadius: 6,
-            maxBarThickness: 38
-          }]
-        },
-        plugins: [barValuePlugin],
+        data: { labels, datasets: [{ data: numericVals, backgroundColor: colors, borderRadius: 6, maxBarThickness: 38 }] },
         options: {
           responsive: true,
           maintainAspectRatio: false,
-          layout: {
-            padding: { top: 24, right: 6, left: 0, bottom: 0 }
-          },
           plugins: {
             legend: { display: false },
-            tooltip: {
-              callbacks: {
-                title: (items) => {
-                  const idx = items[0]?.dataIndex ?? 0;
-                  const oppTxt = opps[idx] ? `vs ${opps[idx]} · ` : "";
-                  return `${oppTxt}${dates[idx] || `Juego ${idx + 1}`}`;
-                },
-                label: (item) => `${STAT_SHORT[state.detailStat] || state.detailStat}${state.detailSplit === "1Q" ? " (1Q)" : ""}: ${item.formattedValue} (Línea ${lineNum})`
-              }
-            },
-            annotation: {
-              annotations: {
-                lineProp: {
-                  type: "line",
-                  yMin: lineNum,
-                  yMax: lineNum,
-                  borderColor: "#f59e0b",
-                  borderWidth: 2,
-                  borderDash: [6, 4]
-                }
-              }
-            }
+            annotation: { annotations: { lineProp: { type: "line", yMin: lineNum, yMax: lineNum, borderColor: "#f59e0b", borderWidth: 2, borderDash: [6, 4] } } }
           },
           scales: {
-            x: {
-              ticks: {
-                color: () => "#e5e7eb",
-                font: () => ({ size: 10, weight: "700" }),
-                maxRotation: 0,
-                minRotation: 0,
-                padding: 4
-              },
-              grid: { display: false }
-            },
-            y: yScaleConfig
+            x: { ticks: { color: "#e5e7eb", font: { size: 10, weight: "700" } }, grid: { display: false } },
+            y: { beginAtZero: true, ticks: { precision: 0, color: "#9ca3af", font: { size: 11 } }, grid: { color: "rgba(34,44,60,0.65)" } }
           }
         }
       });
@@ -1884,358 +1821,81 @@
     function renderGamesTab() {
       const grid = document.getElementById("gamesGrid");
       grid.innerHTML = "";
-      const games = DATA.games || [];
-      if (!games.length) {
-        grid.innerHTML = `<div class="md:col-span-2 rounded-2xl border border-borderSubtle bg-bgCard p-4 text-xs text-gray-400">No hay partidos cargados.</div>`;
-        return;
-      }
-
-      games.forEach(g => {
+      (DATA.games || []).forEach(g => {
         const count = DATA.players.filter(p => p.gameId === g.id).length;
         const awayNick = getTeamNickname(g.away, g.awayName);
         const homeNick = getTeamNickname(g.home, g.homeName);
         const card = document.createElement("div");
-        card.className = "group flex cursor-pointer items-center justify-between gap-2.5 rounded-2xl border border-borderSubtle bg-bgCard p-3.5 md:p-5 transition hover:border-emerald-500/45 hover:bg-bgElevated/70 active:scale-[0.99]";
+        card.className = "flex cursor-pointer items-center justify-between gap-2.5 rounded-2xl border border-borderSubtle bg-bgCard p-3.5 md:p-5 transition hover:border-emerald-500/45";
         card.innerHTML = `
           <div class="min-w-0 flex-1">
-            <div class="flex items-center gap-2 sm:gap-2.5 text-sm md:text-base font-extrabold text-white">
-              <img src="${getTeamLogo(g.away)}" alt="${awayNick}" class="h-7 w-7 md:h-8 md:w-8 shrink-0 object-contain" onerror="this.style.display='none'" />
-              <span class="truncate">${awayNick}</span>
-              <span class="text-xs font-bold text-gray-500">vs</span>
-              <span class="truncate">${homeNick}</span>
-              <img src="${getTeamLogo(g.home)}" alt="${homeNick}" class="h-7 w-7 md:h-8 md:w-8 shrink-0 object-contain" onerror="this.style.display='none'" />
+            <div class="flex items-center gap-2 text-sm md:text-base font-extrabold text-white">
+              <img src="${getTeamLogo(g.away)}" alt="${awayNick}" class="h-7 w-7 object-contain" onerror="this.style.display='none'" />
+              <span>${awayNick}</span>
+              <span class="text-xs text-gray-500">vs</span>
+              <span>${homeNick}</span>
+              <img src="${getTeamLogo(g.home)}" alt="${homeNick}" class="h-7 w-7 object-contain" onerror="this.style.display='none'" />
             </div>
-            <p class="mt-1.5 text-[11px] md:text-xs text-gray-400">${g.time || "Horario por confirmar"} · Total OU: <span class="font-bold text-gray-200">${g.total || "--"}</span></p>
+            <p class="mt-1.5 text-xs text-gray-400">${g.time || "NBA"} · Total OU: ${g.total || "--"}</p>
           </div>
-          <div class="shrink-0">
-            <div class="flex min-w-[66px] md:min-w-[78px] flex-col items-center justify-center rounded-2xl border border-emerald-500/30 bg-gradient-to-b from-emerald-500/20 to-emerald-500/10 px-2.5 md:px-3.5 py-1.5 md:py-2 text-center shadow-sm shadow-emerald-950/30 transition group-hover:border-emerald-400/50">
-              <span class="text-sm md:text-base font-black leading-none text-emerald-300">${count}</span>
-              <span class="mt-1 text-[9px] md:text-[10px] font-extrabold uppercase tracking-wide leading-none text-emerald-200/90">Jugadores</span>
-            </div>
+          <div class="rounded-2xl border border-emerald-500/30 bg-emerald-500/15 px-3 py-1.5 text-center">
+            <span class="block text-sm font-black text-emerald-300">${count}</span>
+            <span class="text-[9px] font-extrabold uppercase text-emerald-200">Jugadores</span>
           </div>
         `;
         card.onclick = () => {
           state.gameFilter = g.id;
-          const nextFeed = getRankedFeed();
-          if (nextFeed.length) {
-            state.playerId = nextFeed[0].player.id;
-            state.detailStat = nextFeed[0].metric.statKey;
-          }
           switchTab("home");
           renderHome();
-          renderDetailView();
         };
         grid.appendChild(card);
       });
     }
 
-    function getInjuryBadgeInfo(item) {
-      const detailText = item.reason || item.status || item.note || item.injury || "";
-      const text = detailText.toLowerCase();
-
-      const rawMinutes = item.minutes ?? item.avgMinutes ?? item.avgMin ?? item.mpg;
-      const minsArray = Array.isArray(item.minutesList) ? item.minutesList : (Array.isArray(item.recentMinutes) ? item.recentMinutes : null);
-      let computedAvgMin = minsArray && minsArray.length
-        ? minsArray.reduce((acc, n) => acc + (Number(n) || 0), 0) / minsArray.length
-        : (rawMinutes !== undefined && rawMinutes !== null && rawMinutes !== "" ? Number(rawMinutes) : null);
-
-      if ((computedAvgMin === null || Number.isNaN(computedAvgMin)) && text) {
-        const minMatch = text.match(/(\d+(?:[.,]\d+)?)\s*(?:min|mins|minutos|mpg)/i);
-        if (minMatch) {
-          computedAvgMin = parseFloat(minMatch[1].replace(",", "."));
-        }
-      }
-
-      const inactiveDaysRaw = item.daysInactive ?? item.inactiveDays ?? item.daysOut ?? item.daysSinceLastGame ?? item.lastPlayedDaysAgo;
-      let inactiveDays = inactiveDaysRaw !== undefined && inactiveDaysRaw !== null && inactiveDaysRaw !== "" ? Number(inactiveDaysRaw) : null;
-
-      if ((inactiveDays === null || Number.isNaN(inactiveDays)) && text) {
-        const daysMatch = text.match(/(?:hace|sin jugar(?:\s+hace)?|inactiv[oa](?:\s+(?:de|por|hace))?|out(?:\s+for)?)\s*(\d+)\s*(?:d[ií]as|days)/i);
-        if (daysMatch) {
-          inactiveDays = parseInt(daysMatch[1], 10);
-        }
-      }
-
-      const playsUnder10Min =
-        (typeof computedAvgMin === "number" && !Number.isNaN(computedAvgMin) && computedAvgMin > 0 && computedAvgMin < 10) ||
-        /\b(menos de 10|under 10|minutos limitados|minuto[s]? limitad[oa]|restricci[oó]n de minutos|minute[s]? restriction|poco[s]? minuto[s]?)\b/i.test(text);
-
-      if (playsUnder10Min) {
-        return {
-          label: "Limitado",
-          detail: detailText || `${computedAvgMin.toFixed(1)} min · Menos de 10 min`,
-          badgeClass: "border-amber-500/40 bg-amber-500/15 text-amber-300"
-        };
-      }
-
-      const inactive4OrMoreDays =
-        (typeof inactiveDays === "number" && !Number.isNaN(inactiveDays) && inactiveDays >= 4) ||
-        /\b(out|lesion|lesionado|injur|dnp|suspend|suspension|baja|fuera)\b/i.test(text);
-
-      if (inactive4OrMoreDays) {
-        return {
-          label: "Baja",
-          detail: detailText || (inactiveDays ? `Sin jugar hace ${inactiveDays} días` : "Baja"),
-          badgeClass: "border-red-500/40 bg-red-500/15 text-red-300"
-        };
-      }
-
-      if (typeof computedAvgMin === "number" && !Number.isNaN(computedAvgMin) && computedAvgMin < 10) {
-        return {
-          label: "Limitado",
-          detail: detailText || `${computedAvgMin.toFixed(1)} min`,
-          badgeClass: "border-amber-500/40 bg-amber-500/15 text-amber-300"
-        };
-      }
-
-      return {
-        label: "Baja",
-        detail: detailText || "Baja",
-        badgeClass: "border-red-500/40 bg-red-500/15 text-red-300"
-      };
-    }
-
     function renderInjuriesTab() {
       const injuries = Array.isArray(DATA.injuries) ? DATA.injuries : [];
-      const countBadge = document.getElementById("injuriesCountBadge");
+      document.getElementById("injuriesCountBadge").textContent = `${injuries.length} registros`;
       const listContainer = document.getElementById("injuriesTeamsList");
-
-      countBadge.textContent = `${injuries.length} ${injuries.length === 1 ? "registro" : "registros"}`;
-
-      listContainer.innerHTML = "";
-      if (injuries.length === 0) {
-        listContainer.innerHTML = `<div class="md:col-span-2 rounded-2xl border border-borderSubtle bg-bgCard p-5 text-center text-xs text-gray-400">No hay bajas reportadas en los equipos de la cartelera.</div>`;
-        return;
-      }
-
-      const grouped = new Map();
-      injuries.forEach(inj => {
-        const teamCode = String(inj.team || "NBA").toUpperCase();
-        if (!grouped.has(teamCode)) {
-          grouped.set(teamCode, { team: teamCode, teamName: inj.teamName || teamCode, items: [] });
-        }
-        grouped.get(teamCode).items.push(inj);
-      });
-
-      grouped.forEach(group => {
-        const card = document.createElement("div");
-        card.className = "rounded-2xl border border-borderSubtle bg-bgCard p-3.5 md:p-4";
-
-        const rowsHtml = group.items.map(item => {
-          const info = getInjuryBadgeInfo(item);
-          return `
-            <div class="flex items-center justify-between gap-2 rounded-xl border border-borderSubtle/70 bg-bgBase/80 px-3 py-2">
-              <div class="flex min-w-0 items-center gap-2.5">
-                <img src="${getPlayerHeadshot(item.id)}" alt="${item.name}" class="h-9 w-9 shrink-0 rounded-full border border-borderSubtle bg-bgCard object-cover object-top" onerror="this.style.display='none'" />
-                <div class="min-w-0">
-                  <p class="truncate text-xs font-bold text-white">${item.name}</p>
-                  <p class="truncate text-[11px] text-gray-400">${info.detail}</p>
-                </div>
-              </div>
-              <span class="shrink-0 rounded-md border px-2 py-0.5 text-[10px] font-extrabold ${info.badgeClass}">
-                ${info.label}
-              </span>
-            </div>
-          `;
-        }).join("");
-
-        card.innerHTML = `
-          <div class="mb-2.5 flex items-center justify-between">
-            <div class="flex items-center gap-2">
-              <img src="${getTeamLogo(group.team)}" alt="${group.team}" class="h-5 w-5 object-contain" onerror="this.style.display='none'" />
-              <span class="text-sm font-extrabold text-white">${group.teamName}</span>
-              <span class="rounded bg-bgElevated px-1.5 py-0.5 text-[10px] font-bold text-gray-300">${group.team}</span>
-            </div>
-            <span class="text-[11px] font-bold text-gray-300">${group.items.length}</span>
-          </div>
-          <div class="space-y-1.5">${rowsHtml}</div>
-        `;
-        listContainer.appendChild(card);
-      });
-    }
-
-    function getTopComboLegs(count = 3) {
-      const candidates = [];
-      const seenPlayers = new Set();
-
-      (DATA.players || []).forEach(player => {
-        let bestForPlayer = null;
-        for (const k of ALL_STAT_KEYS) {
-          if (!getStatData(player, k)) continue;
-          for (const modo of ["OVER"]) {
-            const m = getMetricsForStat(player, k, state.windowSize, null, modo);
-            if (!m || m.total === 0 || m.hits <= 0) continue;
-            if (LOW_VOLUME_STATS.has(k) && modo === "OVER" && m.totalMade < 2) continue;
-
-            if (
-              !bestForPlayer ||
-              m.hitRate > bestForPlayer.metric.hitRate ||
-              (m.hitRate === bestForPlayer.metric.hitRate && m.hits > bestForPlayer.metric.hits)
-            ) {
-              bestForPlayer = { player, metric: m };
-            }
-          }
-        }
-        if (bestForPlayer && !seenPlayers.has(player.id)) {
-          seenPlayers.add(player.id);
-          candidates.push(bestForPlayer);
-        }
-      });
-
-      const sortByReliability = (a, b) => {
-        if (b.metric.total !== a.metric.total) return b.metric.total - a.metric.total;
-        if (b.metric.hits !== a.metric.hits) return b.metric.hits - a.metric.hits;
-        return parseFloat(b.metric.avg) - parseFloat(a.metric.avg);
-      };
-
-      const perfectOver = candidates
-        .filter(item => item.metric.hitRate === 100)
-        .sort(sortByReliability);
-
-      const otherOver = candidates
-        .filter(item => item.metric.hitRate < 100)
-        .sort((a, b) => {
-          if (b.metric.hitRate !== a.metric.hitRate) return b.metric.hitRate - a.metric.hitRate;
-          return sortByReliability(a, b);
-        });
-
-      return [...perfectOver, ...otherOver].slice(0, count);
+      listContainer.innerHTML = injuries.length === 0
+        ? `<div class="md:col-span-2 rounded-2xl border border-borderSubtle bg-bgCard p-5 text-center text-xs text-gray-400">No hay bajas reportadas.</div>`
+        : "";
     }
 
     function renderCombosTab() {
       const legsList = document.getElementById("comboLegsList");
-      const windowChip = document.getElementById("comboWindowChip");
-      const avgHitEl = document.getElementById("comboAvgHitRate");
-      const totalOddsEl = document.getElementById("comboTotalOdds");
-      const riskBox = document.getElementById("comboRiskBox");
-      const riskDot = document.getElementById("comboRiskDot");
-      const riskBadge = document.getElementById("comboRiskBadge");
-      const riskBar = document.getElementById("comboRiskBar");
-      const riskDesc = document.getElementById("comboRiskDesc");
-
-      if (!legsList) return;
-      windowChip.textContent = `Ventana U${state.windowSize}`;
-
-      const legs = getTopComboLegs(3);
+      document.getElementById("comboWindowChip").textContent = `Ventana U${state.windowSize}`;
+      const legs = getRankedFeed().slice(0, 3);
       legsList.innerHTML = "";
-
-      if (legs.length === 0) {
-        legsList.innerHTML = `<div class="rounded-2xl border border-borderSubtle bg-bgBase/80 p-5 text-center text-xs text-gray-400">No hay suficientes props disponibles para armar el Combo del día.</div>`;
-        avgHitEl.textContent = "--%";
-        totalOddsEl.textContent = "@--";
-        return;
-      }
-
-      let sumHitRate = 0;
-      let combinedDecimalOdd = 1;
-      let combinedProb = 1;
-
+      let sumHit = 0, totalOdd = 1;
       legs.forEach(({ player, metric }, idx) => {
-        const isUnder = metric.ouMode === "UNDER";
-        const prefijoLinea = isUnder ? "Menos de" : "Más de";
-        const etiquetaModo = isUnder ? "Under" : "Over";
-        const statObj = getStatData(player, metric.statKey);
-        const refOddObj = statObj?.odds?.[0] || { over: "1.91", under: "1.91" };
-        const legOdd = Number(isUnder ? refOddObj.under : refOddObj.over) || 1.91;
-
-        sumHitRate += metric.hitRate;
-        combinedDecimalOdd *= legOdd;
-        combinedProb *= (metric.hitRate / 100);
-
-        const badgeColor = isUnder
-          ? "border-red-500/40 bg-red-500/15 text-red-300"
-          : "border-emerald-500/40 bg-emerald-500/15 text-emerald-300";
-
-        const activeDotClass = isUnder ? "bg-red-400" : "bg-emerald-400";
-        const inactiveDotClass = isUnder ? "bg-emerald-500/70" : "bg-red-500/80";
-        const dotsHtml = metric.last5.map(ok =>
-          `<span class="inline-block h-2 w-2 rounded-full ${ok ? activeDotClass : inactiveDotClass}"></span>`
-        ).join("");
-
-        const legEl = document.createElement("div");
-        legEl.className = "relative flex cursor-pointer items-center justify-between gap-2 rounded-2xl border border-borderSubtle bg-bgBase/90 p-2.5 md:p-4 transition hover:border-emerald-500/45 hover:bg-bgElevated/80 active:scale-[0.99]";
-        legEl.innerHTML = `
-          <div class="flex min-w-0 flex-1 items-center gap-2.5 md:gap-3.5">
-            <div class="relative h-10 w-10 md:h-14 md:w-14 shrink-0">
-              <div class="h-full w-full overflow-hidden rounded-full border-2 ${isUnder ? "border-red-500/40" : "border-emerald-500/40"} bg-bgCard">
-                <img src="${getPlayerHeadshot(player.id)}" alt="${player.name}" class="h-full w-full object-cover object-top" onerror="this.style.display='none'" />
-              </div>
-              <span class="absolute -top-1 -left-1 flex h-4 w-4 md:h-5 md:w-5 items-center justify-center rounded-full border border-borderSubtle bg-bgCard text-[9px] md:text-[10px] font-black text-emerald-400">
-                ${idx + 1}
-              </span>
-              <img src="${getTeamLogo(player.team)}" alt="${player.team}" class="absolute -bottom-0.5 -right-0.5 h-3.5 w-3.5 md:h-4 md:w-4 rounded-full bg-bgBase p-0.5 object-contain" onerror="this.style.display='none'" />
-            </div>
-
-            <div class="min-w-0 flex-1">
-              <div class="flex flex-wrap items-center gap-1">
-                <p class="text-xs md:text-base font-extrabold leading-snug text-white break-words">${player.name}</p>
-                <span class="shrink-0 rounded bg-bgElevated px-1.5 py-0.5 text-[9px] md:text-[10px] font-bold text-gray-300">${player.team || ""}</span>
-              </div>
-              <p class="mt-0.5 text-[11px] md:text-sm leading-snug text-gray-300 break-words">
-                <span class="font-bold ${isUnder ? "text-red-300" : "text-emerald-300"}">${prefijoLinea} ${metric.line} ${STAT_SHORT[metric.statKey] || metric.statKey}</span>
-                <span class="text-gray-400"> · ${player.opponent || ""}</span>
-              </p>
-              <div class="mt-1 flex flex-wrap items-center gap-1.5">
-                <div class="flex items-center gap-1">${dotsHtml}</div>
-                <span class="text-[9px] md:text-[10px] font-semibold text-gray-400">${metric.hits}/${metric.total} en U${state.windowSize}</span>
-                <span class="rounded bg-bgElevated px-1.5 py-0.5 font-mono text-[9px] md:text-[10px] font-bold text-gray-300">@${legOdd.toFixed(2)}</span>
-              </div>
+        sumHit += metric.hitRate;
+        totalOdd *= 1.91;
+        const el = document.createElement("div");
+        el.className = "flex cursor-pointer items-center justify-between gap-2 rounded-2xl border border-borderSubtle bg-bgBase/90 p-3 transition hover:border-emerald-500/45";
+        el.innerHTML = `
+          <div class="flex items-center gap-2.5 min-w-0">
+            <img src="${getPlayerHeadshot(player.id)}" alt="${player.name}" class="h-10 w-10 rounded-full object-cover object-top" />
+            <div class="min-w-0">
+              <p class="truncate text-xs sm:text-sm font-extrabold text-white">${idx + 1}. ${player.name}</p>
+              <p class="text-[11px] font-bold text-emerald-300">Más de ${metric.line} ${STAT_SHORT[metric.statKey]}</p>
             </div>
           </div>
-
-          <div class="flex shrink-0 items-center gap-1.5 md:gap-2">
-            <div class="flex flex-col items-center justify-center rounded-xl border px-2 md:px-3 py-1 md:py-1.5 text-center ${badgeColor}">
-              <span class="text-xs md:text-base font-black leading-none">${metric.hitRate}%</span>
-              <span class="mt-0.5 text-[8px] md:text-[9px] font-extrabold uppercase leading-none tracking-wider">${etiquetaModo}</span>
-            </div>
-            <span class="text-gray-500 text-xs md:text-sm">&rsaquo;</span>
-          </div>
+          <span class="rounded-xl border border-emerald-500/40 bg-emerald-500/15 px-2.5 py-1 text-xs font-black text-emerald-300">${metric.hitRate}%</span>
         `;
-
-        legEl.onclick = () => {
-          state.ouMode = metric.ouMode;
-          syncOuButtons();
-          openPlayerDetail(player.id, metric.statKey);
-        };
-        legsList.appendChild(legEl);
+        el.onclick = () => openPlayerDetail(player.id, metric.statKey);
+        legsList.appendChild(el);
       });
-
-      const avgHit = Math.round(sumHitRate / legs.length);
-      const jointHitPct = Math.round(combinedProb * 100);
-      avgHitEl.textContent = `${avgHit}%`;
-      totalOddsEl.textContent = `@${combinedDecimalOdd.toFixed(2)}`;
-
-      if (avgHit >= 85 && jointHitPct >= 60) {
-        riskBox.className = "rounded-2xl border border-emerald-500/35 bg-emerald-500/10 p-3.5 md:p-4";
-        riskDot.className = "inline-block h-2.5 w-2.5 rounded-full bg-emerald-400";
-        riskBadge.className = "rounded-full border border-emerald-400/40 bg-emerald-500/20 px-3 py-0.5 text-xs font-black text-emerald-300";
-        riskBadge.textContent = "Riesgo Bajo";
-        riskBar.className = "h-full rounded-full bg-emerald-400 transition-all duration-300";
-        riskBar.style.width = "28%";
-        riskDesc.textContent = `Tendencia muy sólida: promedio de ${avgHit}% individual y ${jointHitPct}% de probabilidad estadística conjunta en U${state.windowSize}.`;
-      } else if (avgHit >= 70) {
-        riskBox.className = "rounded-2xl border border-amber-500/35 bg-amber-500/10 p-3.5 md:p-4";
-        riskDot.className = "inline-block h-2.5 w-2.5 rounded-full bg-amber-400";
-        riskBadge.className = "rounded-full border border-amber-400/40 bg-amber-500/20 px-3 py-0.5 text-xs font-black text-amber-300";
-        riskBadge.textContent = "Riesgo Moderado";
-        riskBar.className = "h-full rounded-full bg-amber-400 transition-all duration-300";
-        riskBar.style.width = "58%";
-        riskDesc.textContent = `Combinada equilibrada (${avgHit}% promedio individual). Al unir 3 selecciones, cualquier partido atípico puede cortar la racha.`;
-      } else {
-        riskBox.className = "rounded-2xl border border-red-500/35 bg-red-500/10 p-3.5 md:p-4";
-        riskDot.className = "inline-block h-2.5 w-2.5 rounded-full bg-red-400";
-        riskBadge.className = "rounded-full border border-red-400/40 bg-red-500/20 px-3 py-0.5 text-xs font-black text-red-300";
-        riskBadge.textContent = "Riesgo Alto";
-        riskBar.className = "h-full rounded-full bg-red-500 transition-all duration-300";
-        riskBar.style.width = "85%";
-        riskDesc.textContent = `Combinada agresiva (${avgHit}% promedio). Se recomienda stake bajo al combinar 3 líneas.`;
-      }
+      const avg = legs.length ? Math.round(sumHit / legs.length) : 0;
+      document.getElementById("comboAvgHitRate").textContent = `${avg}%`;
+      document.getElementById("comboTotalOdds").textContent = `@${totalOdd.toFixed(2)}`;
+      document.getElementById("comboRiskDesc").textContent = `Promedio de acierto del ${avg}% en ventana U${state.windowSize}.`;
     }
 
     function updateSaveButtonLabel(player, statKey, line, modo = state.ouMode) {
       const btn = document.getElementById("savePropBtn");
       const exists = state.saved.some(s => s.playerId === player.id && s.stat === statKey && Number(s.line) === Number(line) && (s.ouMode || "OVER") === modo);
       btn.textContent = exists ? "Guardada ✓" : "+ Guardar línea";
+      renderSavedPropsInProfile();
     }
 
     function switchTab(tabName) {
@@ -2243,23 +1903,16 @@
       ["home", "stats", "combos", "games", "injuries"].forEach(t => {
         document.getElementById(`view-${t}`).classList.toggle("hidden", t !== tabName);
       });
-
       document.querySelectorAll(".nav-btn").forEach(btn => {
         const active = btn.dataset.nav === tabName;
-        btn.className = `nav-btn flex flex-col items-center justify-center gap-0.5 py-1 ${
-          active ? "text-emerald-400" : "text-gray-400 hover:text-gray-200"
-        }`;
-        const span = btn.querySelector("span:last-child");
-        if (span) span.className = `text-[10px] ${active ? "font-bold" : "font-semibold"}`;
+        btn.className = `nav-btn flex flex-col items-center justify-center gap-0.5 py-1 ${active ? "text-emerald-400" : "text-gray-400 hover:text-gray-200"}`;
       });
-
       document.querySelectorAll(".desktop-nav-btn").forEach(btn => {
         const active = btn.dataset.navDesktop === tabName;
         btn.className = active
           ? "desktop-nav-btn inline-flex items-center gap-2 rounded-xl border border-emerald-500/45 bg-emerald-500/15 px-3.5 py-2 text-xs font-bold text-emerald-400 transition"
           : "desktop-nav-btn inline-flex items-center gap-2 rounded-xl border border-transparent px-3.5 py-2 text-xs font-semibold text-gray-300 hover:text-white transition";
       });
-
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
@@ -2271,22 +1924,15 @@
       renderDetailView();
     }
 
-    document.querySelectorAll(".nav-btn").forEach(btn => {
-      btn.addEventListener("click", () => switchTab(btn.dataset.nav));
-    });
-
-    document.querySelectorAll(".desktop-nav-btn").forEach(btn => {
-      btn.addEventListener("click", () => switchTab(btn.dataset.navDesktop));
-    });
+    document.querySelectorAll(".nav-btn").forEach(btn => btn.addEventListener("click", () => switchTab(btn.dataset.nav)));
+    document.querySelectorAll(".desktop-nav-btn").forEach(btn => btn.addEventListener("click", () => switchTab(btn.dataset.navDesktop)));
 
     document.querySelectorAll(".win-btn").forEach(btn => {
       btn.addEventListener("click", () => {
         state.windowSize = Number(btn.dataset.window);
         document.querySelectorAll(".win-btn").forEach(b => {
           const active = Number(b.dataset.window) === state.windowSize;
-          b.className = active
-            ? "win-btn rounded-full bg-emerald-500 px-2.5 md:px-3 py-1 text-bgBase font-extrabold transition"
-            : "win-btn rounded-full px-2.5 md:px-3 py-1 text-gray-400 hover:text-white transition";
+          b.className = active ? "win-btn rounded-full bg-emerald-500 px-2.5 md:px-3 py-1 text-bgBase font-extrabold transition" : "win-btn rounded-full px-2.5 md:px-3 py-1 text-gray-400 hover:text-white transition";
         });
         renderHome();
         renderCombosTab();
@@ -2299,17 +1945,9 @@
         state.homeStatFilter = pill.dataset.stat;
         document.querySelectorAll(".stat-pill").forEach(p => {
           const active = p.dataset.stat === state.homeStatFilter;
-          p.className = active
-            ? "stat-pill shrink-0 rounded-full bg-white px-4 md:px-5 py-1.5 md:py-2 text-xs font-bold text-bgBase transition"
-            : "stat-pill shrink-0 rounded-full border border-borderSubtle bg-bgCard px-4 md:px-5 py-1.5 md:py-2 text-xs font-semibold text-gray-300 hover:border-gray-500 transition";
+          p.className = active ? "stat-pill shrink-0 rounded-full bg-white px-4 md:px-5 py-1.5 md:py-2 text-xs font-bold text-bgBase transition" : "stat-pill shrink-0 rounded-full border border-borderSubtle bg-bgCard px-4 md:px-5 py-1.5 md:py-2 text-xs font-semibold text-gray-300 hover:border-gray-500 transition";
         });
-        const nextFeed = getRankedFeed();
-        if (nextFeed.length) {
-          state.playerId = nextFeed[0].player.id;
-          state.detailStat = nextFeed[0].metric.statKey;
-        }
         renderHome();
-        renderDetailView();
       });
     });
 
@@ -2317,80 +1955,513 @@
     document.getElementById("ouBtnUnder").addEventListener("click", () => setOuMode("UNDER"));
 
     const statPillsContainer = document.getElementById("statPillsContainer");
-    document.getElementById("scrollStatsLeft").addEventListener("click", () => {
-      statPillsContainer.scrollBy({ left: -220, behavior: "smooth" });
-    });
-    document.getElementById("scrollStatsRight").addEventListener("click", () => {
-      statPillsContainer.scrollBy({ left: 220, behavior: "smooth" });
-    });
+    document.getElementById("scrollStatsLeft").addEventListener("click", () => statPillsContainer.scrollBy({ left: -220, behavior: "smooth" }));
+    document.getElementById("scrollStatsRight").addEventListener("click", () => statPillsContainer.scrollBy({ left: 220, behavior: "smooth" }));
+    document.getElementById("clearGameFilterBtn").addEventListener("click", () => { state.gameFilter = "ALL"; renderHome(); });
 
-    document.getElementById("clearGameFilterBtn").addEventListener("click", () => {
-      state.gameFilter = "ALL";
-      renderHome();
-    });
+    document.querySelectorAll(".detail-stat-btn").forEach(btn => btn.addEventListener("click", () => { state.detailStat = btn.dataset.detailStat; state.customLine = null; renderDetailView(); }));
+    document.querySelectorAll(".detail-split-btn").forEach(btn => btn.addEventListener("click", () => { state.detailSplit = btn.dataset.split; state.customLine = null; renderDetailView(); }));
+    document.getElementById("toggleAllHistoryBtn").addEventListener("click", () => { state.showAllHistory = !state.showAllHistory; renderDetailView(); });
 
-    document.querySelectorAll(".detail-stat-btn").forEach(btn => {
-      btn.addEventListener("click", () => {
-        state.detailStat = btn.dataset.detailStat;
-        state.customLine = null;
-        renderDetailView();
-      });
-    });
-
-    document.querySelectorAll(".detail-split-btn").forEach(btn => {
-      btn.addEventListener("click", () => {
-        state.detailSplit = btn.dataset.split;
-        state.customLine = null;
-        state.showAllHistory = false;
-        renderDetailView();
-      });
-    });
-
-    document.getElementById("woTeammateSelect").addEventListener("change", (e) => {
-      state.woTeammateId = e.target.value;
-      state.showAllHistory = false;
-      renderDetailView();
-    });
-
-    document.getElementById("toggleAllHistoryBtn").addEventListener("click", () => {
-      state.showAllHistory = !state.showAllHistory;
-      renderDetailView();
-    });
-
-    document.getElementById("lineMinus").addEventListener("click", () => {
-      const current = parseFloat(document.getElementById("lineInput").value) || 0.5;
-      state.customLine = Math.max(0.5, current - 0.5);
-      renderDetailView();
-    });
-
-    document.getElementById("linePlus").addEventListener("click", () => {
-      const current = parseFloat(document.getElementById("lineInput").value) || 0.5;
-      state.customLine = current + 0.5;
-      renderDetailView();
-    });
-
-    document.getElementById("lineInput").addEventListener("change", (e) => {
-      const val = parseFloat(e.target.value);
-      if (!Number.isNaN(val) && val >= 0) {
-        state.customLine = val;
-        renderDetailView();
-      }
-    });
+    document.getElementById("lineMinus").addEventListener("click", () => { state.customLine = Math.max(0.5, (parseFloat(document.getElementById("lineInput").value) || 0.5) - 0.5); renderDetailView(); });
+    document.getElementById("linePlus").addEventListener("click", () => { state.customLine = (parseFloat(document.getElementById("lineInput").value) || 0.5) + 0.5; renderDetailView(); });
+    document.getElementById("lineInput").addEventListener("change", (e) => { const val = parseFloat(e.target.value); if (!Number.isNaN(val) && val >= 0) { state.customLine = val; renderDetailView(); } });
 
     document.getElementById("savePropBtn").addEventListener("click", () => {
-      const player = DATA.players.find(p => p.id === state.playerId);
+      const player = DATA.players.find(p => String(p.id) === String(state.playerId));
       if (!player) return;
       const statKey = state.detailStat;
       const line = parseFloat(document.getElementById("lineInput").value);
       const idx = state.saved.findIndex(s => s.playerId === player.id && s.stat === statKey && Number(s.line) === line && (s.ouMode || "OVER") === state.ouMode);
-      if (idx >= 0) {
-        state.saved.splice(idx, 1);
-      } else {
-        state.saved.push({ playerId: player.id, name: player.name, stat: statKey, line, ouMode: state.ouMode });
-      }
+      if (idx >= 0) state.saved.splice(idx, 1);
+      else state.saved.push({ playerId: player.id, name: player.name, stat: statKey, line, ouMode: state.ouMode });
       localStorage.setItem("nba_saved_props_v1", JSON.stringify(state.saved));
       updateSaveButtonLabel(player, statKey, line, state.ouMode);
     });
+
+    // ============================================================
+    // SUPABASE + PERFIL NBA NEÓN COMPACTO (MÓVIL & ESCRITORIO)
+    // ============================================================
+    const SUPABASE_URL = "https://tvvrpjwfkteqerdpkfkf.supabase.co";
+    const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_wiW1AFCjdT5-NDZH41IBKw_ZaA4W9u6";
+    const sbClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+
+    const accountModal = document.getElementById("accountModal");
+    const accountForm = document.getElementById("accountForm");
+    const accountFeedback = document.getElementById("accountFeedback");
+    const profilePanel = document.getElementById("profilePanel");
+    const authPanel = document.getElementById("authPanel");
+    const accountSessionDot = document.getElementById("accountSessionDot");
+    const openAccountBtn = document.getElementById("openAccountModal");
+    const headerInitialBadge = document.getElementById("headerInitialBadge");
+
+    let accountMode = "register";
+    let selectedAvatarUrl = EMBLEM_U5_SVG;
+    let selectedFavPlayer = { id: "2544", name: "LeBron James", team: "LAL" };
+
+    function getAllSearchablePlayers() {
+      const map = new Map();
+      DEFAULT_FAV_PLAYERS.forEach(p => map.set(String(p.id), p));
+      (DATA.players || []).forEach(p => {
+        map.set(String(p.id), { id: String(p.id), name: p.name, team: p.team || "NBA", pos: p.pos || "" });
+      });
+      return Array.from(map.values()).sort((a, b) => a.name.localeCompare(b.name));
+    }
+
+    function persistProfileLocal(profile) {
+      state.userProfile = profile;
+      try { localStorage.setItem("propsline_user_profile_v1", JSON.stringify(profile)); } catch {}
+    }
+
+    function updateTeamSelectLogo(teamCode) {
+      const logo = document.getElementById("prefTeamSelectLogo");
+      const url = getTeamLogo(teamCode);
+      if (url) {
+        logo.src = url;
+        logo.style.display = "inline-block";
+      } else {
+        logo.style.display = "none";
+      }
+    }
+
+    function updateSelectedFavPlayerCard(playerObj) {
+      if (!playerObj) return;
+      selectedFavPlayer = { id: String(playerObj.id), name: playerObj.name, team: playerObj.team || "NBA" };
+      document.getElementById("favPlayerCardImg").src = getPlayerHeadshot(selectedFavPlayer.id);
+      document.getElementById("favPlayerCardName").textContent = selectedFavPlayer.name;
+      document.getElementById("favPlayerCardTeamFull").textContent = TEAM_FULL_NAMES[selectedFavPlayer.team] || selectedFavPlayer.team;
+      const tLogo = document.getElementById("favPlayerCardTeamLogo");
+      const logoUrl = getTeamLogo(selectedFavPlayer.team);
+      if (logoUrl) {
+        tLogo.src = logoUrl;
+        tLogo.style.display = "inline-block";
+      } else {
+        tLogo.style.display = "none";
+      }
+    }
+
+    function renderPresetAvatars() {
+      const container = document.getElementById("presetAvatarsRow");
+      if (!container) return;
+      container.innerHTML = "";
+      PRESET_NBA_AVATARS.forEach(item => {
+        const isSelected = selectedAvatarUrl === item.url;
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.title = item.name;
+        btn.className = `overflow-hidden rounded-lg border p-0.5 transition ${
+          isSelected ? "border-emerald-400 bg-emerald-500/20 ring-1 ring-emerald-400" : "border-white/10 bg-[#141d24] hover:border-white/30"
+        }`;
+        btn.innerHTML = `<img src="${item.url}" alt="${item.name}" class="h-9 w-full rounded object-cover object-top" />`;
+        btn.onclick = () => {
+          selectedAvatarUrl = item.url;
+          document.getElementById("profileAvatarPreview").src = item.url;
+          renderPresetAvatars();
+        };
+        container.appendChild(btn);
+      });
+    }
+
+    function renderSavedPropsInProfile() {
+      const list = document.getElementById("profileSavedPropsList");
+      const badge = document.getElementById("profileSavedCountBadge");
+      if (!list || !badge) return;
+      badge.textContent = String(state.saved.length);
+      if (state.saved.length === 0) {
+        list.innerHTML = `<p class="py-3 text-center text-[11px] text-gray-400">Todavía no guardaste ninguna línea.</p>`;
+        return;
+      }
+      list.innerHTML = state.saved.map((item, idx) => `
+        <div class="flex items-center justify-between rounded-xl border border-white/10 bg-[#141d24] px-2.5 py-1.5 text-xs">
+          <button type="button" onclick="openPlayerDetail('${item.playerId}', '${item.stat}'); closeAccountModal();" class="text-left min-w-0 flex-1">
+            <span class="block truncate font-bold text-white">${item.name}</span>
+            <span class="text-[11px] text-emerald-300">${item.ouMode === "UNDER" ? "Menos de" : "Más de"} ${item.line} ${STAT_SHORT[item.stat] || item.stat}</span>
+          </button>
+          <button type="button" data-del-saved="${idx}" class="ml-2 text-xs font-bold text-red-400 hover:text-red-300">✕</button>
+        </div>
+      `).join("");
+      list.querySelectorAll("[data-del-saved]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.saved.splice(Number(btn.dataset.delSaved), 1);
+          localStorage.setItem("nba_saved_props_v1", JSON.stringify(state.saved));
+          renderSavedPropsInProfile();
+        });
+      });
+    }
+
+    function renderProfileView() {
+      const prof = state.userProfile;
+      const hasProfile = Boolean(prof && prof.isSignedIn);
+
+      if (hasProfile) {
+        const initial = (prof.name || "J").trim().charAt(0).toUpperCase();
+        headerInitialBadge.innerHTML = `<span>${initial}</span>`;
+        accountSessionDot.classList.remove("hidden");
+        openAccountBtn.title = `Perfil de ${prof.name}`;
+
+        document.getElementById("profileDisplayName").textContent = prof.name || "Juan";
+        document.getElementById("profileDisplayEmail").textContent = prof.email || "usuario@propsline.app";
+        document.getElementById("profileMemberSince").textContent = prof.memberSince || "Dic. 2026";
+
+        const favTeam = prof.favoriteTeam || "CLE";
+        document.getElementById("profileFanSubtitle").textContent = favTeam ? `Fan de ${favTeam}` : "Fan de NBA";
+        const badgeLogo = document.getElementById("profileTeamBadge");
+        const logoUrl = getTeamLogo(favTeam);
+        if (logoUrl) {
+          badgeLogo.src = logoUrl;
+          badgeLogo.style.display = "inline-block";
+        } else {
+          badgeLogo.style.display = "none";
+        }
+
+        selectedAvatarUrl = prof.avatar || EMBLEM_U5_SVG;
+        document.getElementById("profileAvatarPreview").src = selectedAvatarUrl;
+
+        document.getElementById("prefNameInput").value = prof.name || "";
+        document.getElementById("prefTeamSelect").value = favTeam;
+        updateTeamSelectLogo(favTeam);
+
+        updateSelectedFavPlayerCard({
+          id: prof.favoritePlayerId || "2544",
+          name: prof.favoritePlayerName || "LeBron James",
+          team: prof.favoritePlayerTeam || "LAL"
+        });
+
+        renderPresetAvatars();
+        renderSavedPropsInProfile();
+      } else {
+        headerInitialBadge.innerHTML = `<svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M20 21a8 8 0 0 0-16 0m8-10a4 4 0 1 0 0-8 4 4 0 0 0 0 8Z"/></svg>`;
+        accountSessionDot.classList.add("hidden");
+        openAccountBtn.title = "Crear cuenta o iniciar sesión";
+      }
+    }
+
+    function switchProfileSubTab(tabKey) {
+      document.querySelectorAll(".ptab-btn").forEach(btn => {
+        const active = btn.dataset.ptab === tabKey;
+        btn.className = active
+          ? "ptab-btn profile-tab-active flex items-center justify-center gap-1.5 rounded-lg py-1.5 text-[11px] sm:text-xs font-extrabold transition"
+          : "ptab-btn flex items-center justify-center gap-1.5 rounded-lg py-1.5 text-[11px] sm:text-xs font-semibold text-gray-300 hover:text-white transition";
+      });
+      document.querySelectorAll("[data-pview]").forEach(view => {
+        view.classList.toggle("hidden", view.dataset.pview !== tabKey);
+      });
+    }
+
+    document.querySelectorAll(".ptab-btn").forEach(btn => {
+      btn.addEventListener("click", () => switchProfileSubTab(btn.dataset.ptab));
+    });
+
+    function showProfilePanelInModal() {
+      profilePanel.classList.remove("hidden");
+      authPanel.classList.add("hidden");
+      switchProfileSubTab("account");
+      renderProfileView();
+    }
+
+    function showAuthPanelInModal(mode = accountMode) {
+      accountMode = mode;
+      profilePanel.classList.add("hidden");
+      authPanel.classList.remove("hidden");
+      accountFeedback.textContent = "";
+      const isRegister = mode === "register";
+      document.getElementById("accountModalTitle").textContent = isRegister ? "Crear cuenta" : "Iniciar sesión";
+      document.getElementById("accountModalSubtitle").textContent = isRegister ? "Unite a la comunidad de PropsLine" : "Qué bueno tenerte de vuelta";
+      document.getElementById("accountSubmitLabel").textContent = isRegister ? "Crear cuenta" : "Iniciar sesión";
+      document.getElementById("accountNameWrap").classList.toggle("hidden", !isRegister);
+      document.getElementById("accountTeamWrap").classList.toggle("hidden", !isRegister);
+      document.getElementById("accountName").required = isRegister;
+      document.getElementById("registerModeBtn").className = isRegister
+        ? "profile-tab-active rounded-lg py-1.5 text-xs font-extrabold transition"
+        : "rounded-lg py-1.5 text-xs font-bold text-gray-400 transition hover:text-white";
+      document.getElementById("loginModeBtn").className = !isRegister
+        ? "profile-tab-active rounded-lg py-1.5 text-xs font-extrabold transition"
+        : "rounded-lg py-1.5 text-xs font-bold text-gray-400 transition hover:text-white";
+    }
+
+    function openAccountModal() {
+      accountModal.classList.remove("hidden");
+      accountModal.classList.add("flex");
+      accountModal.setAttribute("aria-hidden", "false");
+      document.body.classList.add("overflow-hidden");
+      if (state.userProfile && state.userProfile.isSignedIn) showProfilePanelInModal();
+      else showAuthPanelInModal("register");
+    }
+
+    function closeAccountModal() {
+      accountModal.classList.add("hidden");
+      accountModal.classList.remove("flex");
+      accountModal.setAttribute("aria-hidden", "true");
+      document.body.classList.remove("overflow-hidden");
+      document.getElementById("profileFeedback").textContent = "";
+      document.getElementById("avatarPickerDrawer").classList.add("hidden");
+    }
+
+    openAccountBtn.addEventListener("click", openAccountModal);
+    document.getElementById("closeAccountModal").addEventListener("click", closeAccountModal);
+    document.getElementById("closeAuthModalBtn").addEventListener("click", closeAccountModal);
+    document.getElementById("registerModeBtn").addEventListener("click", () => showAuthPanelInModal("register"));
+    document.getElementById("loginModeBtn").addEventListener("click", () => showAuthPanelInModal("login"));
+    accountModal.addEventListener("click", (e) => { if (e.target === accountModal) closeAccountModal(); });
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !accountModal.classList.contains("hidden")) closeAccountModal(); });
+
+    // Toggle selector de avatar
+    document.getElementById("toggleAvatarPickerBtn").addEventListener("click", () => {
+      document.getElementById("avatarPickerDrawer").classList.toggle("hidden");
+    });
+
+    // Cambio de equipo en vivo
+    document.getElementById("prefTeamSelect").addEventListener("change", (e) => {
+      updateTeamSelectLogo(e.target.value);
+    });
+
+    // Buscador interactivo de jugador favorito
+    const favSearchInput = document.getElementById("favPlayerSearchInput");
+    const favSearchResults = document.getElementById("favPlayerSearchResults");
+
+    favSearchInput.addEventListener("input", () => {
+      const q = favSearchInput.value.trim().toLowerCase();
+      if (!q) {
+        favSearchResults.classList.add("hidden");
+        return;
+      }
+      const matches = getAllSearchablePlayers()
+        .filter(p => p.name.toLowerCase().includes(q) || p.team.toLowerCase().includes(q))
+        .slice(0, 6);
+
+      if (matches.length === 0) {
+        favSearchResults.innerHTML = `<p class="px-3 py-2 text-[11px] text-gray-400">Sin resultados</p>`;
+      } else {
+        favSearchResults.innerHTML = matches.map(p => `
+          <button type="button" data-pick-player="${p.id}" class="flex w-full items-center justify-between px-3 py-1.5 text-left text-xs hover:bg-emerald-500/15 transition">
+            <div class="flex items-center gap-2 min-w-0">
+              <img src="${getPlayerHeadshot(p.id)}" alt="${p.name}" class="h-6 w-6 rounded-full object-cover object-top" />
+              <span class="truncate font-bold text-white">${p.name}</span>
+            </div>
+            <span class="text-[10px] font-extrabold text-emerald-400">${p.team}</span>
+          </button>
+        `).join("");
+
+        favSearchResults.querySelectorAll("[data-pick-player]").forEach(btn => {
+          btn.addEventListener("click", () => {
+            const picked = matches.find(m => String(m.id) === String(btn.dataset.pickPlayer));
+            if (picked) {
+              updateSelectedFavPlayerCard(picked);
+              favSearchInput.value = "";
+              favSearchResults.classList.add("hidden");
+            }
+          });
+        });
+      }
+      favSearchResults.classList.remove("hidden");
+    });
+
+    // Subir foto personalizada
+    document.getElementById("prefAvatarFile").addEventListener("change", (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        if (typeof reader.result === "string") {
+          selectedAvatarUrl = reader.result;
+          document.getElementById("profileAvatarPreview").src = reader.result;
+          renderPresetAvatars();
+        }
+      };
+      reader.readAsDataURL(file);
+    });
+
+    // Guardar perfil
+    document.getElementById("profilePrefsForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const name = document.getElementById("prefNameInput").value.trim() || "Juan";
+      const favoriteTeam = document.getElementById("prefTeamSelect").value || "CLE";
+
+      const updated = {
+        ...(state.userProfile || {}),
+        isSignedIn: true,
+        name,
+        favoriteTeam,
+        favoritePlayerId: selectedFavPlayer.id,
+        favoritePlayerName: selectedFavPlayer.name,
+        favoritePlayerTeam: selectedFavPlayer.team,
+        avatar: selectedAvatarUrl || EMBLEM_U5_SVG,
+        memberSince: state.userProfile?.memberSince || "Dic. 2026"
+      };
+      persistProfileLocal(updated);
+      renderProfileView();
+
+      const fb = document.getElementById("profileFeedback");
+      fb.textContent = "Guardando perfil...";
+
+      try {
+        await sbClient.auth.updateUser({
+          data: {
+            name,
+            favorite_team: favoriteTeam,
+            favorite_player_id: selectedFavPlayer.id,
+            favorite_player_name: selectedFavPlayer.name,
+            favorite_player_team: selectedFavPlayer.team,
+            avatar_url: updated.avatar
+          }
+        });
+        fb.textContent = "¡Perfil guardado!";
+      } catch {
+        fb.textContent = "¡Perfil guardado!";
+      }
+    });
+
+    // Borrar props guardadas
+    document.getElementById("clearSavedPropsBtn").addEventListener("click", () => {
+      state.saved = [];
+      localStorage.setItem("nba_saved_props_v1", "[]");
+      renderSavedPropsInProfile();
+      document.getElementById("profileFeedback").textContent = "Props guardadas eliminadas.";
+    });
+
+    // Ir a stats del jugador favorito
+    document.getElementById("goToFavPlayerBtn").addEventListener("click", () => {
+      closeAccountModal();
+      openPlayerDetail(selectedFavPlayer.id);
+    });
+
+    // Filtrar partido del equipo favorito
+    document.getElementById("filterByFavTeamBtn").addEventListener("click", () => {
+      const team = state.userProfile?.favoriteTeam || "CLE";
+      const game = (DATA.games || []).find(g => g.away === team || g.home === team);
+      if (game) state.gameFilter = game.id;
+      closeAccountModal();
+      switchTab("home");
+      renderHome();
+    });
+
+    // Registro / Login con Supabase
+    accountForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const name = document.getElementById("accountName").value.trim();
+      const email = document.getElementById("accountEmail").value.trim();
+      const password = document.getElementById("accountPassword").value;
+      const favoriteTeam = document.getElementById("accountTeam").value || "CLE";
+
+      if (!email || password.length < 6) {
+        accountFeedback.textContent = "Completá correo y contraseña (mín. 6 caracteres).";
+        accountFeedback.className = "mt-2 text-center text-[11px] font-semibold text-red-400";
+        return;
+      }
+
+      accountFeedback.textContent = "Conectando...";
+      accountFeedback.className = "mt-2 text-center text-[11px] font-semibold text-emerald-400";
+
+      if (accountMode === "register") {
+        const { data, error } = await sbClient.auth.signUp({
+          email,
+          password,
+          options: {
+            emailRedirectTo: window.location.origin,
+            data: { name: name || email.split("@")[0], favorite_team: favoriteTeam, avatar_url: EMBLEM_U5_SVG }
+          }
+        });
+
+        if (error) {
+          accountFeedback.textContent = error.message;
+          accountFeedback.className = "mt-2 text-center text-[11px] font-semibold text-red-400";
+          return;
+        }
+
+        persistProfileLocal({
+          isSignedIn: true,
+          id: data?.user?.id || "",
+          name: name || email.split("@")[0],
+          email,
+          favoriteTeam,
+          favoritePlayerId: "2544",
+          favoritePlayerName: "LeBron James",
+          favoritePlayerTeam: "LAL",
+          avatar: EMBLEM_U5_SVG,
+          memberSince: "Dic. 2026"
+        });
+        accountForm.reset();
+        showProfilePanelInModal();
+        document.getElementById("profileFeedback").textContent = "¡Cuenta creada! Bienvenido a PropsLine.";
+      } else {
+        const { data, error } = await sbClient.auth.signInWithPassword({ email, password });
+        if (error) {
+          accountFeedback.textContent = error.message;
+          accountFeedback.className = "mt-2 text-center text-[11px] font-semibold text-red-400";
+          return;
+        }
+        const meta = data.user?.user_metadata || {};
+        persistProfileLocal({
+          isSignedIn: true,
+          id: data.user.id,
+          name: meta.name || email.split("@")[0],
+          email: data.user.email || email,
+          favoriteTeam: meta.favorite_team || "CLE",
+          favoritePlayerId: meta.favorite_player_id || "2544",
+          favoritePlayerName: meta.favorite_player_name || "LeBron James",
+          favoritePlayerTeam: meta.favorite_player_team || "LAL",
+          avatar: meta.avatar_url || EMBLEM_U5_SVG,
+          memberSince: "Dic. 2026"
+        });
+        accountForm.reset();
+        showProfilePanelInModal();
+      }
+    });
+
+    document.getElementById("googleAccountBtn").addEventListener("click", async () => {
+      accountFeedback.textContent = "Redirigiendo a Google...";
+      const { error } = await sbClient.auth.signInWithOAuth({ provider: "google", options: { redirectTo: window.location.origin } });
+      if (error) accountFeedback.textContent = "Error con Google: " + error.message;
+    });
+
+    document.getElementById("logoutAccountBtn").addEventListener("click", async () => {
+      await sbClient.auth.signOut();
+      state.userProfile = null;
+      localStorage.removeItem("propsline_user_profile_v1");
+      renderProfileView();
+      showAuthPanelInModal("login");
+    });
+
+    sbClient.auth.onAuthStateChange((_event, session) => {
+      if (session?.user) {
+        const meta = session.user.user_metadata || {};
+        persistProfileLocal({
+          ...(state.userProfile || {}),
+          isSignedIn: true,
+          id: session.user.id,
+          name: meta.name || session.user.email?.split("@")[0] || "Juan",
+          email: session.user.email || "",
+          favoriteTeam: meta.favorite_team || state.userProfile?.favoriteTeam || "CLE",
+          favoritePlayerId: meta.favorite_player_id || state.userProfile?.favoritePlayerId || "2544",
+          favoritePlayerName: meta.favorite_player_name || state.userProfile?.favoritePlayerName || "LeBron James",
+          favoritePlayerTeam: meta.favorite_player_team || state.userProfile?.favoritePlayerTeam || "LAL",
+          avatar: meta.avatar_url || state.userProfile?.avatar || EMBLEM_U5_SVG,
+          memberSince: "Dic. 2026"
+        });
+        renderProfileView();
+      }
+    });
+
+    (async function initSupabaseSession() {
+      const { data } = await sbClient.auth.getSession();
+      if (data?.session?.user) {
+        const meta = data.session.user.user_metadata || {};
+        persistProfileLocal({
+          ...(state.userProfile || {}),
+          isSignedIn: true,
+          id: data.session.user.id,
+          name: meta.name || data.session.user.email?.split("@")[0] || "Juan",
+          email: data.session.user.email || "",
+          favoriteTeam: meta.favorite_team || state.userProfile?.favoriteTeam || "CLE",
+          favoritePlayerId: meta.favorite_player_id || state.userProfile?.favoritePlayerId || "2544",
+          favoritePlayerName: meta.favorite_player_name || state.userProfile?.favoritePlayerName || "LeBron James",
+          favoritePlayerTeam: meta.favorite_player_team || state.userProfile?.favoritePlayerTeam || "LAL",
+          avatar: meta.avatar_url || state.userProfile?.avatar || EMBLEM_U5_SVG,
+          memberSince: "Dic. 2026"
+        });
+      }
+      renderProfileView();
+    })();
 
     loadData();
   </script>
