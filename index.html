@@ -218,7 +218,7 @@
     </div>
   </div>
 
-  <!-- HEADER COMPACTO EN MÓVIL / AMPLIO CON NAV E ICONOS EN PC (COMO LA FOTO) -->
+  <!-- HEADER COMPACTO EN MÓVIL / AMPLIO CON NAV E ICONOS EN PC -->
   <header class="sticky top-0 z-30 border-b border-borderSubtle/80 bg-[#05080b]/95 backdrop-blur-md">
     <div class="mx-auto flex max-w-2xl md:max-w-6xl items-center justify-between px-4 md:px-6 py-2.5 md:py-3.5">
       <div class="flex items-center gap-6 md:gap-8">
@@ -235,7 +235,7 @@
           </span>
         </button>
 
-        <!-- Navegación con iconos igual a la foto para PC -->
+        <!-- Navegación para PC -->
         <nav class="hidden md:flex items-center gap-2">
           <button data-nav-desktop="home" class="desktop-nav-btn inline-flex items-center gap-2 rounded-xl border border-emerald-500/45 bg-emerald-500/15 px-3.5 py-2 text-xs font-bold text-emerald-400 transition">
             <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -287,7 +287,7 @@
 
   <main class="mx-auto max-w-2xl md:max-w-6xl px-4 md:px-6 pt-3 md:pt-6">
 
-    <!-- VISTA 1: INICIO (FEED ESTILO PROPSLINE) -->
+    <!-- VISTA 1: INICIO -->
     <section id="view-home" class="space-y-4 md:space-y-6">
 
       <!-- Píldoras horizontales deslizables de métricas -->
@@ -386,7 +386,6 @@
           </div>
         </div>
 
-        <!-- 1 columna en móvil, grilla de 2 columnas aireada en PC -->
         <div id="bestPropsList" class="grid grid-cols-1 md:grid-cols-2 gap-2.5 md:gap-3.5"></div>
       </div>
 
@@ -400,7 +399,7 @@
       </div>
     </section>
 
-    <!-- VISTA 2: STATS / DETALLE DEL JUGADOR (ESTILO PANEL DE LA IMAGEN) -->
+    <!-- VISTA 2: STATS / DETALLE DEL JUGADOR -->
     <section id="view-stats" class="hidden space-y-4 md:space-y-5">
       <!-- Barra superior discreta para volver o guardar línea -->
       <div class="flex items-center justify-between">
@@ -415,7 +414,6 @@
       <!-- HERO BANNER JUGADOR + LÍNEA PROP ACTIVA + BARRA DE MÉTRICAS -->
       <div id="statsHeroBanner" class="stats-hero-banner relative overflow-hidden rounded-2xl md:rounded-3xl border border-emerald-500/25 p-3.5 md:p-6 shadow-xl shadow-black/50">
         <div class="relative z-10 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3 md:gap-4">
-          <!-- Avatar con logo de equipo + Nombre + Meta + Chip de partido -->
           <div class="flex items-center gap-3 md:gap-4 min-w-0">
             <div class="relative h-14 w-14 md:h-[74px] md:w-[74px] shrink-0">
               <div class="h-full w-full overflow-hidden rounded-full border-2 border-white/15 bg-[#0c1411] shadow-md">
@@ -433,7 +431,7 @@
             </div>
           </div>
 
-          <!-- Caja Línea Prop Activa (- / 44.5 / +) -->
+          <!-- Caja Línea Prop Activa -->
           <div id="statsActiveLineBox" class="flex items-center justify-between lg:justify-end gap-3 md:gap-4 rounded-xl md:rounded-2xl border border-emerald-500/20 bg-[#06100b]/85 px-3 md:px-4 py-2 md:py-2.5 backdrop-blur-sm">
             <div class="min-w-0">
               <span class="block text-[9px] md:text-[10px] font-extrabold uppercase tracking-wider text-emerald-300/80">LÍNEA PROP ACTIVA</span>
@@ -474,7 +472,7 @@
         </div>
       </div>
 
-      <!-- 3 TARJETAS DE RESUMEN: ACIERTO | PROMEDIO | RACHA (EN UNA SOLA LÍNEA EN MÓVIL Y PC) -->
+      <!-- 3 TARJETAS DE RESUMEN: ACIERTO | PROMEDIO | RACHA -->
       <div class="grid grid-cols-3 gap-2 md:gap-4">
         <!-- Tarjeta 1: Acierto -->
         <div class="flex items-center justify-between rounded-xl md:rounded-2xl border border-emerald-500/15 bg-[#09120e] px-2.5 md:px-5 py-2.5 md:py-4 min-w-0">
@@ -543,16 +541,42 @@
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 md:gap-5 items-start">
         <!-- Gráfico Rendimiento Reciente -->
         <div class="lg:col-span-7 rounded-2xl border border-white/10 bg-[#080e0b] p-4 md:p-5">
-          <div class="mb-3 flex items-center justify-between gap-2">
-            <div class="flex items-center gap-2">
-              <svg id="chartHeaderIcon" class="h-4 w-4 text-emerald-400" fill="currentColor" viewBox="0 0 20 20">
-                <path d="M2 11a1 1 0 011-1h2a1 1 0 011 1v5a1 1 0 01-1 1H3a1 1 0 01-1-1v-5zm6-4a1 1 0 011-1h2a1 1 0 011 1v9a1 1 0 01-1 1H9a1 1 0 01-1-1V7zm6-3a1 1 0 011-1h2a1 1 0 011 1v12a1 1 0 01-1 1h-2a1 1 0 01-1-1V4z"/>
-              </svg>
-              <h3 class="text-sm md:text-base font-extrabold text-white">Rendimiento Reciente</h3>
+          <div class="mb-3 flex flex-wrap items-center justify-between gap-2">
+            <div class="flex flex-wrap items-center gap-2">
+              <div class="flex items-center gap-2">
+                <svg id="chartHeaderIcon" class="h-4 w-4 text-emerald-400" fill="currentColor" viewBox="0 0 20 20">
+                  <path d="M2 11a1 1 0 011-1h2a1 1 0 011 1v5a1 1 0 01-1 1H3a1 1 0 01-1-1v-5zm6-4a1 1 0 011-1h2a1 1 0 011 1v9a1 1 0 01-1 1H9a1 1 0 01-1-1V7zm6-3a1 1 0 011-1h2a1 1 0 011 1v12a1 1 0 01-1 1h-2a1 1 0 01-1-1V4z"/>
+                </svg>
+                <h3 class="text-sm md:text-base font-extrabold text-white">Rendimiento Reciente</h3>
+              </div>
+
+              <!-- Cápsula Todo / H2H / W/O / 1Q -->
+              <div class="inline-flex items-center rounded-xl border border-white/10 bg-[#0d1512] p-0.5 text-[11px] font-extrabold" role="group" aria-label="Filtro de partidos del jugador">
+                <button type="button" data-split="ALL" class="detail-split-btn rounded-lg bg-emerald-500 px-2.5 py-1 text-[#04110a] transition">Todo</button>
+                <button type="button" data-split="H2H" class="detail-split-btn rounded-lg px-2.5 py-1 text-gray-300 hover:text-white transition">H2H</button>
+                <button type="button" data-split="WO" class="detail-split-btn rounded-lg px-2.5 py-1 text-gray-300 hover:text-white transition">W/O</button>
+                <button type="button" data-split="1Q" class="detail-split-btn rounded-lg px-2.5 py-1 text-gray-300 hover:text-white transition">1Q</button>
+              </div>
             </div>
 
             <span id="chartWindowBadge" class="rounded-md border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-1 text-[11px] font-extrabold uppercase tracking-wide text-emerald-300">U10 · OVER</span>
           </div>
+
+          <!-- Desplegable W/O (Sin compañero del plantel) -->
+          <div id="woSelectorBar" class="hidden mb-3 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-amber-500/30 bg-amber-500/10 px-3 py-2">
+            <div class="flex items-center gap-2 min-w-0">
+              <span class="shrink-0 rounded bg-amber-500/20 px-1.5 py-0.5 text-[10px] font-black uppercase tracking-wider text-amber-300">W/O</span>
+              <span class="text-xs font-semibold text-gray-200 truncate">Sin compañero:</span>
+            </div>
+            <div class="flex items-center gap-2 flex-1 sm:flex-initial justify-end min-w-0">
+              <select id="woTeammateSelect" aria-label="Seleccionar compañero ausente"
+                class="w-full sm:w-52 rounded-lg border border-white/15 bg-[#0b120f] px-2.5 py-1.5 text-xs font-bold text-white outline-none focus:border-amber-400">
+              </select>
+            </div>
+          </div>
+
+          <!-- Aviso contextual cuando H2H, W/O o 1Q tiene notas -->
+          <div id="detailSplitNotice" class="hidden mb-3 rounded-xl border border-white/10 bg-white/5 px-3 py-2 text-[11px] font-medium text-gray-300"></div>
 
           <div class="h-64 md:h-72 w-full">
             <canvas id="propChart"></canvas>
@@ -646,31 +670,31 @@
       <!-- TARJETA PRINCIPAL: COMBO DEL DÍA -->
       <div class="relative overflow-hidden rounded-3xl border border-emerald-500/30 bg-gradient-to-b from-[#0d261c] via-bgCard to-bgCard p-4 md:p-6 shadow-xl shadow-emerald-950/25">
         <!-- Cabecera de la combinada -->
-        <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-borderSubtle/80">
-          <div class="flex items-center gap-2.5">
-            <div class="flex h-10 w-10 items-center justify-center rounded-2xl border border-emerald-400/30 bg-emerald-500/15 text-emerald-300">
-              <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+        <div class="flex items-center justify-between gap-2 pb-4 border-b border-borderSubtle/80">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <div class="flex h-9 w-9 md:h-10 md:w-10 shrink-0 items-center justify-center rounded-2xl border border-emerald-400/30 bg-emerald-500/15 text-emerald-300">
+              <svg class="h-4 w-4 md:h-5 md:w-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/>
               </svg>
             </div>
-            <div>
+            <div class="min-w-0">
               <div class="flex items-center gap-1.5">
-                <span class="inline-block h-2 w-2 rounded-full bg-emerald-400 animate-pulse"></span>
-                <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-400">Combinada de 3 • Top Acierto</span>
+                <span class="inline-block h-2 w-2 shrink-0 rounded-full bg-emerald-400 animate-pulse"></span>
+                <span class="truncate text-[10px] md:text-[11px] font-bold uppercase tracking-wider text-emerald-400">Combinada de 3 • Top Acierto</span>
               </div>
-              <h3 class="text-xl md:text-2xl font-black italic tracking-tight text-white">Combo del día</h3>
+              <h3 class="text-lg md:text-2xl font-black italic tracking-tight text-white">Combo del día</h3>
             </div>
           </div>
 
-          <div class="flex items-center gap-2">
-            <div class="rounded-2xl border border-emerald-400/30 bg-emerald-500/15 px-3.5 py-1.5 text-right">
-              <span class="block text-[10px] font-bold uppercase tracking-wider text-emerald-300/80">Prom. Acierto</span>
-              <span id="comboAvgHitRate" class="text-base md:text-lg font-black text-emerald-300">--%</span>
+          <div class="shrink-0">
+            <div class="flex flex-col items-center justify-center rounded-xl md:rounded-2xl border border-emerald-400/30 bg-emerald-500/15 px-2.5 md:px-3.5 py-1.5 text-center">
+              <span class="text-[8px] md:text-[10px] font-extrabold uppercase leading-none tracking-wider text-emerald-300/80">Prom. Acierto</span>
+              <span id="comboAvgHitRate" class="mt-1 text-sm md:text-lg font-black leading-none text-emerald-300">--%</span>
             </div>
           </div>
         </div>
 
-        <!-- Lista conectada de las 3 selecciones (formato parlay / combinada) -->
+        <!-- Lista conectada de las 3 selecciones -->
         <div id="comboLegsList" class="mt-4 space-y-2.5"></div>
 
         <!-- Pie de la combinada: Cuota estimada + Nivel de Riesgo -->
@@ -791,6 +815,7 @@
 
     const ALL_STAT_KEYS = ["PTS", "REB", "AST", "FG3M", "PRA", "PR", "PA", "RA", "TOV", "STL", "BLK", "SB", "FGM", "FGA"];
     const LOW_VOLUME_STATS = new Set(["FG3M", "TOV", "STL", "BLK", "SB"]);
+    const Q1_DISCRETE_STATS = new Set(["FG3M", "TOV", "STL", "BLK", "SB", "FGM"]);
 
     const TEAM_IDS = {
       ATL: 1610612737, BOS: 1610612738, BKN: 1610612751, CHA: 1610612766,
@@ -841,20 +866,20 @@
           dates: ["Nov 14","Nov 16","Nov 18","Nov 20","Nov 22","Nov 25","Nov 27","Nov 29","Dec 01","Dec 03"],
           opps: ["BKN","TOR","CLE","MIA","MIL","CHI","ATL","NYK","PHI","LAL"],
           stats: {
-            PTS: { label: "Pts", line: 26.5, values: [29, 24, 31, 22, 28, 33, 25, 27, 30, 26], odds: [{ book: "Bet365", over: "1.89", under: "1.93" }, { book: "Betano", over: "1.91", under: "1.91" }] },
-            REB: { label: "Reb", line: 8.5, values: [9, 7, 10, 8, 9, 11, 6, 8, 9, 8], odds: [{ book: "Bet365", over: "1.91", under: "1.91" }, { book: "Betano", over: "1.90", under: "1.92" }] },
-            AST: { label: "Ast", line: 5.5, values: [6, 5, 7, 4, 6, 5, 7, 5, 6, 6], odds: [{ book: "Bet365", over: "1.95", under: "1.87" }, { book: "Betano", over: "1.93", under: "1.89" }] },
-            FG3M: { label: "3P", line: 3.5, values: [4, 2, 5, 3, 4, 4, 2, 3, 4, 3], odds: [{ book: "Bet365", over: "2.02", under: "1.82" }, { book: "Betano", over: "1.98", under: "1.85" }] },
-            PRA: { label: "P+R+A", line: 40.5, values: [44, 36, 48, 34, 43, 49, 38, 40, 45, 40], odds: [{ book: "Bet365", over: "1.88", under: "1.94" }, { book: "Betano", over: "1.91", under: "1.91" }] },
-            PR: { label: "Pts+Reb", line: 35.5, values: [38, 31, 41, 30, 37, 44, 31, 35, 39, 34], odds: [{ book: "Bet365", over: "1.91", under: "1.91" }, { book: "Betano", over: "1.91", under: "1.91" }] },
-            PA: { label: "Pts+Ast", line: 32.5, values: [35, 29, 38, 26, 34, 38, 32, 32, 36, 32], odds: [{ book: "Bet365", over: "1.91", under: "1.91" }, { book: "Betano", over: "1.91", under: "1.91" }] },
-            RA: { label: "Reb+Ast", line: 13.5, values: [15, 12, 17, 12, 15, 16, 13, 13, 15, 14], odds: [{ book: "Bet365", over: "1.91", under: "1.91" }, { book: "Betano", over: "1.91", under: "1.91" }] },
-            TOV: { label: "Pérd", line: 2.5, values: [3, 2, 4, 3, 1, 3, 2, 4, 2, 3], odds: [{ book: "Bet365", over: "1.91", under: "1.91" }, { book: "Betano", over: "1.91", under: "1.91" }] },
-            STL: { label: "Rob", line: 0.5, values: [1, 2, 0, 1, 1, 2, 1, 0, 1, 2], odds: [{ book: "Bet365", over: "1.87", under: "1.95" }, { book: "Betano", over: "1.89", under: "1.93" }] },
-            BLK: { label: "Bloq", line: 0.5, values: [1, 0, 1, 1, 0, 2, 1, 1, 0, 1], odds: [{ book: "Bet365", over: "2.05", under: "1.80" }, { book: "Betano", over: "2.00", under: "1.83" }] },
-            SB: { label: "Rob+Bloq", line: 1.5, values: [2, 2, 1, 2, 1, 4, 2, 1, 1, 3], odds: [{ book: "Bet365", over: "1.91", under: "1.91" }, { book: "Betano", over: "1.91", under: "1.91" }] },
-            FGM: { label: "TCA", line: 9.5, values: [10, 8, 11, 8, 10, 12, 9, 10, 11, 9], odds: [{ book: "Bet365", over: "1.91", under: "1.91" }, { book: "Betano", over: "1.91", under: "1.91" }] },
-            FGA: { label: "TCI", line: 19.5, values: [21, 18, 22, 17, 20, 24, 19, 20, 22, 19], odds: [{ book: "Bet365", over: "1.91", under: "1.91" }, { book: "Betano", over: "1.91", under: "1.91" }] }
+            PTS: { label: "Pts", line: 26.5, values: [29, 24, 31, 22, 28, 33, 25, 27, 30, 26], q1Values: [8, 6, 9, 5, 8, 10, 7, 8, 9, 7], q1Line: 6.5, odds: [{ book: "Bet365", over: "1.89", under: "1.93" }, { book: "Betano", over: "1.91", under: "1.91" }] },
+            REB: { label: "Reb", line: 8.5, values: [9, 7, 10, 8, 9, 11, 6, 8, 9, 8], q1Values: [3, 2, 3, 2, 3, 4, 1, 2, 3, 2], q1Line: 2.5, odds: [{ book: "Bet365", over: "1.91", under: "1.91" }, { book: "Betano", over: "1.90", under: "1.92" }] },
+            AST: { label: "Ast", line: 5.5, values: [6, 5, 7, 4, 6, 5, 7, 5, 6, 6], q1Values: [2, 1, 2, 1, 2, 1, 2, 2, 2, 2], q1Line: 1.5, odds: [{ book: "Bet365", over: "1.95", under: "1.87" }, { book: "Betano", over: "1.93", under: "1.89" }] },
+            FG3M: { label: "3P", line: 3.5, values: [4, 2, 5, 3, 4, 4, 2, 3, 4, 3], q1Values: [1, 0, 2, 1, 1, 1, 0, 1, 2, 1], q1Line: 0.5, odds: [{ book: "Bet365", over: "2.02", under: "1.82" }, { book: "Betano", over: "1.98", under: "1.85" }] },
+            PRA: { label: "P+R+A", line: 40.5, values: [44, 36, 48, 34, 43, 49, 38, 40, 45, 40], q1Values: [13, 9, 14, 8, 13, 15, 10, 12, 14, 11], q1Line: 10.5, odds: [{ book: "Bet365", over: "1.88", under: "1.94" }, { book: "Betano", over: "1.91", under: "1.91" }] },
+            PR: { label: "Pts+Reb", line: 35.5, values: [38, 31, 41, 30, 37, 44, 31, 35, 39, 34], q1Values: [11, 8, 12, 7, 11, 14, 8, 10, 12, 9], q1Line: 9.5, odds: [{ book: "Bet365", over: "1.91", under: "1.91" }, { book: "Betano", over: "1.91", under: "1.91" }] },
+            PA: { label: "Pts+Ast", line: 32.5, values: [35, 29, 38, 26, 34, 38, 32, 32, 36, 32], q1Values: [10, 7, 11, 6, 10, 11, 9, 10, 11, 9], q1Line: 8.5, odds: [{ book: "Bet365", over: "1.91", under: "1.91" }, { book: "Betano", over: "1.91", under: "1.91" }] },
+            RA: { label: "Reb+Ast", line: 13.5, values: [15, 12, 17, 12, 15, 16, 13, 13, 15, 14], q1Values: [5, 3, 5, 3, 5, 5, 3, 4, 5, 4], q1Line: 3.5, odds: [{ book: "Bet365", over: "1.91", under: "1.91" }, { book: "Betano", over: "1.91", under: "1.91" }] },
+            TOV: { label: "Pérd", line: 2.5, values: [3, 2, 4, 3, 1, 3, 2, 4, 2, 3], q1Values: [1, 0, 1, 1, 0, 1, 1, 1, 0, 1], q1Line: 0.5, odds: [{ book: "Bet365", over: "1.91", under: "1.91" }, { book: "Betano", over: "1.91", under: "1.91" }] },
+            STL: { label: "Rob", line: 0.5, values: [1, 2, 0, 1, 1, 2, 1, 0, 1, 2], q1Values: [0, 1, 0, 0, 1, 1, 0, 0, 1, 1], q1Line: 0.5, odds: [{ book: "Bet365", over: "1.87", under: "1.95" }, { book: "Betano", over: "1.89", under: "1.93" }] },
+            BLK: { label: "Bloq", line: 0.5, values: [1, 0, 1, 1, 0, 2, 1, 1, 0, 1], q1Values: [1, 0, 0, 1, 0, 1, 0, 1, 0, 0], q1Line: 0.5, odds: [{ book: "Bet365", over: "2.05", under: "1.80" }, { book: "Betano", over: "2.00", under: "1.83" }] },
+            SB: { label: "Rob+Bloq", line: 1.5, values: [2, 2, 1, 2, 1, 4, 2, 1, 1, 3], q1Values: [1, 1, 0, 1, 1, 2, 0, 1, 1, 1], q1Line: 0.5, odds: [{ book: "Bet365", over: "1.91", under: "1.91" }, { book: "Betano", over: "1.91", under: "1.91" }] },
+            FGM: { label: "TCA", line: 9.5, values: [10, 8, 11, 8, 10, 12, 9, 10, 11, 9], q1Values: [3, 2, 4, 2, 3, 4, 2, 3, 3, 3], q1Line: 2.5, odds: [{ book: "Bet365", over: "1.91", under: "1.91" }, { book: "Betano", over: "1.91", under: "1.91" }] },
+            FGA: { label: "TCI", line: 19.5, values: [21, 18, 22, 17, 20, 24, 19, 20, 22, 19], q1Values: [6, 5, 7, 4, 6, 7, 5, 6, 6, 5], q1Line: 5.5, odds: [{ book: "Bet365", over: "1.91", under: "1.91" }, { book: "Betano", over: "1.91", under: "1.91" }] }
           }
         }
       ],
@@ -871,6 +896,8 @@
       ouMode: "OVER",
       playerId: "",
       detailStat: "PTS",
+      detailSplit: "ALL",
+      woTeammateId: "",
       windowSize: 10,
       customLine: null,
       showAllHistory: false,
@@ -902,15 +929,69 @@
         if (len === 0) return null;
         const combinedVals = Array.from({ length: len }, (_, i) => (Number(stlVals[i]) || 0) + (Number(blkVals[i]) || 0));
         const defaultLine = Number(((Number(stlObj?.line) || 0.5) + (Number(blkObj?.line) || 0.5)).toFixed(1));
+        const stlQ1 = Array.isArray(stlObj?.q1Values) ? stlObj.q1Values : null;
+        const blkQ1 = Array.isArray(blkObj?.q1Values) ? blkObj.q1Values : null;
+        const combinedQ1 = (stlQ1 || blkQ1)
+          ? Array.from({ length: len }, (_, i) => (Number(stlQ1?.[i]) || 0) + (Number(blkQ1?.[i]) || 0))
+          : null;
         return {
           label: "Rob+Bloq",
           line: defaultLine > 0 ? defaultLine : 1.5,
           values: combinedVals,
+          q1Values: combinedQ1,
           odds: stlObj?.odds || blkObj?.odds || [{ book: "Bet365", over: "1.91", under: "1.91" }, { book: "Betano", over: "1.91", under: "1.91" }]
         };
       }
 
       return null;
+    }
+
+    // Extrae o proyecta valores y línea de 1er Cuarto (1Q) para cualquier stat
+    function getQ1StatBundle(player, statKey, statObj) {
+      if (!statObj) return { values: [], line: 0.5, isEstimated: false };
+
+      const fullVals = Array.isArray(statObj.values) ? statObj.values : [];
+      const explicitQ1 = Array.isArray(statObj.q1Values)
+        ? statObj.q1Values
+        : Array.isArray(statObj.firstQuarterValues)
+          ? statObj.firstQuarterValues
+          : Array.isArray(player?.q1Stats?.[statKey])
+            ? player.q1Stats[statKey]
+            : null;
+
+      let q1Vals = [];
+      let isEstimated = false;
+
+      if (explicitQ1 && explicitQ1.length > 0) {
+        q1Vals = explicitQ1.map(v => Number(v) || 0);
+      } else {
+        isEstimated = true;
+        const baseSeed = String(player?.id || player?.name || "1")
+          .split("")
+          .reduce((acc, ch) => acc + ch.charCodeAt(0), 0);
+
+        q1Vals = fullVals.map((v, idx) => {
+          const fullNum = Number(v) || 0;
+          if (fullNum <= 0) return 0;
+          const jitter = ((baseSeed + idx * 7) % 3) - 1; // -1, 0, +1
+          const rawShare = fullNum * 0.275 + jitter * 0.35;
+          const rounded = Math.max(0, Math.min(fullNum, Math.round(rawShare)));
+          return rounded;
+        });
+      }
+
+      let q1Line = Number(statObj.q1Line ?? statObj.firstQuarterLine);
+      if (Number.isNaN(q1Line) || q1Line <= 0) {
+        const fullLine = Number(statObj.line) || 0.5;
+        if (Q1_DISCRETE_STATS.has(statKey)) {
+          q1Line = fullLine >= 3.5 ? 1.5 : 0.5;
+        } else {
+          const scaled = Math.max(0.5, Math.round(fullLine * 0.275 * 2) / 2);
+          q1Line = Number.isInteger(scaled) ? scaled + 0.5 : scaled;
+        }
+      }
+
+      return { values: q1Vals, line: q1Line, isEstimated };
     }
 
     function getTeamLogo(teamCode) {
@@ -1119,7 +1200,7 @@
         document.getElementById("heroPlayerName").textContent = top.player.name;
         document.getElementById("heroPropLine").textContent = `${prefijoLinea} ${m.line} ${STAT_SHORT[m.statKey] || m.statKey}`;
         document.getElementById("heroHitBadge").textContent = `${m.hitRate}% ${etiquetaModo}`;
-        document.getElementById("heroSubText").textContent = `${m.hits}/${m.total} en sus últimos ${m.total} · Prom ${m.avg} · ${top.player.opponent || ""}`;
+        document.getElementById("heroSubText").textContent = `${m.hits}/${m.total} en sus últimos ${m.total} · ${top.player.opponent || ""}`;
         document.getElementById("heroPlayerImg").src = getPlayerHeadshot(top.player.id);
         heroCard.onclick = () => openPlayerDetail(top.player.id, m.statKey);
       } else {
@@ -1243,6 +1324,8 @@
         const firstKey = ALL_STAT_KEYS.find(k => getStatData(player, k)) || "PTS";
         state.detailStat = firstKey;
       }
+      state.detailSplit = "ALL";
+      state.woTeammateId = "";
       state.customLine = null;
       state.showAllHistory = false;
       switchTab("stats");
@@ -1273,6 +1356,133 @@
       }).join(" ");
     }
 
+    function getPlayerOpponentCode(player) {
+      if (!player) return "";
+      const raw = String(player.opponent || "").trim().toUpperCase();
+      if (raw) {
+        const parts = raw.split(/\s+/);
+        const last = parts[parts.length - 1];
+        if (last && last !== "VS" && last !== "@") return last;
+      }
+      const g = (DATA.games || []).find(x => x.id === player.gameId);
+      if (g) {
+        return String(g.away).toUpperCase() === String(player.team).toUpperCase()
+          ? String(g.home).toUpperCase()
+          : String(g.away).toUpperCase();
+      }
+      return "";
+    }
+
+    function getTeamRosterForWo(player) {
+      if (!player) return [];
+      const teamCode = String(player.team || "").toUpperCase();
+      const map = new Map();
+
+      (DATA.players || []).forEach(p => {
+        if (String(p.team || "").toUpperCase() === teamCode && String(p.id) !== String(player.id)) {
+          map.set(String(p.id), { id: String(p.id), name: p.name, pos: p.pos || "", status: "" });
+        }
+      });
+
+      (DATA.injuries || []).forEach(inj => {
+        if (String(inj.team || "").toUpperCase() === teamCode && String(inj.id) !== String(player.id)) {
+          if (!map.has(String(inj.id))) {
+            map.set(String(inj.id), { id: String(inj.id), name: inj.name, pos: inj.pos || "", status: "Baja" });
+          }
+        }
+      });
+
+      return Array.from(map.values()).sort((a, b) => a.name.localeCompare(b.name));
+    }
+
+    function getFilteredDetailSeries(player, statKey) {
+      const statObj = getStatData(player, statKey);
+      if (!statObj) {
+        return { vals: [], dates: [], opps: [], notice: "" };
+      }
+
+      const is1Q = state.detailSplit === "1Q";
+      const q1Bundle = is1Q ? getQ1StatBundle(player, statKey, statObj) : null;
+
+      const allVals = is1Q ? q1Bundle.values : (statObj.values || []);
+      const allDates = player.dates || [];
+      const allOpps = player.opps || [];
+      const allGameIds = Array.isArray(player.gameIds) ? player.gameIds : [];
+
+      const totalLen = allVals.length;
+      let indices = Array.from({ length: totalLen }, (_, i) => i);
+      let notice = "";
+
+      if (is1Q) {
+        notice = q1Bundle.isEstimated
+          ? `Proyección 1er Cuarto (1Q) · Línea estimada ${q1Bundle.line} ${STAT_SHORT[statKey] || statKey} en el 1Q.`
+          : `Datos 1er Cuarto (1Q) · Línea 1Q: ${q1Bundle.line} ${STAT_SHORT[statKey] || statKey}.`;
+      } else if (state.detailSplit === "H2H") {
+        const oppCode = getPlayerOpponentCode(player);
+        indices = indices.filter(i => String(allOpps[i] || "").toUpperCase().trim() === oppCode);
+        if (indices.length === 0) {
+          notice = `No se encontraron enfrentamientos directos (H2H) contra ${oppCode || "el rival de hoy"} en los últimos ${totalLen} partidos registrados.`;
+        } else {
+          notice = `Mostrando ${indices.length} ${indices.length === 1 ? "partido" : "partidos"} H2H contra ${oppCode}.`;
+        }
+      } else if (state.detailSplit === "WO") {
+        const roster = getTeamRosterForWo(player);
+        if (!roster.length) {
+          indices = [];
+          notice = "No hay compañeros disponibles en el plantel para comparar.";
+        } else {
+          if (!state.woTeammateId || !roster.some(r => String(r.id) === String(state.woTeammateId))) {
+            state.woTeammateId = String(roster[0].id);
+          }
+          const mateObj = roster.find(r => String(r.id) === String(state.woTeammateId));
+          const mateFull = (DATA.players || []).find(p => String(p.id) === String(state.woTeammateId));
+
+          if (mateFull) {
+            const mateGameIds = Array.isArray(mateFull.gameIds) ? mateFull.gameIds.map(String) : [];
+            const mateDates = Array.isArray(mateFull.dates) ? mateFull.dates : [];
+            const mateOpps = Array.isArray(mateFull.opps) ? mateFull.opps : [];
+
+            const mateSigSet = new Set();
+            if (mateGameIds.length) {
+              mateGameIds.forEach(gid => { if (gid) mateSigSet.add("GID:" + gid); });
+            }
+            mateDates.forEach((dt, idx) => {
+              mateSigSet.add(`DT:${String(dt).trim()}|${String(mateOpps[idx] || "").toUpperCase().trim()}`);
+            });
+
+            indices = indices.filter(i => {
+              const gid = allGameIds[i] ? String(allGameIds[i]).trim() : "";
+              if (gid && mateGameIds.length) {
+                return !mateSigSet.has("GID:" + gid);
+              }
+              const sig = `DT:${String(allDates[i] || "").trim()}|${String(allOpps[i] || "").toUpperCase().trim()}`;
+              return !mateSigSet.has(sig);
+            });
+
+            if (indices.length === 0) {
+              notice = `${mateObj ? mateObj.name : "Ese compañero"} jugó en todos los partidos recientes de ${player.name} (0 juegos sin él en la muestra).`;
+            } else {
+              notice = `Mostrando ${indices.length} ${indices.length === 1 ? "partido" : "partidos"} de ${player.name} sin ${mateObj ? mateObj.name : "su compañero"}.`;
+            }
+          } else {
+            notice = `${mateObj ? mateObj.name : "El jugador seleccionado"} figura en Bajas; se muestran los ${indices.length} partidos recientes sin él.`;
+          }
+        }
+      }
+
+      const useWindowSlice = state.detailSplit === "ALL" || state.detailSplit === "1Q";
+      const slicedIndices = useWindowSlice
+        ? indices.slice(Math.max(0, indices.length - state.windowSize))
+        : indices;
+
+      return {
+        vals: slicedIndices.map(i => allVals[i]),
+        dates: slicedIndices.map(i => allDates[i] || `#${i + 1}`),
+        opps: slicedIndices.map(i => allOpps[i] || "-"),
+        notice
+      };
+    }
+
     function renderDetailView() {
       const player = DATA.players.find(p => p.id === state.playerId) || DATA.players[0];
       if (!player) return;
@@ -1283,11 +1493,15 @@
       state.detailStat = statKey;
 
       const statObj = getStatData(player, statKey);
-      const activeLine = state.customLine !== null ? state.customLine : Number(statObj.line);
+      const is1Q = state.detailSplit === "1Q";
+      const q1Bundle = is1Q ? getQ1StatBundle(player, statKey, statObj) : null;
+      const baseLine = is1Q ? q1Bundle.line : Number(statObj.line);
+      const activeLine = state.customLine !== null ? state.customLine : baseLine;
       const isUnder = state.ouMode === "UNDER";
       const etiquetaModo = isUnder ? "Under" : "Over";
       const prefijoLinea = isUnder ? "Menos de" : "Más de";
       const statShortLabel = STAT_SHORT[statKey] || statKey;
+      const q1Suffix = is1Q ? " (1Q)" : "";
 
       const bannerEl = document.getElementById("statsHeroBanner");
       const activeLineBox = document.getElementById("statsActiveLineBox");
@@ -1325,11 +1539,64 @@
 
       document.getElementById("playerName").textContent = player.name;
       document.getElementById("playerMeta").textContent = `${player.team || ""} · ${player.pos || "NBA"}`;
-      matchupBadge.textContent = `${player.opponent || "Próximo juego"} · ${statShortLabel} (${etiquetaModo})`;
-      document.getElementById("playerContext").textContent = `${prefijoLinea} ${activeLine} ${statShortLabel} · Ventana U${state.windowSize}`;
+      matchupBadge.textContent = `${player.opponent || "Próximo juego"} · ${statShortLabel}${q1Suffix} (${etiquetaModo})`;
+      document.getElementById("playerContext").textContent = `${prefijoLinea} ${activeLine} ${statShortLabel}${q1Suffix} · Ventana U${state.windowSize}`;
       lineInputEl.value = activeLine;
+
+      // Sincronizar botones Todo / H2H / W/O / 1Q
+      document.querySelectorAll(".detail-split-btn").forEach(btn => {
+        const active = btn.dataset.split === state.detailSplit;
+        btn.className = active
+          ? `detail-split-btn rounded-lg ${isUnder ? "bg-[#ef4444] text-white" : "bg-[#10b981] text-[#04110a]"} px-2.5 py-1 font-black transition`
+          : "detail-split-btn rounded-lg px-2.5 py-1 text-gray-300 hover:text-white transition";
+      });
+
+      // Sincronizar menú desplegable W/O
+      const woBar = document.getElementById("woSelectorBar");
+      const woSelect = document.getElementById("woTeammateSelect");
+      if (state.detailSplit === "WO") {
+        const roster = getTeamRosterForWo(player);
+        woBar.classList.remove("hidden");
+        woBar.classList.add("flex");
+        if (!roster.length) {
+          woSelect.innerHTML = `<option value="">Sin compañeros disponibles</option>`;
+        } else {
+          if (!state.woTeammateId || !roster.some(r => String(r.id) === String(state.woTeammateId))) {
+            state.woTeammateId = String(roster[0].id);
+          }
+          woSelect.innerHTML = roster.map(r => {
+            const tag = r.status ? ` (${r.status})` : "";
+            return `<option value="${r.id}" ${String(r.id) === String(state.woTeammateId) ? "selected" : ""}>Sin ${r.name}${tag}</option>`;
+          }).join("");
+        }
+      } else {
+        woBar.classList.add("hidden");
+        woBar.classList.remove("flex");
+      }
+
+      const series = getFilteredDetailSeries(player, statKey);
+      const vals = series.vals;
+      const dates = series.dates;
+      const opps = series.opps;
+
+      const splitNoticeEl = document.getElementById("detailSplitNotice");
+      if (series.notice) {
+        splitNoticeEl.textContent = series.notice;
+        splitNoticeEl.classList.remove("hidden");
+      } else {
+        splitNoticeEl.classList.add("hidden");
+      }
+
+      const splitTag = state.detailSplit === "H2H"
+        ? `H2H vs ${getPlayerOpponentCode(player)}`
+        : state.detailSplit === "WO"
+          ? "W/O"
+          : state.detailSplit === "1Q"
+            ? `1Q · U${state.windowSize}`
+            : `U${state.windowSize}`;
+
       const chartWindowBadge = document.getElementById("chartWindowBadge");
-      chartWindowBadge.textContent = `U${state.windowSize} · ${etiquetaModo.toUpperCase()}`;
+      chartWindowBadge.textContent = `${splitTag} · ${etiquetaModo.toUpperCase()}`;
       chartWindowBadge.className = isUnder
         ? "rounded-md border border-red-500/30 bg-red-500/15 px-2.5 py-1 text-[11px] font-extrabold uppercase tracking-wide text-red-300"
         : "rounded-md border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-1 text-[11px] font-extrabold uppercase tracking-wide text-emerald-300";
@@ -1341,13 +1608,18 @@
           : "detail-stat-btn shrink-0 rounded-xl px-3.5 py-1.5 text-gray-300 hover:bg-white/5 hover:text-white transition";
       });
 
-      const m = getMetricsForStat(player, statKey, state.windowSize, activeLine, state.ouMode);
+      const total = vals.length;
+      const totalMade = vals.reduce((acc, v) => acc + (Number(v) || 0), 0);
+      const hits = vals.filter(v => esAciertoPorModo(v, activeLine, state.ouMode)).length;
+      const hitRate = total > 0 && hits > 0 ? Math.round((hits / total) * 100) : 0;
+      const avg = total > 0 ? (totalMade / total).toFixed(1) : "0.0";
+
       const hitEl = document.getElementById("hitRateValue");
-      hitEl.textContent = `${m.hitRate}%`;
+      hitEl.textContent = `${hitRate}%`;
 
       const ringCircle = document.getElementById("hitRingCircle");
       const circumference = 2 * Math.PI * 18;
-      const clampedRate = Math.max(0, Math.min(100, m.hitRate));
+      const clampedRate = Math.max(0, Math.min(100, hitRate));
       ringCircle.style.strokeDasharray = `${circumference.toFixed(1)}`;
       ringCircle.style.strokeDashoffset = `${(circumference - (clampedRate / 100) * circumference).toFixed(1)}`;
       ringCircle.setAttribute("stroke", isUnder ? "#ef4444" : "#10b981");
@@ -1360,30 +1632,24 @@
       avgCardIcon.className = `h-3.5 w-3.5 ${accentColorClass}`;
       chartHeaderIcon.className = `h-4 w-4 ${accentColorClass}`;
 
-      document.getElementById("hitRateSub").textContent = `${m.hits}/${m.total} ${etiquetaModo}`;
-      document.getElementById("avgValue").textContent = m.avg;
+      document.getElementById("hitRateSub").textContent = `${hits}/${total} ${etiquetaModo}`;
+      document.getElementById("avgValue").textContent = avg;
       document.getElementById("avgSub").textContent = `Línea: ${activeLine}`;
-
-      const allVals = statObj.values || [];
-      const sliceStart = Math.max(0, allVals.length - state.windowSize);
-      const vals = allVals.slice(sliceStart);
-      const dates = (player.dates || []).slice(sliceStart);
-      const opps = (player.opps || []).slice(sliceStart);
 
       const sparkPath = document.getElementById("avgSparklinePath");
       sparkPath.setAttribute("d", buildSparklinePath(vals));
       sparkPath.setAttribute("stroke", isUnder ? "#ef4444" : "#10b981");
 
-      const outcomes = allVals.map(v => esAciertoPorModo(v, activeLine, state.ouMode));
+      const outcomes = vals.map(v => esAciertoPorModo(v, activeLine, state.ouMode));
       let streak = 0;
       for (let i = outcomes.length - 1; i >= 0; i--) {
         if (outcomes[i] === outcomes[outcomes.length - 1]) streak++;
         else break;
       }
-      const lastOutcome = outcomes[outcomes.length - 1];
-      const streakLabelSide = lastOutcome ? etiquetaModo : (isUnder ? "Over" : "Under");
+      const lastOutcome = outcomes.length ? outcomes[outcomes.length - 1] : false;
+      const streakLabelSide = outcomes.length ? (lastOutcome ? etiquetaModo : (isUnder ? "Over" : "Under")) : "-";
       const streakEl = document.getElementById("streakValue");
-      streakEl.textContent = `${streak} ${streakLabelSide}`;
+      streakEl.textContent = outcomes.length ? `${streak} ${streakLabelSide}` : "0 -";
 
       const streakHeaderIcon = document.getElementById("streakHeaderIcon");
       const streakFlameBadge = document.getElementById("streakFlameBadge");
@@ -1478,7 +1744,7 @@
       if (chartInstance) chartInstance.destroy();
 
       const isUnder = modo === "UNDER";
-      const isStealOrBlock = state.detailStat === "STL" || state.detailStat === "BLK";
+      const isStealOrBlock = state.detailStat === "STL" || state.detailStat === "BLK" || state.detailSplit === "1Q";
       const labels = vals.map((_, i) => {
         const opp = opps[i] ? String(opps[i]).trim() : "";
         const dt = dates[i] || `J${i + 1}`;
@@ -1487,13 +1753,12 @@
       const numericVals = vals.map(v => Number(v) || 0);
       const lineNum = Number(line) || 0;
 
-      // Para Robos (STL) y Bloqueos (BLK): escala asiática de 0, 0.5, 1, 1.5... hasta el máximo del jugador
-      const maxPlayerMade = numericVals.length ? Math.max(...numericVals) : 0;
-      const halfStepMax = isStealOrBlock
+      const maxPlayerMade = numericVals.length ? Math.max(...numericVals, lineNum) : lineNum;
+      const useHalfStepAxis = (state.detailStat === "STL" || state.detailStat === "BLK") || (state.detailSplit === "1Q" && maxPlayerMade <= 4);
+      const halfStepMax = useHalfStepAxis
         ? Math.max(0.5, Math.ceil(maxPlayerMade * 2) / 2)
         : null;
 
-      // Dibuja siempre el valor exacto del jugador sobre cada barra sin necesidad de tocar
       const barValuePlugin = {
         id: "barValuePlugin",
         afterDatasetsDraw(chart) {
@@ -1524,7 +1789,7 @@
         return isUnder ? "rgba(239, 68, 68, 0.9)" : "rgba(16, 185, 129, 0.88)";
       });
 
-      const yScaleConfig = isStealOrBlock
+      const yScaleConfig = useHalfStepAxis
         ? {
             min: 0,
             max: halfStepMax,
@@ -1583,7 +1848,7 @@
                   const oppTxt = opps[idx] ? `vs ${opps[idx]} · ` : "";
                   return `${oppTxt}${dates[idx] || `Juego ${idx + 1}`}`;
                 },
-                label: (item) => `${STAT_SHORT[state.detailStat] || state.detailStat}: ${item.formattedValue} (Línea ${lineNum})`
+                label: (item) => `${STAT_SHORT[state.detailStat] || state.detailStat}${state.detailSplit === "1Q" ? " (1Q)" : ""}: ${item.formattedValue} (Línea ${lineNum})`
               }
             },
             annotation: {
@@ -1602,8 +1867,8 @@
           scales: {
             x: {
               ticks: {
-                color: (ctx) => "#e5e7eb",
-                font: (ctx) => ({ size: 10, weight: "700" }),
+                color: () => "#e5e7eb",
+                font: () => ({ size: 10, weight: "700" }),
                 maxRotation: 0,
                 minRotation: 0,
                 padding: 4
@@ -1908,7 +2173,7 @@
               </div>
               <p class="mt-0.5 text-[11px] md:text-sm leading-snug text-gray-300 break-words">
                 <span class="font-bold ${isUnder ? "text-red-300" : "text-emerald-300"}">${prefijoLinea} ${metric.line} ${STAT_SHORT[metric.statKey] || metric.statKey}</span>
-                <span class="text-gray-400"> · ${player.opponent || ""} · Prom ${metric.avg}</span>
+                <span class="text-gray-400"> · ${player.opponent || ""}</span>
               </p>
               <div class="mt-1 flex flex-wrap items-center gap-1.5">
                 <div class="flex items-center gap-1">${dotsHtml}</div>
@@ -1919,9 +2184,9 @@
           </div>
 
           <div class="flex shrink-0 items-center gap-1.5 md:gap-2">
-            <div class="rounded-xl border px-2 md:px-3 py-1 md:py-1.5 text-right ${badgeColor}">
-              <span class="block text-xs md:text-base font-black leading-none">${metric.hitRate}%</span>
-              <span class="text-[8px] md:text-[9px] font-bold uppercase">${etiquetaModo}</span>
+            <div class="flex flex-col items-center justify-center rounded-xl border px-2 md:px-3 py-1 md:py-1.5 text-center ${badgeColor}">
+              <span class="text-xs md:text-base font-black leading-none">${metric.hitRate}%</span>
+              <span class="mt-0.5 text-[8px] md:text-[9px] font-extrabold uppercase leading-none tracking-wider">${etiquetaModo}</span>
             </div>
             <span class="text-gray-500 text-xs md:text-sm">&rsaquo;</span>
           </div>
@@ -2070,6 +2335,21 @@
         state.customLine = null;
         renderDetailView();
       });
+    });
+
+    document.querySelectorAll(".detail-split-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        state.detailSplit = btn.dataset.split;
+        state.customLine = null;
+        state.showAllHistory = false;
+        renderDetailView();
+      });
+    });
+
+    document.getElementById("woTeammateSelect").addEventListener("change", (e) => {
+      state.woTeammateId = e.target.value;
+      state.showAllHistory = false;
+      renderDetailView();
     });
 
     document.getElementById("toggleAllHistoryBtn").addEventListener("click", () => {
