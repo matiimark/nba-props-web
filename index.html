@@ -1945,26 +1945,44 @@
       games.forEach(g => {
         const awayNick = getTeamNickname(g.away, g.awayName);
         const homeNick = getTeamNickname(g.home, g.homeName);
+        const totalRaw = g.total ?? g.totalLine ?? g.overUnder ?? g.ou;
+        const totalLabel = totalRaw !== undefined && totalRaw !== null && String(totalRaw).trim() !== ""
+          ? String(totalRaw).trim()
+          : "--";
+        const timeLabel = String(g.time || "TBA").replace(/\s*(ET|EST|EDT|PT|UTC|ARG)\b/gi, "").trim() || "TBA";
+
         const card = document.createElement("button");
         card.type = "button";
-        card.className = "group relative w-full overflow-hidden rounded-xl border border-[#24343d] bg-gradient-to-b from-[#101b22] to-[#0a1117] px-3 py-2.5 text-left shadow-lg shadow-black/20 transition hover:border-emerald-400/45 hover:shadow-emerald-950/20 active:scale-[0.99]";
+        card.className = "group relative w-full overflow-hidden rounded-2xl border border-[#24343d] bg-gradient-to-b from-[#0d151b] to-[#080d12] px-4 py-3.5 text-left shadow-lg shadow-black/25 transition hover:border-emerald-400/45 hover:shadow-emerald-950/20 active:scale-[0.99]";
         card.innerHTML = `
           <div class="pointer-events-none absolute inset-x-8 top-0 h-px bg-gradient-to-r from-transparent via-emerald-400/35 to-transparent"></div>
-          <div class="flex items-center justify-center gap-2 text-[11px] font-extrabold tracking-wide text-white">
-            <span>${g.time || "Horario por confirmar"}</span>
-          </div>
-          <div class="mt-2 flex items-center justify-between gap-2">
-            <div class="flex min-w-0 flex-1 items-center gap-2">
-              <img src="${getTeamLogo(g.away)}" alt="${awayNick}" class="h-8 w-8 shrink-0 object-contain drop-shadow" onerror="this.style.display='none'" />
-              <span class="truncate text-[11px] font-extrabold text-gray-100">${awayNick}</span>
+          <div class="grid grid-cols-3 items-center gap-2">
+            <div class="flex flex-col items-center gap-1.5 min-w-0">
+              <div class="flex h-12 w-12 items-center justify-center rounded-full border border-white/10 bg-[#070b0f] p-1.5 shadow-inner">
+                <img src="${getTeamLogo(g.away)}" alt="${awayNick}" class="h-full w-full object-contain" onerror="this.style.display='none'" />
+              </div>
+              <span class="max-w-full truncate text-xs font-semibold text-gray-100">${awayNick}</span>
             </div>
-            <span class="shrink-0 rounded-full border border-white/10 bg-black/20 px-2 py-0.5 text-[8px] font-black uppercase tracking-[.18em] text-gray-500">VS</span>
-            <div class="flex min-w-0 flex-1 items-center justify-end gap-2">
-              <span class="truncate text-right text-[11px] font-extrabold text-gray-100">${homeNick}</span>
-              <img src="${getTeamLogo(g.home)}" alt="${homeNick}" class="h-8 w-8 shrink-0 object-contain drop-shadow" onerror="this.style.display='none'" />
+            <div class="flex flex-col items-center justify-center text-center">
+              <span class="text-base font-extrabold tracking-tight text-white tabular-nums">${timeLabel}</span>
+              <span class="mt-0.5 text-xs font-semibold text-gray-400">vs</span>
+            </div>
+            <div class="flex flex-col items-center gap-1.5 min-w-0">
+              <div class="flex h-12 w-12 items-center justify-center rounded-full border border-white/10 bg-[#070b0f] p-1.5 shadow-inner">
+                <img src="${getTeamLogo(g.home)}" alt="${homeNick}" class="h-full w-full object-contain" onerror="this.style.display='none'" />
+              </div>
+              <span class="max-w-full truncate text-xs font-semibold text-gray-100">${homeNick}</span>
             </div>
           </div>
-          ${gameTeamStatsMarkup(g, false)}
+          <div class="mt-3 flex items-center justify-center gap-2 rounded-xl border border-emerald-500/35 bg-emerald-500/[0.08] px-3 py-2">
+            <svg class="h-4 w-4 shrink-0 text-emerald-400" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
+              <rect x="2" y="10" width="3.5" height="7" rx="1"/>
+              <rect x="8.25" y="5" width="3.5" height="12" rx="1"/>
+              <rect x="14.5" y="8" width="3.5" height="9" rx="1"/>
+            </svg>
+            <span class="text-sm font-extrabold text-emerald-400">Over</span>
+            <span class="text-sm font-black tabular-nums text-white">${totalLabel}</span>
+          </div>
         `;
         card.onclick = () => {
           state.gameFilter = g.id;
