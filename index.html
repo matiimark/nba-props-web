@@ -897,42 +897,39 @@
       return found?.teamStats || game.teamStats || null;
     }
 
-    function teamStatsBox(teamStats, label) {
-      if (!teamStats) return `
-        <div class="rounded-xl border border-borderSubtle/70 bg-[#0b1118]/80 px-2.5 py-2">
-          <div class="text-[9px] font-bold uppercase tracking-wider text-gray-500">${label}</div>
-          <div class="mt-1 text-[11px] text-gray-500">Estadísticas no disponibles</div>
-        </div>`;
-      const avgFor = Number(teamStats.avgPoints);
-      const avgAgainst = Number(teamStats.avgPointsAllowed);
-      const played = Number(teamStats.gamesPlayed) || 0;
-      const fmt = value => Number.isFinite(value) ? value.toFixed(1) : "--";
-      return `
-        <div class="rounded-xl border border-borderSubtle/70 bg-[#0b1118]/80 px-2.5 py-2">
-          <div class="text-[9px] font-bold uppercase tracking-wider text-gray-400">${label}</div>
-          <div class="mt-1 grid grid-cols-2 gap-2">
-            <div class="min-w-0">
-              <div class="text-[8px] uppercase text-gray-500">Anotados</div>
-              <div class="text-sm font-black text-emerald-300 tabular-nums">${fmt(avgFor)}</div>
-            </div>
-            <div class="min-w-0">
-              <div class="text-[8px] uppercase text-gray-500">Recibidos</div>
-              <div class="text-sm font-black text-white tabular-nums">${fmt(avgAgainst)}</div>
-            </div>
-          </div>
-          <div class="mt-1 text-[9px] text-gray-500">Últimos ${played} partidos</div>
-        </div>`;
+    function getTeamRecentRecord(teamStats) {
+      if (!teamStats) return null;
+      const recent = Array.isArray(teamStats.recentGames) ? teamStats.recentGames.slice(0, 10) : [];
+      if (!recent.length) return null;
+      let wins = 0;
+      let losses = 0;
+      recent.forEach(game => {
+        const scored = Number(game.points);
+        const allowed = Number(game.pointsAllowed);
+        if (!Number.isFinite(scored) || !Number.isFinite(allowed) || scored === allowed) return;
+        if (scored > allowed) wins++;
+        else losses++;
+      });
+      const played = wins + losses;
+      return played ? `${wins}-${losses}` : null;
     }
 
     function gameTeamStatsMarkup(game, compact = false) {
       const stats = getGameTeamStats(game);
       if (!stats) return "";
-      const awayStats = stats.away || null;
-      const homeStats = stats.home || null;
+      const awayRecord = getTeamRecentRecord(stats.away);
+      const homeRecord = getTeamRecentRecord(stats.home);
+      if (!awayRecord && !homeRecord) return "";
+      const awayLabel = getTeamNickname(game.away, game.awayName);
+      const homeLabel = getTeamNickname(game.home, game.homeName);
       return `
-        <div class="${compact ? 'mt-2 grid min-w-[250px] grid-cols-2 gap-1.5' : 'mt-3 grid grid-cols-2 gap-2'}">
-          ${teamStatsBox(awayStats, getTeamNickname(game.away, game.awayName))}
-          ${teamStatsBox(homeStats, getTeamNickname(game.home, game.homeName))}
+        <div class="${compact ? 'mt-2' : 'mt-2.5'} flex items-center justify-center gap-2 rounded-lg border border-emerald-500/20 bg-emerald-500/[0.07] px-2.5 py-1.5 shadow-inner shadow-black/20">
+          <span class="text-[8px] font-extrabold uppercase tracking-[.14em] text-emerald-300/80">L10</span>
+          <span class="max-w-[76px] truncate text-[9px] font-semibold text-gray-300">${awayLabel}</span>
+          <span class="text-[10px] font-black tabular-nums text-emerald-300">${awayRecord || '--'}</span>
+          <span class="h-3 w-px bg-white/10"></span>
+          <span class="text-[10px] font-black tabular-nums text-emerald-300">${homeRecord || '--'}</span>
+          <span class="max-w-[76px] truncate text-[9px] font-semibold text-gray-300">${homeLabel}</span>
         </div>`;
     }
     let state = {
@@ -1946,29 +1943,28 @@
       }
 
       games.forEach(g => {
-        const count = DATA.players.filter(p => p.gameId === g.id).length;
         const awayNick = getTeamNickname(g.away, g.awayName);
         const homeNick = getTeamNickname(g.home, g.homeName);
-        const card = document.createElement("div");
-        card.className = "group flex cursor-pointer items-center justify-between gap-2.5 rounded-2xl border border-borderSubtle bg-bgCard p-3.5 md:p-5 transition hover:border-emerald-500/45 hover:bg-bgElevated/70 active:scale-[0.99]";
+        const card = document.createElement("button");
+        card.type = "button";
+        card.className = "group relative w-full overflow-hidden rounded-xl border border-[#24343d] bg-gradient-to-b from-[#101b22] to-[#0a1117] px-3 py-2.5 text-left shadow-lg shadow-black/20 transition hover:border-emerald-400/45 hover:shadow-emerald-950/20 active:scale-[0.99]";
         card.innerHTML = `
-          <div class="min-w-0 flex-1">
-            <div class="flex items-center gap-2 sm:gap-2.5 text-sm md:text-base font-extrabold text-white">
-              <img src="${getTeamLogo(g.away)}" alt="${awayNick}" class="h-7 w-7 md:h-8 md:w-8 shrink-0 object-contain" onerror="this.style.display='none'" />
-              <span class="truncate">${awayNick}</span>
-              <span class="text-xs font-bold text-gray-500">vs</span>
-              <span class="truncate">${homeNick}</span>
-              <img src="${getTeamLogo(g.home)}" alt="${homeNick}" class="h-7 w-7 md:h-8 md:w-8 shrink-0 object-contain" onerror="this.style.display='none'" />
-            </div>
-            <p class="mt-1.5 text-[11px] md:text-xs text-gray-400">${g.time || "Horario por confirmar"} · Total OU: <span class="font-bold text-gray-200">${g.total || "--"}</span></p>
-            ${gameTeamStatsMarkup(g, false)}
+          <div class="pointer-events-none absolute inset-x-8 top-0 h-px bg-gradient-to-r from-transparent via-emerald-400/35 to-transparent"></div>
+          <div class="flex items-center justify-center gap-2 text-[11px] font-extrabold tracking-wide text-white">
+            <span>${g.time || "Horario por confirmar"}</span>
           </div>
-          <div class="shrink-0">
-            <div class="flex min-w-[66px] md:min-w-[78px] flex-col items-center justify-center rounded-2xl border border-emerald-500/30 bg-gradient-to-b from-emerald-500/20 to-emerald-500/10 px-2.5 md:px-3.5 py-1.5 md:py-2 text-center shadow-sm shadow-emerald-950/30 transition group-hover:border-emerald-400/50">
-              <span class="text-sm md:text-base font-black leading-none text-emerald-300">${count}</span>
-              <span class="mt-1 text-[9px] md:text-[10px] font-extrabold uppercase tracking-wide leading-none text-emerald-200/90">Jugadores</span>
+          <div class="mt-2 flex items-center justify-between gap-2">
+            <div class="flex min-w-0 flex-1 items-center gap-2">
+              <img src="${getTeamLogo(g.away)}" alt="${awayNick}" class="h-8 w-8 shrink-0 object-contain drop-shadow" onerror="this.style.display='none'" />
+              <span class="truncate text-[11px] font-extrabold text-gray-100">${awayNick}</span>
+            </div>
+            <span class="shrink-0 rounded-full border border-white/10 bg-black/20 px-2 py-0.5 text-[8px] font-black uppercase tracking-[.18em] text-gray-500">VS</span>
+            <div class="flex min-w-0 flex-1 items-center justify-end gap-2">
+              <span class="truncate text-right text-[11px] font-extrabold text-gray-100">${homeNick}</span>
+              <img src="${getTeamLogo(g.home)}" alt="${homeNick}" class="h-8 w-8 shrink-0 object-contain drop-shadow" onerror="this.style.display='none'" />
             </div>
           </div>
+          ${gameTeamStatsMarkup(g, false)}
         `;
         card.onclick = () => {
           state.gameFilter = g.id;
