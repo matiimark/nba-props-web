@@ -889,6 +889,52 @@
     };
 
     let DATA = FALLBACK_DATA;
+    let TEAM_STATS_DATA = null;
+
+    function getGameTeamStats(game) {
+      const rows = Array.isArray(TEAM_STATS_DATA?.games) ? TEAM_STATS_DATA.games : [];
+      const found = rows.find(item => String(item.id ?? item.gameId) === String(game.id));
+      return found?.teamStats || game.teamStats || null;
+    }
+
+    function teamStatsBox(teamStats, label) {
+      if (!teamStats) return `
+        <div class="rounded-xl border border-borderSubtle/70 bg-[#0b1118]/80 px-2.5 py-2">
+          <div class="text-[9px] font-bold uppercase tracking-wider text-gray-500">${label}</div>
+          <div class="mt-1 text-[11px] text-gray-500">Estadísticas no disponibles</div>
+        </div>`;
+      const avgFor = Number(teamStats.avgPoints);
+      const avgAgainst = Number(teamStats.avgPointsAllowed);
+      const played = Number(teamStats.gamesPlayed) || 0;
+      const fmt = value => Number.isFinite(value) ? value.toFixed(1) : "--";
+      return `
+        <div class="rounded-xl border border-borderSubtle/70 bg-[#0b1118]/80 px-2.5 py-2">
+          <div class="text-[9px] font-bold uppercase tracking-wider text-gray-400">${label}</div>
+          <div class="mt-1 grid grid-cols-2 gap-2">
+            <div class="min-w-0">
+              <div class="text-[8px] uppercase text-gray-500">Anotados</div>
+              <div class="text-sm font-black text-emerald-300 tabular-nums">${fmt(avgFor)}</div>
+            </div>
+            <div class="min-w-0">
+              <div class="text-[8px] uppercase text-gray-500">Recibidos</div>
+              <div class="text-sm font-black text-white tabular-nums">${fmt(avgAgainst)}</div>
+            </div>
+          </div>
+          <div class="mt-1 text-[9px] text-gray-500">Últimos ${played} partidos</div>
+        </div>`;
+    }
+
+    function gameTeamStatsMarkup(game, compact = false) {
+      const stats = getGameTeamStats(game);
+      if (!stats) return "";
+      const awayStats = stats.away || null;
+      const homeStats = stats.home || null;
+      return `
+        <div class="${compact ? 'mt-2 grid min-w-[250px] grid-cols-2 gap-1.5' : 'mt-3 grid grid-cols-2 gap-2'}">
+          ${teamStatsBox(awayStats, getTeamNickname(game.away, game.awayName))}
+          ${teamStatsBox(homeStats, getTeamNickname(game.home, game.homeName))}
+        </div>`;
+    }
     let state = {
       activeTab: "home",
       gameFilter: "ALL",
@@ -1147,6 +1193,14 @@
         updatedText.textContent = "Modo respaldo";
       }
 
+      try {
+        const statsRes = await fetch("./nba_team_stats.json", { cache: "no-store" });
+        if (statsRes.ok) TEAM_STATS_DATA = await statsRes.json();
+      } catch (statsErr) {
+        console.warn("No se pudieron cargar las estadísticas de equipos:", statsErr);
+        TEAM_STATS_DATA = null;
+      }
+
       const feed = getRankedFeed();
       if (feed.length) {
         state.playerId = feed[0].player.id;
@@ -1300,6 +1354,7 @@
             <span>${getTeamNickname(g.home, g.homeName)}</span>
             <img src="${getTeamLogo(g.home)}" alt="${getTeamNickname(g.home, g.homeName)}" class="h-6 w-6 object-contain" onerror="this.style.display='none'" />
           </div>
+          ${gameTeamStatsMarkup(g, true)}
         `;
         card.onclick = () => {
           state.gameFilter = state.gameFilter === g.id ? "ALL" : g.id;
@@ -1906,6 +1961,7 @@
               <img src="${getTeamLogo(g.home)}" alt="${homeNick}" class="h-7 w-7 md:h-8 md:w-8 shrink-0 object-contain" onerror="this.style.display='none'" />
             </div>
             <p class="mt-1.5 text-[11px] md:text-xs text-gray-400">${g.time || "Horario por confirmar"} · Total OU: <span class="font-bold text-gray-200">${g.total || "--"}</span></p>
+            ${gameTeamStatsMarkup(g, false)}
           </div>
           <div class="shrink-0">
             <div class="flex min-w-[66px] md:min-w-[78px] flex-col items-center justify-center rounded-2xl border border-emerald-500/30 bg-gradient-to-b from-emerald-500/20 to-emerald-500/10 px-2.5 md:px-3.5 py-1.5 md:py-2 text-center shadow-sm shadow-emerald-950/30 transition group-hover:border-emerald-400/50">
